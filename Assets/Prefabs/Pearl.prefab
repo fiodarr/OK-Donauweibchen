@@ -103,7 +103,7 @@ SortingGroup:
   m_GameObject: {fileID: 8264589188269171633}
   m_Enabled: 1
   m_SortingLayerID: 1241637719
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
@@ -150,22 +150,22 @@ MonoBehaviour:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: -0.00023079105
-      value: 1.1006347
-      inSlope: 0.15916157
-      outSlope: 0.15916157
+      time: 0.012273787
+      value: 1.10036
+      inSlope: 0.9319943
+      outSlope: 0.9319943
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
-      outWeight: 0.30021948
+      outWeight: 0.053916793
     - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: -0.10061147
-      outSlope: -0.10061147
-      tangentMode: 34
+      time: 1.0045288
+      value: 0.5996417
+      inSlope: -1.1079658
+      outSlope: -1.1079658
+      tangentMode: 0
       weightedMode: 0
-      inWeight: 0.33333334
+      inWeight: 0.05021776
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
