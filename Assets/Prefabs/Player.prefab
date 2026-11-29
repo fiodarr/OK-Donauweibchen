@@ -431,7 +431,7 @@ MonoBehaviour:
       Data4: -1348214923
     Path: event:/Fisherman/GetHit
   walkingParticles: {fileID: 4186321449352227693, guid: 2ebbd517fe8622246951403794bb1860, type: 3}
-  moveSpeed: 4.93
+  moveSpeed: 6
   solidCollider: {fileID: 7770112638388470763}
   visualRoot: {fileID: 7023774203213945737}
   jumpVisualHeight: 1
@@ -479,7 +479,7 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 0
-  dashForce: 100
+  dashForce: 110
   dashCooldown: 1
   playerPivot: {fileID: 3535269130643892904}
   animator: {fileID: 5056467316801955230}

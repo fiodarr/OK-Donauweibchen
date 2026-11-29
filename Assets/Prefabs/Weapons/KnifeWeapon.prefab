@@ -110,8 +110,8 @@ MonoBehaviour:
     vibrationLength: 0.05
     chargeTime: 0
     activeTime: 0.1
-    recoveryTime: 0.2
-    comboTime: 0.7
+    recoveryTime: 0.08
+    comboTime: 0.5
     hitbox: {fileID: 8788264919326412803}
     slashPivot: {fileID: 0}
     slash:
@@ -159,8 +159,8 @@ MonoBehaviour:
     vibrationLength: 0.05
     chargeTime: 0
     activeTime: 0.1
-    recoveryTime: 0.1
-    comboTime: 1
+    recoveryTime: 0.08
+    comboTime: 0.6
     hitbox: {fileID: 983458982246775955}
     slashPivot: {fileID: 0}
     slash:
@@ -207,9 +207,9 @@ MonoBehaviour:
     vibrationVelocity: 1
     vibrationLength: 0.1
     chargeTime: 0.3
-    activeTime: 0.3
-    recoveryTime: 0.35
-    comboTime: 0.5
+    activeTime: 0.15
+    recoveryTime: 0.25
+    comboTime: 0
     hitbox: {fileID: 8727571853112222023}
     slashPivot: {fileID: 0}
     slash:
@@ -740,7 +740,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1241637719
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 32767
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 1e098e8f10fd8d14a98aa7547bbaffbf, type: 3}
@@ -848,7 +848,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1241637719
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 32767
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: fa49f079bae9382479fa0635741210b1, type: 3}
@@ -955,7 +955,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1241637719
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 32767
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 955c04e7e9182f442a782ba2e5e791cf, type: 3}

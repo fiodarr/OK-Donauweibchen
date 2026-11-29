@@ -96,10 +96,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5acf92cf8a9db416697065428ac9c161, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EntityStatus
-  maxHealth: 22
+  maxHealth: 50
   maxArmor: 999999
   armorReduction: 100
-  currentHealth: 22
+  currentHealth: 50
   currentArmor: 0
   OnDeath:
     m_PersistentCalls:
@@ -615,7 +615,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.2591061, y: 0.09974182}
+  m_Offset: {x: 0.31002825, y: 0.001922071}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -625,7 +625,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.981051, y: 1.3688843}
+  m_Size: {x: 2.8792067, y: 1.1732448}
   m_EdgeRadius: 0
 --- !u!1 &4591813273620791382
 GameObject:
