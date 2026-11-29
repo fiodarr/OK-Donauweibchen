@@ -156,7 +156,7 @@ public class PlayerCombat : MonoBehaviour
     private void ResetCombo()
     {
         comboIndex = 0;
-        attackActionMoveLock = false;
+        //attackActionMoveLock = false;
     }
     private void TryAttack()
     {
@@ -283,6 +283,7 @@ public class PlayerCombat : MonoBehaviour
     
 
         currentState = CombatState.Default;
+        attackActionMoveLock = false;
 
     }
 
@@ -370,7 +371,7 @@ public class PlayerCombat : MonoBehaviour
         {
             animator.SetBool("IsAttacking", false);
             animator.SetFloat("attackIndex",0);
-            ResetCombo();
+            //ResetCombo();
         }
     }
     private IEnumerator Swing(bool isSmart)
