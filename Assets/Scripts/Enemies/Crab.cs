@@ -16,6 +16,17 @@ public class Crab : BaseEnemy
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 2f;
 
+    [Header("Wall Avoidance")]
+    [SerializeField] private LayerMask obstacleLayer;
+    [SerializeField] private float wallCheckRadius = 0.35f;
+    [SerializeField] private float wallCheckDistance = 1.2f;
+    [SerializeField] private float wallAvoidanceAngle = 50f;
+    [SerializeField] private float wallClearDelay = 0.2f;
+
+    private bool isAvoidingWall;
+    private int avoidanceSide;
+    private float clearPathTimer;
+
     [Header("Attack")]
     [SerializeField] private Animator animator;
     [SerializeField] private AttackData attack, jumpAttack, shockwaveAttack;
@@ -34,7 +45,7 @@ public class Crab : BaseEnemy
     [Header("Armor Phases")]
     [SerializeField] private CrabHookPoint hookPoint;
     private float hookPointInitialX, hookPointInitialY;
-    
+
     public EntityStatus EntityStatus => status;
 
     [SerializeField] private EventReference attackWindUpSound;
@@ -48,7 +59,7 @@ public class Crab : BaseEnemy
     [SerializeField] private Transform arenaCenter;
 
     private float oneChunkHp;
-    
+
     private bool hasMovedToArenaCenter;
     private bool isShockwaveSequence;
 
@@ -69,7 +80,7 @@ public class Crab : BaseEnemy
     private float nextAttackSwitchTime;
 
     public bool HasArmor => status.GetArmor() > 0;
-    
+
     public event Action OnArmorPhaseChange;
     public event Action OnArmorChange;
 
@@ -136,7 +147,7 @@ public class Crab : BaseEnemy
             OnArmorChange?.Invoke();
             armorPhase = 2;
         }
-        
+
     }
 
     private void FixedUpdate()
@@ -242,8 +253,132 @@ public class Crab : BaseEnemy
             return;
         }
 
-        Rb.linearVelocity = direction * moveSpeed;
+        Vector2 movementDirection = GetMovementDirection(direction);
+        RefreshDirection(movementDirection);
+
+        Rb.linearVelocity = movementDirection * moveSpeed;
         animator.SetBool("IsMoving", true);
+    }
+
+    private Vector2 GetMovementDirection(Vector2 desiredDirection)
+    {
+        RaycastHit2D forwardHit = Physics2D.CircleCast(
+            Rb.position,
+            wallCheckRadius,
+            desiredDirection,
+            wallCheckDistance,
+            obstacleLayer
+        );
+
+        // If the direct path is clear, keep the chosen side briefly.
+        // This prevents switching between direct movement and avoidance every frame.
+        if (forwardHit.collider == null)
+        {
+            if (!isAvoidingWall)
+                return desiredDirection;
+
+            clearPathTimer += Time.fixedDeltaTime;
+
+            if (clearPathTimer >= wallClearDelay)
+            {
+                isAvoidingWall = false;
+                avoidanceSide = 0;
+                clearPathTimer = 0f;
+                return desiredDirection;
+            }
+
+            return RotateDirection(desiredDirection, avoidanceSide * wallAvoidanceAngle);
+        }
+
+        clearPathTimer = 0f;
+
+        Vector2 leftDirection = RotateDirection(desiredDirection, wallAvoidanceAngle);
+        Vector2 rightDirection = RotateDirection(desiredDirection, -wallAvoidanceAngle);
+
+        // Choose a side only once when entering obstacle avoidance.
+        if (!isAvoidingWall)
+        {
+            RaycastHit2D leftHit = Physics2D.CircleCast(
+                Rb.position,
+                wallCheckRadius,
+                leftDirection,
+                wallCheckDistance,
+                obstacleLayer
+            );
+
+            RaycastHit2D rightHit = Physics2D.CircleCast(
+                Rb.position,
+                wallCheckRadius,
+                rightDirection,
+                wallCheckDistance,
+                obstacleLayer
+            );
+
+            bool leftBlocked = leftHit.collider != null;
+            bool rightBlocked = rightHit.collider != null;
+
+            if (!leftBlocked && rightBlocked)
+                avoidanceSide = 1;
+            else if (!rightBlocked && leftBlocked)
+                avoidanceSide = -1;
+            else if (leftBlocked && rightBlocked)
+                avoidanceSide = leftHit.distance >= rightHit.distance ? 1 : -1;
+            else
+            {
+                float leftScore = Vector2.Dot(leftDirection, forwardHit.normal);
+                float rightScore = Vector2.Dot(rightDirection, forwardHit.normal);
+                avoidanceSide = leftScore >= rightScore ? 1 : -1;
+            }
+
+            isAvoidingWall = true;
+        }
+        else
+        {
+            // Keep the selected side. Switch only if that side is blocked
+            // and the opposite side is completely clear.
+            Vector2 currentDirection = RotateDirection(
+                desiredDirection,
+                avoidanceSide * wallAvoidanceAngle
+            );
+
+            Vector2 oppositeDirection = RotateDirection(
+                desiredDirection,
+                -avoidanceSide * wallAvoidanceAngle
+            );
+
+            bool currentBlocked = Physics2D.CircleCast(
+                Rb.position,
+                wallCheckRadius,
+                currentDirection,
+                wallCheckDistance,
+                obstacleLayer
+            ).collider != null;
+
+            bool oppositeBlocked = Physics2D.CircleCast(
+                Rb.position,
+                wallCheckRadius,
+                oppositeDirection,
+                wallCheckDistance,
+                obstacleLayer
+            ).collider != null;
+
+            if (currentBlocked && !oppositeBlocked)
+                avoidanceSide *= -1;
+        }
+
+        return RotateDirection(desiredDirection, avoidanceSide * wallAvoidanceAngle);
+    }
+
+    private Vector2 RotateDirection(Vector2 direction, float angle)
+    {
+        float radians = angle * Mathf.Deg2Rad;
+        float sin = Mathf.Sin(radians);
+        float cos = Mathf.Cos(radians);
+
+        return new Vector2(
+            direction.x * cos - direction.y * sin,
+            direction.x * sin + direction.y * cos
+        ).normalized;
     }
 
     private void SelectNextAttack()
@@ -275,7 +410,7 @@ public class Crab : BaseEnemy
             Mathf.Sign(direction.x),
             Mathf.Sign(direction.y)
         ).normalized;
-        
+
         Debug.Log("Currently Facing: " + facingDirection);
 
         animator.SetFloat("DirY", direction.y);
@@ -348,7 +483,7 @@ public class Crab : BaseEnemy
         windUpEnded = false;
 
         SetState(EnemyState.Attack);
-        
+
 
         yield return new WaitUntil(() =>
             GetState() != EnemyState.Attack
@@ -407,7 +542,7 @@ public class Crab : BaseEnemy
         Coroutine movement = StartCoroutine(MoveTowardsTarget(jumpTarget));
 
         yield return new WaitUntil(() => jumpEnded);
-        
+
 
         isJumpMoving = false;
         StopCoroutine(movement);
@@ -459,7 +594,7 @@ public class Crab : BaseEnemy
                 break;
 
             windUpEnded = false;
-            RuntimeManager.PlayOneShot(smashWindUpSound,transform.position);
+            RuntimeManager.PlayOneShot(smashWindUpSound, transform.position);
 
             SetState(EnemyState.Preparing);
             animator.SetTrigger("Smash");
@@ -473,7 +608,7 @@ public class Crab : BaseEnemy
 
             windUpEnded = false;
 
-            
+
             SetState(EnemyState.Attack);
 
             yield return new WaitUntil(() =>
@@ -495,7 +630,7 @@ public class Crab : BaseEnemy
             yield break;
     }
 
-    
+
 
     private IEnumerator MoveTowardsTarget(Vector2 tg)
     {
@@ -574,7 +709,7 @@ public class Crab : BaseEnemy
         {
             Instantiate(
                 attackParticles,
-                attack.hitbox.transform.position,
+                attack.hitbox.GetHitboxPos(),
                 Quaternion.identity
             );
         }
@@ -593,7 +728,7 @@ public class Crab : BaseEnemy
 
     public void StepSound()
     {
-        RuntimeManager.PlayOneShot(walkSound,transform.position);
+        RuntimeManager.PlayOneShot(walkSound, transform.position);
     }
 
     public void ActivateJumpHitbox()
@@ -608,7 +743,7 @@ public class Crab : BaseEnemy
         {
             Instantiate(
                 attackParticles,
-                jumpAttack.hitbox.transform.position,
+                jumpAttack.hitbox.GetHitboxPos(),
                 Quaternion.identity
             );
         }
@@ -629,6 +764,10 @@ public class Crab : BaseEnemy
 
     public void AttackEnd()
     {
+        attack.hitbox.EndAttack();
+        jumpAttack.hitbox.EndAttack();
+        shockwaveAttack.hitbox.EndAttack();
+
         if (GetState() == EnemyState.Attack)
             SetState(EnemyState.Idle);
     }
@@ -647,6 +786,92 @@ public class Crab : BaseEnemy
 
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(pivot, attackRange);
+
+       pivot = detectionPivot != null
+            ? detectionPivot.position
+            : transform.position;
+
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(pivot, detectionRange);
+
+        Gizmos.color = Color.blue;
+        Gizmos.DrawWireSphere(pivot, loseTargetRange);
+
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(pivot, attackRange);
+
+        Vector2 castOrigin = transform.position;
+        Vector2 desiredDirection = direction.sqrMagnitude > 0.001f
+            ? direction.normalized
+            : (Vector2)transform.right;
+
+        float angleRadians = wallAvoidanceAngle * Mathf.Deg2Rad;
+        float sin = Mathf.Sin(angleRadians);
+        float cos = Mathf.Cos(angleRadians);
+
+        Vector2 leftDirection = new Vector2(
+            desiredDirection.x * cos - desiredDirection.y * sin,
+            desiredDirection.x * sin + desiredDirection.y * cos
+        );
+
+        Vector2 rightDirection = new Vector2(
+            desiredDirection.x * cos + desiredDirection.y * sin,
+            -desiredDirection.x * sin + desiredDirection.y * cos
+        );
+
+        Vector2[] castDirections = { desiredDirection, leftDirection, rightDirection };
+
+        for (int i = 0; i < castDirections.Length; i++)
+        {
+            Vector2 castDirection = castDirections[i];
+
+            RaycastHit2D hit = Physics2D.CircleCast(
+                castOrigin,
+                wallCheckRadius,
+                castDirection,
+                wallCheckDistance,
+                obstacleLayer
+            );
+
+            float castLength = hit.collider != null
+                ? hit.distance
+                : wallCheckDistance;
+
+            Vector2 castEnd = castOrigin + castDirection * castLength;
+            Vector2 perpendicular = new Vector2(-castDirection.y, castDirection.x) * wallCheckRadius;
+
+            if (i == 0)
+                Gizmos.color = hit.collider != null ? Color.red : Color.green;
+            else if (i == 1)
+                Gizmos.color = hit.collider != null ? new Color(1f, 0.4f, 0.4f) : Color.cyan;
+            else
+                Gizmos.color = hit.collider != null ? new Color(1f, 0.4f, 0.4f) : Color.magenta;
+
+            Gizmos.DrawWireSphere(castOrigin, wallCheckRadius);
+            Gizmos.DrawWireSphere(castEnd, wallCheckRadius);
+            Gizmos.DrawLine(castOrigin + perpendicular, castEnd + perpendicular);
+            Gizmos.DrawLine(castOrigin - perpendicular, castEnd - perpendicular);
+            Gizmos.DrawLine(castOrigin, castEnd);
+
+            if (hit.collider != null)
+            {
+                Gizmos.DrawSphere(hit.point, 0.06f);
+                Gizmos.DrawLine(hit.point, hit.point + hit.normal * 0.35f);
+            }
+        }
+
+        if (isAvoidingWall && avoidanceSide != 0)
+        {
+            Vector2 selectedDirection = avoidanceSide > 0
+                ? leftDirection
+                : rightDirection;
+
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawLine(
+                castOrigin,
+                castOrigin + selectedDirection * wallCheckDistance
+            );
+        }
     }
 
     public override bool AllowedToHook()
@@ -658,11 +883,11 @@ public class Crab : BaseEnemy
         float healthBefore = status.GetHealth();
 
         base.OnTakeDamage(damageDirection, damage, knockback);
-        
+
         float healthAfter = status.GetHealth();
-        
+
         CheckArmorPhase();
-        
+
         if ((healthBefore > status.GetMaxHealth() * 0.66f &&
              healthAfter <= status.GetMaxHealth() * 0.66f) ||
             (healthBefore > status.GetMaxHealth() * 0.33f &&
@@ -698,7 +923,7 @@ public class Crab : BaseEnemy
         music.setParameterByName("FinishCrab", 1);
         animator.SetBool("IsDead", true);
     }
-    
+
     public override void Respawn()
     {
         // Stop any attack or movement coroutine left from before death.
@@ -716,6 +941,10 @@ public class Crab : BaseEnemy
         target = null;
         direction = Vector2.zero;
         facingDirection = Vector2.zero;
+
+        isAvoidingWall = false;
+        avoidanceSide = 0;
+        clearPathTimer = 0f;
 
         armorPhase = 0;
         hasMovedToArenaCenter = false;
@@ -745,10 +974,10 @@ public class Crab : BaseEnemy
 
         // Notify anything listening to armor phase changes, e.g. the health bar.
         status.SetArmor(0);
-        
+
         OnArmorPhaseChange?.Invoke();
         OnArmorChange?.Invoke();
     }
 
-    
+
 }

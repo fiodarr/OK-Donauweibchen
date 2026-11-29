@@ -43,6 +43,10 @@ public class Hitbox : MonoBehaviour
         spriteRenderer.enabled = false;
         }
     }
+    public Vector2 GetHitboxPos()
+    {
+        return hitbox.transform.position;
+    }
 
     protected virtual void OnTriggerStay2D(Collider2D other)
     {

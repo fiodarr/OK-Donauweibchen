@@ -256,6 +256,13 @@ MonoBehaviour:
   attackRange: 3
   detectionPivot: {fileID: 8488857442185102340}
   moveSpeed: 2
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  wallCheckRadius: 0.63
+  wallCheckDistance: 1.7
+  wallAvoidanceAngle: 46.3
+  wallClearDelay: 0.41
   animator: {fileID: 6456804373932921073}
   attack:
     damage:
