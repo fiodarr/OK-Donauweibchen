@@ -55,9 +55,9 @@ public class PlayerCombat : MonoBehaviour
     private int availableDashes = 1;
     private int maxDashes = 1;
 
-    public bool LockMove => currentState != CombatState.Default || externalActionLock;
+    public bool LockMove => currentState != CombatState.Default || externalActionLock || attackActionMoveLock;
     public bool CanAttack => currentState == CombatState.Default && !externalActionLock;
-    private bool externalActionLock;
+    private bool externalActionLock, attackActionMoveLock;
     [SerializeField] private Animator animator;
 
     public bool hasFishingRod = false;
@@ -67,6 +67,8 @@ public class PlayerCombat : MonoBehaviour
 
     private int comboIndex = 0;
     private float lastAttackTime;
+
+
 
     private void Update()
     {
@@ -151,7 +153,11 @@ public class PlayerCombat : MonoBehaviour
 
         currentNearestEnemy?.TryDrawKickTrajectory(playerPivot.position);
     }
-
+    private void ResetCombo()
+    {
+        comboIndex = 0;
+        attackActionMoveLock = false;
+    }
     private void TryAttack()
     {
         animator.SetInteger("attackType",0);
@@ -165,7 +171,7 @@ public class PlayerCombat : MonoBehaviour
             if (previousAttack == null ||
                 Time.time - lastAttackTime > previousAttack.comboTime)
             {
-                comboIndex = 0;
+                ResetCombo();
             }
         }
         
@@ -185,7 +191,7 @@ public class PlayerCombat : MonoBehaviour
             if (previousAttack == null ||
                 Time.time - lastAttackTime > previousAttack.comboTime)
             {
-                comboIndex = 0;
+                ResetCombo();
             }
         }
 
@@ -194,13 +200,13 @@ public class PlayerCombat : MonoBehaviour
 
     private IEnumerator PerformAttack(Weapon weapon)
     {
-
+        attackActionMoveLock = true;
         animator.SetFloat("attackIndex",comboIndex);
         animator.SetBool("IsAttacking",true);
         currentState = CombatState.Attacking;
 
         AttackData attack = weapon.GetAttack(comboIndex);
-
+       
 
         if (attack == null)
         {
@@ -271,12 +277,13 @@ public class PlayerCombat : MonoBehaviour
 
         if (comboIndex >= weapon.attacks.Length)
         {
-            comboIndex = 0;
+            ResetCombo();
             animator.SetBool("IsAttacking", false);
         }
     
 
         currentState = CombatState.Default;
+
     }
 
     private void Dash()
@@ -363,6 +370,7 @@ public class PlayerCombat : MonoBehaviour
         {
             animator.SetBool("IsAttacking", false);
             animator.SetFloat("attackIndex",0);
+            ResetCombo();
         }
     }
     private IEnumerator Swing(bool isSmart)
@@ -441,12 +449,14 @@ public class PlayerCombat : MonoBehaviour
     private void Rest()
     {
         currentState = CombatState.Resting;
+
         //TODO: sart resting animation
     }
 
     private void FinishRest()
     {
         currentState = CombatState.Default;
+        attackActionMoveLock = false;
         //TODO: end resting animation
     }
 
