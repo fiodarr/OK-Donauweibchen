@@ -71,6 +71,7 @@ public class Crab : BaseEnemy
     public bool HasArmor => status.GetArmor() > 0;
     
     public event Action OnArmorPhaseChange;
+    public event Action OnArmorChange;
 
     private enum AttackType
     {
@@ -94,8 +95,6 @@ public class Crab : BaseEnemy
         hookPointInitialX = hookPoint.transform.localPosition.x;
         hookPointInitialY = hookPoint.transform.localPosition.y;
         characterSorting = GetComponent<CharacterSorting>();
-
-        
     }
 
     protected override void Start()
@@ -128,13 +127,16 @@ public class Crab : BaseEnemy
         if (armorPhase == 0 && hpPercent <= 0.66f)
         {
             status.SetArmor(999999);
+            OnArmorChange?.Invoke();
             armorPhase = 1;
         }
         else if (armorPhase == 1 && hpPercent <= 0.33f)
         {
             status.SetArmor(999999);
+            OnArmorChange?.Invoke();
             armorPhase = 2;
         }
+        
     }
 
     private void FixedUpdate()
@@ -269,7 +271,12 @@ public class Crab : BaseEnemy
 
     private void RefreshDirection(Vector2 direction)
     {
-        facingDirection = direction.normalized;
+        facingDirection = new Vector2(
+            Mathf.Sign(direction.x),
+            Mathf.Sign(direction.y)
+        ).normalized;
+        
+        Debug.Log("Currently Facing: " + facingDirection);
 
         animator.SetFloat("DirY", direction.y);
 
@@ -580,6 +587,7 @@ public class Crab : BaseEnemy
     {
         Debug.Log("RemoveArmour");
         status.SetArmor(0);
+        OnArmorChange?.Invoke();
         OnArmorPhaseChange?.Invoke();
     }
 
@@ -739,5 +747,8 @@ public class Crab : BaseEnemy
         status.SetArmor(0);
         
         OnArmorPhaseChange?.Invoke();
+        OnArmorChange?.Invoke();
     }
+
+    
 }
