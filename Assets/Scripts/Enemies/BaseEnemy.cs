@@ -290,8 +290,12 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
         Vector2 trajectoryOrigin = enemyPosition - kickDirection * 0.5f;
     
         lastKickDirection = kickDirection;
-        
-        kickPrompt.Show();
+
+        if (!kickPrompt.IsShown)
+        {
+            kickPrompt.Show();
+        }
+
         kickTrajectory.Draw(
             trajectoryOrigin,
             kickDirection,

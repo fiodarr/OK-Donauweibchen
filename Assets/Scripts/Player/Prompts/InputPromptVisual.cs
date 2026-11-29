@@ -7,8 +7,13 @@ public class InputPromptVisual: MonoBehaviour
     [SerializeField] private GameObject visuals;
     [SerializeField] private Image image;
     
+    private bool isShown = false;
+    public bool IsShown => isShown;
+    
     public void Show()
     {
+        isShown = true;
+        
         ChangeSprite();
         
         //check if parent is flipped
@@ -40,6 +45,8 @@ public class InputPromptVisual: MonoBehaviour
     
     public void Hide()
     {
+        isShown = false;
+        
         visuals.SetActive(false);
     }
     
