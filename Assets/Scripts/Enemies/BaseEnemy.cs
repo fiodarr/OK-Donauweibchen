@@ -120,6 +120,7 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
         SetState(EnemyState.Died);
 
         StopAllCoroutines();
+        HideKickVisuals();
        
         HitStopManager.Instance.Stop(0.4f, 0f);
         CameraShake.Instance.Shake(0.02f,0.04f);
@@ -290,12 +291,19 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
     
         lastKickDirection = kickDirection;
         
+        kickPrompt.Show();
         kickTrajectory.Draw(
             trajectoryOrigin,
             kickDirection,
             5f //TODO: the max length of this trajectory - to be calculated later
         );
         
+    }
+
+    public void HideKickTrajectory()
+    {
+        kickTrajectory.Hide();
+        kickPrompt.Hide();
     }
     
 
@@ -419,5 +427,10 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
     public EnemyState GetState()
     {
         return currentState;
+    }
+    
+    private void HideKickVisuals()
+    {
+        kickTrajectory.Hide();
     }
 }

@@ -14,6 +14,7 @@ public class TutorialFinishDoor: MonoBehaviour, IHookable
         doorObject.Disappear();
         closed.SetActive(false);
         open.SetActive(true);
+        isUnlocked = true;
     }
 
     public Vector2 GetPosition()

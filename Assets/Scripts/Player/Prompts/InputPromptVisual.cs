@@ -10,6 +10,26 @@ public class InputPromptVisual: MonoBehaviour
     public void Show()
     {
         ChangeSprite();
+        
+        //check if parent is flipped
+        bool shouldFlip = false;
+        Transform parent = transform.parent;
+
+        while (parent != null)
+        {
+            if (parent.localScale.x < 0)
+            {
+                shouldFlip = true;
+                break;
+            }
+
+            parent = parent.parent;
+        }
+
+        Vector3 scale = transform.localScale;
+        scale.x = shouldFlip ? -scale.x : scale.x;
+        transform.localScale = scale;
+        
         visuals.SetActive(true);
     }
 

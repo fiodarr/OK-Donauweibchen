@@ -83,6 +83,7 @@ public class FishingRodAimEffect : MonoBehaviour
     // Cached mask state
     private Vector2 lastMaskPlayerPosition;
     private Vector2 lastMaskAimDirection;
+    private Vector2 lastInputAimDirection;
     private bool hasPreviousMask;
 
     // Shader property IDs
@@ -262,7 +263,9 @@ public class FishingRodAimEffect : MonoBehaviour
             inputHandler.AimDirection.normalized;
 
         if (aimDirectionWorld.sqrMagnitude < 0.0001f)
-            aimDirectionWorld = Vector2.up;
+            aimDirectionWorld = lastInputAimDirection;
+        
+        lastInputAimDirection = aimDirectionWorld;
 
         Vector3 playerScreenPosition =
             gameplayCamera.WorldToScreenPoint(player.position);

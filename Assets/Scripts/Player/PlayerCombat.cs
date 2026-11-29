@@ -112,21 +112,44 @@ public class PlayerCombat : MonoBehaviour
     private void UpdateNearestEnemy()
     {
         if (currentState == CombatState.Attacking)
+        {
+            currentNearestEnemy?.HideKickTrajectory();
+            currentNearestEnemy = null;
             return;
-        
+        }
+
         Collider2D[] enemies = Physics2D.OverlapCircleAll(
             playerPivot.position,
             nearestEnemyDetectionRadius,
             enemyLayer
         );
 
+        BaseEnemy nearestEnemy = null;
+        float closestDistance = float.MaxValue;
+
         foreach (Collider2D enemyCollider in enemies)
         {
-            if (!enemyCollider.TryGetComponent(out BaseEnemy enemy))
+            BaseEnemy enemy = enemyCollider.GetComponentInParent<BaseEnemy>();
+
+            if (enemy == null)
                 continue;
 
-            enemy.TryDrawKickTrajectory(playerPivot.position);
+            float distance = ((Vector2)enemy.transform.position - (Vector2)playerPivot.position).sqrMagnitude;
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                nearestEnemy = enemy;
+            }
         }
+
+        if (currentNearestEnemy != nearestEnemy)
+        {
+            currentNearestEnemy?.HideKickTrajectory();
+            currentNearestEnemy = nearestEnemy;
+        }
+
+        currentNearestEnemy?.TryDrawKickTrajectory(playerPivot.position);
     }
 
     private void TryAttack()
@@ -301,7 +324,6 @@ public class PlayerCombat : MonoBehaviour
         UpdateUtility();
         currentState = CombatState.ChoosingTarget;
         GameManager.Instance.SetAimingSlowMotion(true);
-        equippedUtilityItem.ShowChosenTargetSprite();
     }
     
     private void TryFinishUtility()
@@ -388,6 +410,9 @@ public class PlayerCombat : MonoBehaviour
         {
             StopCoroutine(currentUtilityCoroutine);
             currentUtilityCoroutine = null;
+            //animator.SetTrigger("endPull");
+            animator.ResetTrigger("cast");
+            animator.ResetTrigger("pull");
             animator.SetTrigger("endPull");
         }
 
@@ -396,7 +421,10 @@ public class PlayerCombat : MonoBehaviour
             || currentState == CombatState.ChoosingTarget)
         {
             currentState = CombatState.Default;
+            
         }
+        
+        
     }
     
     public void SetExternalActionLock(bool locked)

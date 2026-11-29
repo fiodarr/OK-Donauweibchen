@@ -7,7 +7,7 @@ public class baseChest : MonoBehaviour, IHookable
 
     [SerializeField] GameObject particles;
 
-    bool isOpen;
+    bool isOpen = false;
 
     public Vector2 GetPosition()
     {
