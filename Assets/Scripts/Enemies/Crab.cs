@@ -195,7 +195,7 @@ public class Crab : BaseEnemy
 
         direction = ((Vector2)target.position - Rb.position).normalized;
 
-        RefreshDirection(direction);
+        //RefreshDirection(direction);
 
         float distance = Vector2.Distance(Rb.position, target.position);
 
@@ -413,7 +413,11 @@ public class Crab : BaseEnemy
 
         Debug.Log("Currently Facing: " + facingDirection);
 
-        animator.SetFloat("DirY", direction.y);
+        animator.SetFloat("DirY", facingDirection.y);
+
+        if (characterSorting != null)
+            characterSorting.SetFacingDirection(facingDirection.x);
+
 
         if (characterSorting != null)
             characterSorting.SetFacingDirection(direction.x);
