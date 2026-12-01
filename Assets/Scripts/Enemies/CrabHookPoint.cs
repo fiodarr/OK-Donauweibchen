@@ -1,8 +1,10 @@
 ﻿using UnityEngine;
-public class CrabHookPoint: MonoBehaviour, IHookable
+public class CrabHookPoint: HookableObjectBase
 {
-    [SerializeField] private GameObject pivot;
     [SerializeField] private Crab crab;
+    [SerializeField] private SpriteRenderer armor;
+    [SerializeField] private Sprite normalSouth, normalNorth, brokenSouth, brokenNorth;
+    
     public bool canHook = true;
 
     private void Start()
@@ -10,8 +12,32 @@ public class CrabHookPoint: MonoBehaviour, IHookable
         crab.OnArmorChange += UpdateHookPointActivity;
         UpdateHookPointActivity();
     }
+
+    private void OnEnable()
+    {
+        crab.OnFacingDirectionChange += UpdateSprite;
+    }
+
+    private void OnDisable()
+    {
+        crab.OnFacingDirectionChange -= UpdateSprite;
+    }
+
+    private void UpdateSprite(int armorStage, Vector2 directionOfLook)
+    {
+        if (directionOfLook.y > 0)
+        {
+            armor.sortingOrder = 4;
+            armor.sprite = armorStage == 2 ? brokenSouth : normalSouth;
+        }
+        else
+        {
+            armor.sortingOrder = 2;
+            armor.sprite = armorStage == 2 ? brokenNorth : normalNorth;
+        }
+    }
     
-    public void Hook(Vector2 origin, Vector2 direction, float offset, float pullSpeed)
+    public override void Hook(Vector2 origin, Vector2 direction, float offset, float pullSpeed)
     {
         if (crab.IsPointBehind(origin) && crab.HasArmor)
         {
@@ -19,12 +45,7 @@ public class CrabHookPoint: MonoBehaviour, IHookable
         }
     }
 
-    public Vector2 GetPosition()
-    {
-        return pivot.transform.position;
-    }
-
-    public bool AllowedToHook()
+    public override bool AllowedToHook()
     {
         if (!crab.IsPointBehind(crab.GetTarget().transform.position))
         {

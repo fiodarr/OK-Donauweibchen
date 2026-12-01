@@ -48,8 +48,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 101d44b4ab01404f95a871774b1d65aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrabHookPoint
-  pivot: {fileID: 2820167768874486332}
+  hookableHint: {fileID: 0}
+  pivot: {fileID: 4085126759136663095}
   crab: {fileID: 0}
+  armor: {fileID: 8058784272686445144}
+  normalSouth: {fileID: 8468930436766383723, guid: 3fff33a9999158c4aa68b19d43732949, type: 3}
+  normalNorth: {fileID: 4652161595844578482, guid: 8d7930baac9d6424392ed3de9ac9597d, type: 3}
+  brokenSouth: {fileID: -8549045589832119097, guid: 664cfcbf9f9418e46b8f3947ed64cf64, type: 3}
+  brokenNorth: {fileID: -4893039439783488877, guid: a8337b380e061324394f71761bc9aab6, type: 3}
   canHook: 1
 --- !u!61 &1214426481568434080
 BoxCollider2D:
@@ -89,7 +95,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 1.565, y: 1.92}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -173,8 +179,8 @@ SpriteRenderer:
   m_SortingLayer: 7
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 1ba57e6e1c136dc438b231868bb2bcfa, type: 3}
-  m_Color: {r: 1, g: 0.11792451, b: 0.11792451, a: 1}
+  m_Sprite: {fileID: 8468930436766383723, guid: 3fff33a9999158c4aa68b19d43732949, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
