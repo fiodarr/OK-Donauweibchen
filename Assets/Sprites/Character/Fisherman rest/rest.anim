@@ -23,7 +23,7 @@ AnimationClip:
     - time: 0
       value: {fileID: 21300000, guid: cc177c03a5785f341abb8bad22af193e, type: 3}
     - time: 0.083333336
-      value: {fileID: 21300000, guid: f32c0a96ba680d94da34fddb4d883748, type: 3}
+      value: {fileID: 21300000, guid: 85b158e4ca240e74b9f5067a413cec41, type: 3}
     - time: 0.16666667
       value: {fileID: 21300000, guid: 00ae9c280ecee744c81e8409eafdd238, type: 3}
     - time: 0.25
@@ -67,7 +67,7 @@ AnimationClip:
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
     - {fileID: 21300000, guid: cc177c03a5785f341abb8bad22af193e, type: 3}
-    - {fileID: 21300000, guid: f32c0a96ba680d94da34fddb4d883748, type: 3}
+    - {fileID: 21300000, guid: 85b158e4ca240e74b9f5067a413cec41, type: 3}
     - {fileID: 21300000, guid: 00ae9c280ecee744c81e8409eafdd238, type: 3}
     - {fileID: 21300000, guid: bcd8ad30a741cdb45a0beaa0c25f216f, type: 3}
     - {fileID: 21300000, guid: afcee3ad1ef272842b7eb63625828255, type: 3}
@@ -88,7 +88,7 @@ AnimationClip:
     m_Level: 0
     m_CycleOffset: 0
     m_HasAdditiveReferencePose: 0
-    m_LoopTime: 1
+    m_LoopTime: 0
     m_LoopBlend: 0
     m_LoopBlendOrientation: 0
     m_LoopBlendPositionY: 0

@@ -66,6 +66,7 @@ public class PlayerStatus : EntityStatus
     {
         deathSnap.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
         deathSnap.release();
+        movementLocked = false;
         RestSpotManager.Instance.RespawnPlayer();
     }
 }

@@ -9,11 +9,16 @@ public class RestSpotManager : MonoBehaviour
     public Transform player;
     public List<BaseEnemy> enemies;
     [SerializeField] private RestSpot lastRestSpot;
-    private bool isResting;
+    private bool isResting = false;
 
     private void Awake()
     {
         Instance = this;
+    }
+
+    private void Start()
+    {
+        playerComponents.inputHandler.ExitRestSpot += ExitRestSpot;
     }
 
     public void ActivateRestSpot(RestSpot restSpot)
@@ -29,18 +34,20 @@ public class RestSpotManager : MonoBehaviour
     // Called when the player interacts with a RestSpot.
     public void RestAtRestSpot(RestSpot restSpot)
     {
-        if (isResting)
-        {
-            FinishResting();
-            RespawnEnemies();
-        }
-        else
-        {
-
+        if(!isResting){
             isResting = true;
             playerComponents.lantern.Refill();
             ActivateRestSpot(restSpot);
             playerComponents.status.Rest();
+        }
+    }
+
+    private void ExitRestSpot()
+    {
+        if (isResting)
+        {
+            FinishResting();
+            RespawnEnemies();
         }
     }
 
@@ -69,8 +76,7 @@ public class RestSpotManager : MonoBehaviour
         playerComponents.transform.position =
             lastRestSpot.transform.position + Vector3.up;
 
-        playerComponents.status.Rest();
-        playerComponents.status.FinishRest();
+        playerComponents.status.ResetStatus();
         playerComponents.lantern.RestoreLight();
         RespawnEnemies();
     }

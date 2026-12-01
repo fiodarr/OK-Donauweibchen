@@ -86,6 +86,7 @@ public class PlayerInputHandler : MonoBehaviour
     public event Action Heal;
 
     public event Action DialogueNext;
+    public event Action ExitRestSpot;
     
     
     private bool fishingRodPressed = false;
@@ -176,6 +177,11 @@ public class PlayerInputHandler : MonoBehaviour
         if (inputActions.Player.Evade.WasPressedThisFrame())
         {
             Dash?.Invoke();
+        }
+
+        if (inputActions.Player.Heal.WasPressedThisFrame())
+        {
+            ExitRestSpot?.Invoke();
         }
         
         UpdateFishingRodInput();

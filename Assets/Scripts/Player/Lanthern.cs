@@ -230,6 +230,7 @@ public class Lantern : MonoBehaviour
     public void RestoreLight()
     {
         StopBlink();
+        Refill();
 
         if (fadeCoroutine != null)
         {

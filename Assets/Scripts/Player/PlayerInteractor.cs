@@ -61,6 +61,8 @@ public class PlayerInteractor : MonoBehaviour
 
     private void Interact()
     {
+        if (!playerComponents.combat.CanAttack) return;
+        
         if (detectedInteractable == null) return;
         
         if (Vector2.Distance(detectedInteractable.transform.position, transform.position) < interactionRadius) 

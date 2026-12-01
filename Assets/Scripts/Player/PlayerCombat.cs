@@ -450,15 +450,31 @@ public class PlayerCombat : MonoBehaviour
     private void Rest()
     {
         currentState = CombatState.Resting;
-
-        //TODO: sart resting animation
+        animator.SetTrigger("rest");
+        animator.SetBool("IsMoving", false);
     }
 
     private void FinishRest()
     {
-        currentState = CombatState.Default;
         attackActionMoveLock = false;
-        //TODO: end resting animation
+        animator.SetTrigger("restEnd");
+        animator.ResetTrigger("rest");
+        StartCoroutine(WaitForRestUp());
+    }
+
+    private IEnumerator WaitForRestUp()
+    {
+        
+        yield return new WaitUntil(() =>
+            animator.GetCurrentAnimatorStateInfo(0).IsName("restUp")
+        );
+        
+        yield return new WaitUntil(() =>
+            animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 0.5f
+        );
+        
+        currentState = CombatState.Default;
+        animator.ResetTrigger("restEnd");
     }
 
     public void UpgradeDash()
