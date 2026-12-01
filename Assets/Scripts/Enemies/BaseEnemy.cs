@@ -438,6 +438,7 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
     
     private void HideKickVisuals()
     {
-        kickTrajectory.Hide();
+        if (kickTrajectory != null) 
+            kickTrajectory.Hide();
     }
 }

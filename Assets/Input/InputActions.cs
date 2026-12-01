@@ -244,7 +244,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""id"": ""1294b681-9173-49f7-8406-e3729dd5b30c"",
                     ""path"": ""<Gamepad>/leftStick"",
                     ""interactions"": """",
-                    ""processors"": """",
+                    ""processors"": ""StickDeadzone(min=0.3)"",
                     ""groups"": """",
                     ""action"": ""Move"",
                     ""isComposite"": false,
