@@ -425,6 +425,8 @@ public class Crab : BaseEnemy
 
         hookPoint.transform.localPosition = position;
     }
+    
+    
 
     public bool IsPointBehind(Vector2 point)
     {
@@ -432,7 +434,7 @@ public class Crab : BaseEnemy
 
         float dot = Vector2.Dot(facingDirection, directionToPoint);
 
-        return dot < -0.5f;
+        return dot < -0f;
     }
 
     private void DetectPlayer()
@@ -770,6 +772,20 @@ public class Crab : BaseEnemy
 
         if (GetState() == EnemyState.Attack)
             SetState(EnemyState.Idle);
+    }
+    
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+    
+        Vector2 position = Application.isPlaying && Rb != null
+            ? Rb.position
+            : (Vector2)transform.position;
+    
+        Gizmos.DrawLine(
+            position,
+            position + facingDirection * 5f
+        );
     }
 
     private void OnDrawGizmosSelected()
