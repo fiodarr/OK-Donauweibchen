@@ -395,6 +395,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FallingShip
   anim: {fileID: 1500223349977563843}
+  newRestSpot: {fileID: 0}
+  soundDelay: 1.69
   StartedFalling: 0
 --- !u!1 &5617532212635085462
 GameObject:
