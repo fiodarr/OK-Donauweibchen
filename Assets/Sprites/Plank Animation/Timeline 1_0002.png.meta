@@ -108,10 +108,10 @@ TextureImporter:
         serializedVersion: 2
         x: 1053
         y: 495
-        width: 227
+        width: 259
         height: 386
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -124,33 +124,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: Timeline 1_0002_1
-      rect:
-        serializedVersion: 2
-        x: 1163
-        y: 594
-        width: 146
-        height: 178
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8bde1e76aba248b30800000000000000
-      internalID: 4288599725258698168
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 76c9e9ed8b6e4c44d944c5a5b1180964
     internalID: 0
     vertices: []
     indices: 
