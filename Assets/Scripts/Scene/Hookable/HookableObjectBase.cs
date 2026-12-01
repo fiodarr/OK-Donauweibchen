@@ -5,9 +5,17 @@ public abstract class HookableObjectBase : MonoBehaviour, IHookable
 {
     [SerializeField] private GameObject hookableHint;
     [SerializeField] private Transform pivot;
+    [SerializeField] private bool reusable = true;
+    protected bool alreadyUsed = false;
+    
 
     public void ShowHint()
     {
+        if (reusable && alreadyUsed)
+        {
+            return;
+        }
+        
         if (hookableHint)
             hookableHint.SetActive(true);
     }

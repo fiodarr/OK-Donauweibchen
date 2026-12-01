@@ -15,6 +15,7 @@ public class TutorialFinishDoor: HookableObjectBase
         closed.SetActive(false);
         open.SetActive(true);
         isUnlocked = true;
+        alreadyUsed = true;
     }
 
     public override bool AllowedToHook()

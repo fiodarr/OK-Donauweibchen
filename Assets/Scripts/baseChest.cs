@@ -20,6 +20,7 @@ public class baseChest : HookableObjectBase
         {
             animator.SetTrigger("open");
             isOpen = true;
+            alreadyUsed = true;
         }
     }
 

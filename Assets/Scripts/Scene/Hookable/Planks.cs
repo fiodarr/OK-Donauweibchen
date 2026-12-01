@@ -11,6 +11,10 @@ public class Planks: HookableObjectBase
     {
         animator.SetTrigger("Hooked");
         isBroken = true;
+        alreadyUsed = true;
+        
+        CameraShake.Instance.Shake(0.1f, 0.1f);
+        GamepadVibration.Instance.Vibrate(0.1f, 0.1f);
     }
 
     public override bool AllowedToHook()
