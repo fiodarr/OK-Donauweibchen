@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class baseChest : MonoBehaviour, IHookable
+public class baseChest : HookableObjectBase
 {
     [SerializeField] GameObject[] loot;
     [SerializeField] Animator animator;
@@ -9,17 +9,12 @@ public class baseChest : MonoBehaviour, IHookable
 
     bool isOpen = false;
 
-    public Vector2 GetPosition()
-    {
-        return transform.position;
-    }
-
-    public bool AllowedToHook()
+    public override bool AllowedToHook()
     {
         return !isOpen;
     }
 
-    public void Hook(Vector2 origin, Vector2 direction, float offset, float pullSpeed)
+    public override void Hook(Vector2 origin, Vector2 direction, float offset, float pullSpeed)
     {
         if (!isOpen)
         {

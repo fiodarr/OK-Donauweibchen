@@ -1,0 +1,56 @@
+﻿using System;
+using UnityEngine;
+
+public abstract class HookableObjectBase : MonoBehaviour, IHookable
+{
+    [SerializeField] private GameObject hookableHint;
+    [SerializeField] private Transform pivot;
+
+    public void ShowHint()
+    {
+        if (hookableHint)
+            hookableHint.SetActive(true);
+    }
+
+    public void HideHint()
+    {
+        if (hookableHint)
+            hookableHint.SetActive(false);
+    }
+
+    public void FoundObject()
+    {
+        HideHint();
+    }
+
+    public void UnfoundObject()
+    {
+        ShowHint();
+    }
+
+    public abstract void Hook(
+        Vector2 origin,
+        Vector2 direction,
+        float offset,
+        float pullSpeed
+    );
+
+    public Vector2 GetPosition()
+    {
+        if (pivot) {
+            return pivot.position;
+        }
+        return this.transform.position;
+    }
+
+    public Vector2 GetVisualPosition()
+    {
+        if (hookableHint)
+        {
+            return (Vector2)hookableHint.transform.position - new Vector2(0, 1.5f);
+        }
+        return this.transform.position;
+    }
+
+    public abstract bool AllowedToHook();
+}

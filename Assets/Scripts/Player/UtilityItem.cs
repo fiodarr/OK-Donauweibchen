@@ -21,6 +21,7 @@ public class UtilityItem: MonoBehaviour
     public float pullTime = 0.3f;
 
     private HashSet<IHookable> hookables = new HashSet<IHookable>();
+    private HookableObjectBase focusedObject;
 
     public void UpdateLookupDirection(Vector2 direction)
     {
@@ -88,16 +89,43 @@ public class UtilityItem: MonoBehaviour
             target = targetChooseDefault.GetTarget(pivot);
         }
         
+        if(isSmart || target == null)
+            UpdateFocusedObject(target);
+        
         if (target != null && isSmart)
         {
+            
+            Vector2 position;
+            if (focusedObject) 
+                position = focusedObject.GetVisualPosition();
+            else
+                position = target.GetPosition();
+            
             ShowChosenTargetSprite();
-            chosenTargetSprite.transform.position = target.GetPosition() + new Vector2(0, 1.5f);
-            //chosenTargetSprite.transform.position = target.GetPosition() + target.GetOffset();
+            chosenTargetSprite.transform.position = position + new Vector2(0, 1.5f);
+            //chosenTargetSprite.transform.position = target.GetPosition() + target.GetOffset(); <- do this
         }
         else
         {
             HideChosenTargetSprite();
         }
+    }
+    
+    private void UpdateFocusedObject(IHookable newFocus)
+    {
+        HookableObjectBase newObject = newFocus as HookableObjectBase;
+
+        if (focusedObject == newObject)
+            return;
+
+        if (focusedObject != null)
+            focusedObject.UnfoundObject();
+
+        focusedObject = newObject;
+
+        if (focusedObject != null)
+            focusedObject.FoundObject();
+        
     }
 
     public void HideChosenTargetSprite()

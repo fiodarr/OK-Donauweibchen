@@ -1,13 +1,13 @@
 ﻿using UnityEngine;
 
-public class TutorialFinishDoor: MonoBehaviour, IHookable
+public class TutorialFinishDoor: HookableObjectBase
 {
     [SerializeField] private FinishDoor doorObject;
 
     [SerializeField] private GameObject closed,open;
     private bool isUnlocked = false;
 
-    public void Hook(Vector2 origin, Vector2 direction, float offset, float pullSpeed)
+    public override void Hook(Vector2 origin, Vector2 direction, float offset, float pullSpeed)
     {
         Debug.Log("TryUnlock");
         if (isUnlocked) return;
@@ -17,12 +17,7 @@ public class TutorialFinishDoor: MonoBehaviour, IHookable
         isUnlocked = true;
     }
 
-    public Vector2 GetPosition()
-    {
-        return transform.position;
-    }
-
-    public bool AllowedToHook()
+    public override bool AllowedToHook()
     {
         return !isUnlocked;
     }

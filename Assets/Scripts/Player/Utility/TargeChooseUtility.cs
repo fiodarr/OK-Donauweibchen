@@ -39,8 +39,7 @@ public class TargetChooseUtility : MonoBehaviour
                 targetPosition
             );
 
-            if (distance < closestDistance &&
-                CanHookTarget(pivot, targetPosition))
+            if (distance < closestDistance && CanHookTarget(pivot, targetPosition))
             {
                 closestDistance = distance;
                 closest = h;
