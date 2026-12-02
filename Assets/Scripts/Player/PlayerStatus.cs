@@ -36,6 +36,9 @@ public class PlayerStatus : EntityStatus
         {
 
         }
+        playerComponents.lantern.Blink();
+        CameraShake.Instance.Shake(0.1f,0.1f);
+        HitStopManager.Instance.Stop(0.1f, 0f);
     }
 
     public void Rest()

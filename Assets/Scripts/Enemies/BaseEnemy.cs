@@ -122,7 +122,7 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
         StopAllCoroutines();
         HideKickVisuals();
        
-        HitStopManager.Instance.Stop(0.4f, 0f);
+        HitStopManager.Instance.Stop(0.1f, 0f);
         CameraShake.Instance.Shake(0.02f,0.04f);
         GamepadVibration.Instance.Vibrate(2, 0.05f);
         Rb.linearVelocity = Vector2.zero;
