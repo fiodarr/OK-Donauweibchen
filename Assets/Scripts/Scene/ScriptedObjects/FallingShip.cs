@@ -9,6 +9,7 @@ public class FallingShip: TriggerableObject
     [SerializeField] private Animator anim;
     [SerializeField] private RestSpot newRestSpot;
     [SerializeField] private float soundDelay = 3f;
+    [SerializeField] private EventReference boatFallSound;
     
     private bool used = false;
 
@@ -28,6 +29,6 @@ public class FallingShip: TriggerableObject
     private IEnumerator PlayBoatFallSound()
     {
         yield return new WaitForSeconds(soundDelay);
-        RuntimeManager.PlayOneShot("event:/BoatFall", transform.position);
+        RuntimeManager.PlayOneShot(boatFallSound, transform.position);
     }
 }
