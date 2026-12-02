@@ -481,4 +481,9 @@ public class PlayerCombat : MonoBehaviour
     {
         maxDashes = 2;
     }
+    
+    public void CancelUpgradeDash()
+    {
+        maxDashes = 1;
+    }
 }

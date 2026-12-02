@@ -12,6 +12,7 @@ public class PlayerComponents : MonoBehaviour
     public Lantern lantern;
     public CameraController cameraController;
     public PlayerUpgrades playerUpgrades;
+    public PlayerInventory inventory;
 
     public void PickUpLantern()
     {

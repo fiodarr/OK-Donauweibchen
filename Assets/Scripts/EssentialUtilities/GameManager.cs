@@ -151,5 +151,10 @@ public class GameManager: MonoBehaviour
 
         aimingTimeScaleCoroutine = null;
     }
+
+    public void ChangeAimSlowMotion(float newValue = 0.6f)
+    {
+        
+    }
     
 }

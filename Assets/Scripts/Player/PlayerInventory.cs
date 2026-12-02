@@ -7,6 +7,7 @@ public class PlayerInventory : MonoBehaviour
     [SerializeField] private int pearlsCount;
 
     public event Action<int> OnPearlsChanged;
+    public event Action<int> OnUpgradePointsChanged;
 
     [SerializeField] private float attractionRadius = 4f;
     [SerializeField] private float scanInterval = 0.1f;
@@ -14,6 +15,8 @@ public class PlayerInventory : MonoBehaviour
     private readonly List<Collider2D> nearbyColliders = new();
     private ContactFilter2D pearlFilter;
     private float scanTimer;
+    
+    private int upgradePointsCount;
 
     private void Awake()
     {
@@ -74,6 +77,18 @@ public class PlayerInventory : MonoBehaviour
     {
         Gizmos.color = Color.cyan;
         Gizmos.DrawWireSphere(transform.position, attractionRadius);
+    }
+
+    public bool TryUseUpgradePoints(int count)
+    {
+        int newCount = upgradePointsCount - count;
+        if (newCount < 0)
+        {
+            return false;
+        }
+        upgradePointsCount = newCount;
+        OnUpgradePointsChanged?.Invoke(upgradePointsCount);
+        return true;
     }
     
 }

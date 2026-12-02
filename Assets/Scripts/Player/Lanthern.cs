@@ -260,4 +260,20 @@ public class Lantern : MonoBehaviour
         visuals.gameObject.SetActive(true);
         ui.gameObject.SetActive(true);
     }
+    
+    public void IncreaseMaxCharges(int amount)
+    {
+        maxCharges += amount;
+        currentCharges += amount;
+
+        OnChargesChanged?.Invoke(currentCharges, maxCharges);
+    }
+
+    public void DecreaseMaxCharges(int amount)
+    {
+        maxCharges = Mathf.Max(0, maxCharges - amount);
+        currentCharges = Mathf.Min(currentCharges, maxCharges);
+
+        OnChargesChanged?.Invoke(currentCharges, maxCharges);
+    }
 }

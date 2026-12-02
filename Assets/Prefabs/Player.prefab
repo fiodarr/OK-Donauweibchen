@@ -469,6 +469,7 @@ MonoBehaviour:
   lantern: {fileID: 8887739502799854354}
   cameraController: {fileID: 0}
   playerUpgrades: {fileID: 6689474791398008442}
+  inventory: {fileID: 6068226751599116961}
 --- !u!114 &8548561562341379343
 MonoBehaviour:
   m_ObjectHideFlags: 0
