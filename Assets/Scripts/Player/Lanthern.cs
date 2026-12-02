@@ -296,8 +296,7 @@ public class Lantern : MonoBehaviour
         ui.SetActive(true);
         UpdateLightLevels();
     }
-<<<<<<< Updated upstream
-    
+
     public void IncreaseMaxCharges(int amount)
     {
         maxCharges += amount;
@@ -314,6 +313,4 @@ public class Lantern : MonoBehaviour
         OnChargesChanged?.Invoke(currentCharges, maxCharges);
     }
 }
-=======
-}
->>>>>>> Stashed changes
+
