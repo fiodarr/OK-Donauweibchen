@@ -188,14 +188,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Planks
   hookableHint: {fileID: 7969766251618612119}
   pivot: {fileID: 7790452201391714408}
+  reusable: 1
   animator: {fileID: 4489274845158332471}
   breakSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 1367049422
+      Data2: 1123243539
+      Data3: -366633299
+      Data4: -950637245
+    Path: event:/Environment/Planks
 --- !u!61 &9000588967572041974
 BoxCollider2D:
   m_ObjectHideFlags: 0
