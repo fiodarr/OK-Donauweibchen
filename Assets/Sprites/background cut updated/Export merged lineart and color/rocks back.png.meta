@@ -105,27 +105,40 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: rocks back_0
+      name: rocks back_1
       rect:
         serializedVersion: 2
-        x: 9124
-        y: 5518
-        width: 4547
-        height: 1982
+        x: 8690
+        y: 5423
+        width: 3567
+        height: 2077
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2d7df434c9c4e96a0800000000000000
-      internalID: -6440626183065315374
+      spriteID: 118f603bd0d29db47a02b7dfa234522b
+      internalID: 3269699273504830931
       vertices: []
       indices: 
       edges: []

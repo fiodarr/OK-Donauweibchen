@@ -397,6 +397,13 @@ MonoBehaviour:
   anim: {fileID: 1500223349977563843}
   newRestSpot: {fileID: 0}
   soundDelay: 1.69
+  boatFallSound:
+    Guid:
+      Data1: 1043476534
+      Data2: 1156074538
+      Data3: -429716571
+      Data4: -444513291
+    Path: event:/Environment/BoatFall
   StartedFalling: 0
 --- !u!1 &5617532212635085462
 GameObject:
