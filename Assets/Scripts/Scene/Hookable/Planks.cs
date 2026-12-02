@@ -14,6 +14,7 @@ public class Planks: HookableObjectBase
         alreadyUsed = true;
         
         RuntimeManager.PlayOneShot(breakSound, transform.position);
+        RuntimeManager.PlayOneShot("event:/Fisherman/Attacks/Kick", transform.position);
         
         CameraShake.Instance.Shake(0.1f, 0.1f);
         GamepadVibration.Instance.Vibrate(0.1f, 0.1f);
