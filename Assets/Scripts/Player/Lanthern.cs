@@ -97,6 +97,11 @@ public class Lantern : MonoBehaviour
         float chargeRatio = maxCharges > 0
             ? Mathf.Clamp01((float)currentCharges / maxCharges)
             : 0f;
+        healthRatio += 0.2f; // Ensure the lantern is never completely dark
+        chargeRatio += 0.1f; // Ensure the lantern is never completely dark
+
+        healthRatio = Mathf.Clamp01(healthRatio);
+        chargeRatio = Mathf.Clamp01(chargeRatio);
 
         targetGlobalIntensity = originalGlobalIntensity * healthRatio;
         targetLanternIntensity = originalIntensity * chargeRatio;
