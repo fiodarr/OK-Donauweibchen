@@ -1,3 +1,4 @@
+
 using System;
 using System.Collections;
 using FMODUnity;
@@ -21,16 +22,19 @@ public class Lantern : MonoBehaviour
     [Header("Hit Blink")]
     [SerializeField] private int blinkCount = 1;
     [SerializeField] private float blinkInterval = 0.08f;
+    [SerializeField] private float blinkFadeDuration = 0.08f;
 
     [SerializeField] private EventReference healSound;
 
-    [SerializeField] private float blinkFadeDuration = 0.08f;
-
     [SerializeField] private GameObject visuals;
     [SerializeField] private GameObject ui;
+
     private int currentCharges;
     private float originalIntensity;
     private float originalGlobalIntensity;
+
+    private float targetLanternIntensity;
+    private float targetGlobalIntensity;
 
     private Coroutine fadeCoroutine;
     private Coroutine blinkCoroutine;
@@ -48,34 +52,68 @@ public class Lantern : MonoBehaviour
         playerComponents = GetComponentInParent<PlayerComponents>();
 
         currentCharges = maxCharges;
-        OnChargesChanged?.Invoke(currentCharges, maxCharges);
 
         if (lanternLight != null)
             originalIntensity = lanternLight.intensity;
 
         if (globalLight != null)
             originalGlobalIntensity = globalLight.intensity;
+
+        UpdateLightLevels();
     }
 
     private void OnEnable()
     {
         if (playerComponents != null)
+        {
             playerComponents.inputHandler.Heal += Use;
+            playerComponents.status.OnHealthChanged += HandleHealthChanged;
+
+            UpdateLightLevels();
+        }
     }
 
     private void OnDisable()
     {
         if (playerComponents != null)
+        {
             playerComponents.inputHandler.Heal -= Use;
+            playerComponents.status.OnHealthChanged -= HandleHealthChanged;
+        }
+    }
+
+    private void HandleHealthChanged(float currentHealth, float maxHealth)
+    {
+        UpdateLightLevels();
+    }
+
+    private void UpdateLightLevels()
+    {
+        float healthRatio = playerComponents != null
+            ? Mathf.Clamp01(playerComponents.status.GetHealth() /
+                            playerComponents.status.GetMaxHealth())
+            : 1f;
+
+        float chargeRatio = maxCharges > 0
+            ? Mathf.Clamp01((float)currentCharges / maxCharges)
+            : 0f;
+
+        targetGlobalIntensity = originalGlobalIntensity * healthRatio;
+        targetLanternIntensity = originalIntensity * chargeRatio;
+
+        StopBlink();
+
+        if (lanternLight != null)
+            lanternLight.intensity = targetLanternIntensity;
+
+        if (globalLight != null)
+            globalLight.intensity = targetGlobalIntensity;
     }
 
     public void Use()
     {
         if (isHealing || currentCharges <= 0)
-        {
-            Debug.Log("Lantern is empty!");
             return;
-        }
 
         PlayerStatus status = playerComponents.status;
 
@@ -97,10 +135,11 @@ public class Lantern : MonoBehaviour
         if (!status.IsDead && status.GetHealth() < status.GetMaxHealth())
         {
             status.Heal(healAmount);
-            Debug.Log("healed");
 
             currentCharges--;
             OnChargesChanged?.Invoke(currentCharges, maxCharges);
+
+            UpdateLightLevels();
         }
 
         yield return new WaitForSeconds(healEndDelay);
@@ -112,6 +151,7 @@ public class Lantern : MonoBehaviour
     {
         currentCharges = maxCharges;
         OnChargesChanged?.Invoke(currentCharges, maxCharges);
+        UpdateLightLevels();
     }
 
     public void Blink()
@@ -134,14 +174,15 @@ public class Lantern : MonoBehaviour
             while (elapsed < blinkFadeDuration)
             {
                 elapsed += Time.deltaTime;
-                float t = Mathf.Clamp01(elapsed / blinkFadeDuration);
-                t = Mathf.SmoothStep(0f, 1f, t);
+
+                float t = Mathf.SmoothStep(0f, 1f,
+                    Mathf.Clamp01(elapsed / blinkFadeDuration));
 
                 if (lanternLight != null)
-                    lanternLight.intensity = Mathf.Lerp(startLantern, originalIntensity * 0.3f, t);
+                    lanternLight.intensity = Mathf.Lerp(startLantern, targetLanternIntensity * 0.3f, t);
 
                 if (globalLight != null)
-                    globalLight.intensity = Mathf.Lerp(startGlobal, originalGlobalIntensity * 0.6f, t);
+                    globalLight.intensity = Mathf.Lerp(startGlobal, targetGlobalIntensity * 0.6f, t);
 
                 yield return null;
             }
@@ -151,24 +192,25 @@ public class Lantern : MonoBehaviour
             while (elapsed < blinkFadeDuration)
             {
                 elapsed += Time.deltaTime;
-                float t = Mathf.Clamp01(elapsed / blinkFadeDuration);
-                t = Mathf.SmoothStep(0f, 1f, t);
+
+                float t = Mathf.SmoothStep(0f, 1f,
+                    Mathf.Clamp01(elapsed / blinkFadeDuration));
 
                 if (lanternLight != null)
-                    lanternLight.intensity = Mathf.Lerp(originalIntensity * 0.3f, originalIntensity, t);
+                    lanternLight.intensity = Mathf.Lerp(targetLanternIntensity * 0.3f, targetLanternIntensity, t);
 
                 if (globalLight != null)
-                    globalLight.intensity = Mathf.Lerp(originalGlobalIntensity * 0.6f, originalGlobalIntensity, t);
+                    globalLight.intensity = Mathf.Lerp(targetGlobalIntensity * 0.6f, targetGlobalIntensity, t);
 
                 yield return null;
             }
         }
 
         if (lanternLight != null)
-            lanternLight.intensity = originalIntensity;
+            lanternLight.intensity = targetLanternIntensity;
 
         if (globalLight != null)
-            globalLight.intensity = originalGlobalIntensity;
+            globalLight.intensity = targetGlobalIntensity;
 
         blinkCoroutine = null;
     }
@@ -187,11 +229,8 @@ public class Lantern : MonoBehaviour
     {
         float elapsed = 0f;
 
-        float startLantern = lanternLight != null
-            ? lanternLight.intensity : 0f;
-
-        float startGlobal = globalLight != null
-            ? globalLight.intensity : 0f;
+        float startLantern = lanternLight != null ? lanternLight.intensity : 0f;
+        float startGlobal = globalLight != null ? globalLight.intensity : 0f;
 
         float duration = Mathf.Max(fadeDuration, globalFadeDuration);
 
@@ -238,11 +277,7 @@ public class Lantern : MonoBehaviour
             fadeCoroutine = null;
         }
 
-        if (lanternLight != null)
-            lanternLight.intensity = originalIntensity;
-
-        if (globalLight != null)
-            globalLight.intensity = originalGlobalIntensity;
+        UpdateLightLevels();
     }
 
     private void StopBlink()
@@ -257,9 +292,11 @@ public class Lantern : MonoBehaviour
     public void PickUp()
     {
         lanternLight.enabled = true;
-        visuals.gameObject.SetActive(true);
-        ui.gameObject.SetActive(true);
+        visuals.SetActive(true);
+        ui.SetActive(true);
+        UpdateLightLevels();
     }
+<<<<<<< Updated upstream
     
     public void IncreaseMaxCharges(int amount)
     {
@@ -277,3 +314,6 @@ public class Lantern : MonoBehaviour
         OnChargesChanged?.Invoke(currentCharges, maxCharges);
     }
 }
+=======
+}
+>>>>>>> Stashed changes
