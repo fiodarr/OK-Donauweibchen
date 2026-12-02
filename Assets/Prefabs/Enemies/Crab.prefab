@@ -434,6 +434,13 @@ MonoBehaviour:
       Data3: 690410919
       Data4: 1997300069
     Path: event:/Crab/Step
+  roarSound:
+    Guid:
+      Data1: -534910102
+      Data2: 1156890640
+      Data3: 1234878894
+      Data4: 49953979
+    Path: event:/Crab/Rage
   arenaCenter: {fileID: 0}
 --- !u!58 &5604348756490333627
 CircleCollider2D:
