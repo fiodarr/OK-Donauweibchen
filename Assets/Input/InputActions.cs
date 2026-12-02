@@ -950,6 +950,26 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""MenuUp"",
+                    ""type"": ""Button"",
+                    ""id"": ""451ba6ae-e439-43f0-9be4-a6a1255f7736"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""MenuDown"",
+                    ""type"": ""Button"",
+                    ""id"": ""217944ee-468d-4e12-bb3f-69b253445425"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -1033,7 +1053,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""2fff07e9-17ed-440e-a52d-40e0ef881dfe"",
-                    ""path"": """",
+                    ""path"": ""<Keyboard>/x"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -1044,7 +1064,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""dcca55ca-ea29-4ef0-afc9-db1d519f8064"",
-                    ""path"": """",
+                    ""path"": ""<DualShockGamepad>/buttonNorth"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -1055,11 +1075,77 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""d08bd93a-1081-4f5d-9f0a-84306678cda6"",
-                    ""path"": """",
+                    ""path"": ""<XInputController>/buttonNorth"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Expand"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4f3eed55-a806-4aba-97d2-8632668b9f82"",
+                    ""path"": ""<Keyboard>/w"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MenuUp"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""7246581f-f630-48e4-a96a-2984f56b1a39"",
+                    ""path"": ""<Gamepad>/leftStick/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MenuUp"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""754ddaca-e932-48c1-b4af-b682445b5b23"",
+                    ""path"": ""<Gamepad>/dpad/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MenuUp"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""aeada24b-97ce-4f36-b7a9-91cec2427646"",
+                    ""path"": ""<Keyboard>/s"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MenuDown"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""15b23e30-8ee2-4db7-b8b5-91959222384a"",
+                    ""path"": ""<Gamepad>/leftStick/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MenuDown"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f07c0a45-d6f6-4944-965c-024944b95a07"",
+                    ""path"": ""<Gamepad>/dpad/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MenuDown"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1089,6 +1175,8 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
         m_Menus_Confirm = m_Menus.FindAction("Confirm", throwIfNotFound: true);
         m_Menus_Back = m_Menus.FindAction("Back", throwIfNotFound: true);
         m_Menus_Expand = m_Menus.FindAction("Expand", throwIfNotFound: true);
+        m_Menus_MenuUp = m_Menus.FindAction("MenuUp", throwIfNotFound: true);
+        m_Menus_MenuDown = m_Menus.FindAction("MenuDown", throwIfNotFound: true);
     }
 
     ~@InputActions()
@@ -1476,6 +1564,8 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Menus_Confirm;
     private readonly InputAction m_Menus_Back;
     private readonly InputAction m_Menus_Expand;
+    private readonly InputAction m_Menus_MenuUp;
+    private readonly InputAction m_Menus_MenuDown;
     /// <summary>
     /// Provides access to input actions defined in input action map "Menus".
     /// </summary>
@@ -1499,6 +1589,14 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Menus/Expand".
         /// </summary>
         public InputAction @Expand => m_Wrapper.m_Menus_Expand;
+        /// <summary>
+        /// Provides access to the underlying input action "Menus/MenuUp".
+        /// </summary>
+        public InputAction @MenuUp => m_Wrapper.m_Menus_MenuUp;
+        /// <summary>
+        /// Provides access to the underlying input action "Menus/MenuDown".
+        /// </summary>
+        public InputAction @MenuDown => m_Wrapper.m_Menus_MenuDown;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1534,6 +1632,12 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
             @Expand.started += instance.OnExpand;
             @Expand.performed += instance.OnExpand;
             @Expand.canceled += instance.OnExpand;
+            @MenuUp.started += instance.OnMenuUp;
+            @MenuUp.performed += instance.OnMenuUp;
+            @MenuUp.canceled += instance.OnMenuUp;
+            @MenuDown.started += instance.OnMenuDown;
+            @MenuDown.performed += instance.OnMenuDown;
+            @MenuDown.canceled += instance.OnMenuDown;
         }
 
         /// <summary>
@@ -1554,6 +1658,12 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
             @Expand.started -= instance.OnExpand;
             @Expand.performed -= instance.OnExpand;
             @Expand.canceled -= instance.OnExpand;
+            @MenuUp.started -= instance.OnMenuUp;
+            @MenuUp.performed -= instance.OnMenuUp;
+            @MenuUp.canceled -= instance.OnMenuUp;
+            @MenuDown.started -= instance.OnMenuDown;
+            @MenuDown.performed -= instance.OnMenuDown;
+            @MenuDown.canceled -= instance.OnMenuDown;
         }
 
         /// <summary>
@@ -1715,5 +1825,19 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnExpand(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "MenuUp" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnMenuUp(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "MenuDown" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnMenuDown(InputAction.CallbackContext context);
     }
 }

@@ -39,6 +39,7 @@ public class RestSpotManager : MonoBehaviour
             playerComponents.lantern.Refill();
             ActivateRestSpot(restSpot);
             playerComponents.status.Rest();
+            GameManager.Instance.SetState(GameState.RestSpot);
         }
     }
 
@@ -48,6 +49,7 @@ public class RestSpotManager : MonoBehaviour
         {
             FinishResting();
             RespawnEnemies();
+            GameManager.Instance.SetState(GameState.Gameplay);
         }
     }
 

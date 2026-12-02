@@ -14,6 +14,22 @@ public class UpgradeMenu: MonoBehaviour
     private int currentUpgradeIndex = 0;
     private bool descriptionShown = false;
     private bool menuIsOpen = false;
+
+    private void Start()
+    {
+        //Assign all inputs 
+        // public event Action<float> BuyTimePressedChanged;
+        // public event Action BuyPressed;
+        // public event Action BuyReleased;
+        // public event Action SavepointExitPressed;
+        // public event Action OpenUpgradeMenuPressed;
+        // public event Action CloseUpgradeMenuPressed;
+        // public event Action ToggleDescriptionPressed;
+        // public event Action<float> YDirectionalInputPressed;
+
+        player.inputHandler.OpenUpgradeMenuPressed += Open;
+        //player.inputHandler.BuyTimePressedChanged
+    }
     
     private void Open()
     {

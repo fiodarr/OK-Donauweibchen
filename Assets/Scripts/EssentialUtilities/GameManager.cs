@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections;
+using System.Diagnostics;
 using UnityEngine;
+using Debug = UnityEngine.Debug;
 
 public class GameManager: MonoBehaviour
 {
@@ -71,6 +73,7 @@ public class GameManager: MonoBehaviour
         {
             case GameState.RestSpot:
                 Time.timeScale = 1;
+                Debug.Log("IM NOW AT RESTSPOT AND HAVE TIMESCALE OF: " + Time.timeScale);
                 break;
             case GameState.Gameplay:
                 Time.timeScale = 1 * timeModifier * currentAimingModifier;
@@ -78,15 +81,6 @@ public class GameManager: MonoBehaviour
             default:
                 Time.timeScale = 0;
                 break;
-        }
-        
-        if (CurrentState != GameState.Gameplay)
-        {
-            Time.timeScale = 0 * timeModifier;
-        }
-        else
-        {
-            Time.timeScale = 1 * timeModifier * currentAimingModifier;
         }
     }
 
@@ -154,7 +148,7 @@ public class GameManager: MonoBehaviour
 
     public void ChangeAimSlowMotion(float newValue = 0.6f)
     {
-        
+        aimingTimeScale = newValue;
     }
     
 }

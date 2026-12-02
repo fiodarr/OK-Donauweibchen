@@ -59,11 +59,14 @@ public class PlayerInputHandler : MonoBehaviour
     //Upgrade Menu
     private bool isBuyPressed = false;
     public float BuyTimePressed { get; private set; }
+    public event Action<float> BuyTimePressedChanged;
     public event Action BuyPressed;
     public event Action BuyReleased;
     public event Action SavepointExitPressed;
     public event Action OpenUpgradeMenuPressed;
     public event Action CloseUpgradeMenuPressed;
+    public event Action ToggleDescriptionPressed;
+    public event Action<float> YDirectionalInputPressed;
 
     //Control Schemes
     public event Action controlSchemeChanged;
@@ -194,10 +197,12 @@ public class PlayerInputHandler : MonoBehaviour
             if (isBuyPressed)
             {
                 BuyTimePressed += Time.deltaTime;
+                BuyTimePressedChanged?.Invoke(BuyTimePressed);
             }
             else
             {
                 BuyTimePressed = 0;
+                BuyTimePressedChanged?.Invoke(BuyTimePressed);
             }
 
             if (inputActions.Menus.Confirm.WasPressedThisFrame())
@@ -219,6 +224,21 @@ public class PlayerInputHandler : MonoBehaviour
             {
                 CloseUpgradeMenuPressed?.Invoke();
                 SavepointExitPressed?.Invoke();
+            }
+
+            if (inputActions.Menus.Expand.WasPressedThisFrame())
+            {
+                ToggleDescriptionPressed?.Invoke();
+            }
+
+            if (inputActions.Menus.MenuUp.WasPressedThisFrame())
+            {
+                YDirectionalInputPressed?.Invoke(1);
+            }
+
+            if (inputActions.Menus.MenuDown.WasPressedThisFrame())
+            {
+                YDirectionalInputPressed?.Invoke(-1);
             }
         }
     }

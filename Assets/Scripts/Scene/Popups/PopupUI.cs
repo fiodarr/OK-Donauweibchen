@@ -20,7 +20,7 @@ public class PopupUI: MonoBehaviour
         parser.Parse(this, textAsset);
         if (pauseGame)
         {
-            GameManager.Instance.SetState(GameState.RestSpot);
+            GameManager.Instance.SetState(GameState.Dialogue);
             isPaused = true;
         }
     }
