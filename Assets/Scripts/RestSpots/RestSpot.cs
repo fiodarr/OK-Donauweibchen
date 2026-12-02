@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class RestSpot : InteractiveBase
 {
+    [SerializeField] public UpgradeMenu upgradeMenu;
+    [SerializeField] public GameObject endRestPrompt;
+    
     public string restSpotID;
     public bool isActivated;
 
@@ -17,6 +20,17 @@ public class RestSpot : InteractiveBase
     public override void Interact(GameObject interactor)
     {
         RestSpotManager.Instance.RestAtRestSpot(this);
+        
+    }
+
+    public void ShowEndRestPrompt()
+    {
+        endRestPrompt.SetActive(true);
+    }
+
+    public void HideEndRestPrompt()
+    {
+        endRestPrompt.SetActive(false);
     }
 
     public override string GetInteractionPrompt()

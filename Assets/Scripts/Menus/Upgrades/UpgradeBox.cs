@@ -1,11 +1,12 @@
 ﻿using UnityEngine;
+using UnityEngine.UI;
 
 public class UpgradeBox: MonoBehaviour
 {
-    private Sprite upgradeSprite;
+    [SerializeField] private Image upgradeSprite;
 
     public void SetUpgrade(Upgrade upgrade)
     {
-        upgradeSprite = upgrade.upgradeSprite;
+        upgradeSprite.sprite = upgrade.upgradeSprite;
     }
 }

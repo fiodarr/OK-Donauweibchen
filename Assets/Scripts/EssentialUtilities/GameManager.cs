@@ -12,7 +12,7 @@ public class GameManager: MonoBehaviour
     [SerializeField] private TextAsset startingDialogue;
     [SerializeField] private FleingMermaid mermaid;
     
-    [SerializeField, Range(0.01f, 1f)] private float aimingTimeScale = 0.6f;
+    [SerializeField, Range(0.01f, 1f)] private float aimingTimeScale = 0.66f;
     [SerializeField] private float aimSlowInDuration = 0.25f;
     [SerializeField] private float aimSlowOutDuration = 0.12f;
 
@@ -146,7 +146,7 @@ public class GameManager: MonoBehaviour
         aimingTimeScaleCoroutine = null;
     }
 
-    public void ChangeAimSlowMotion(float newValue = 0.6f)
+    public void ChangeAimSlowMotion(float newValue = 0.66f)
     {
         aimingTimeScale = newValue;
     }

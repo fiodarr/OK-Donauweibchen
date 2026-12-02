@@ -37,9 +37,25 @@ public class RestSpotManager : MonoBehaviour
         if(!isResting){
             isResting = true;
             playerComponents.lantern.Refill();
+            if (lastRestSpot.upgradeMenu)
+            {
+                lastRestSpot.upgradeMenu.DeactivateInputListening();
+            }
             ActivateRestSpot(restSpot);
             playerComponents.status.Rest();
             GameManager.Instance.SetState(GameState.RestSpot);
+            restSpot.ShowEndRestPrompt();
+            if (restSpot.upgradeMenu)
+            {
+                restSpot.upgradeMenu.ActivateInputListening();
+                restSpot.upgradeMenu.ShowOpenHint();
+                restSpot.upgradeMenu.OnMenuOpen += restSpot.HideEndRestPrompt;
+                restSpot.upgradeMenu.OnMenuClose += restSpot.ShowEndRestPrompt;
+            }
+            else
+            {
+                playerComponents.inputHandler.SavepointExitPressed += ExitRestSpot;
+            }
         }
     }
 
@@ -49,6 +65,18 @@ public class RestSpotManager : MonoBehaviour
         {
             FinishResting();
             RespawnEnemies();
+            lastRestSpot.HideEndRestPrompt();
+            if (lastRestSpot.upgradeMenu)
+            {
+                lastRestSpot.upgradeMenu.DeactivateInputListening();
+                lastRestSpot.upgradeMenu.HideOpenHint();
+                lastRestSpot.upgradeMenu.OnMenuOpen -= lastRestSpot.HideEndRestPrompt;
+                lastRestSpot.upgradeMenu.OnMenuClose -= lastRestSpot.ShowEndRestPrompt;
+            }
+            else
+            {
+                playerComponents.inputHandler.SavepointExitPressed -= ExitRestSpot;
+            }
             GameManager.Instance.SetState(GameState.Gameplay);
         }
     }

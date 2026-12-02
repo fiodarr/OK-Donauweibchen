@@ -182,10 +182,6 @@ public class PlayerInputHandler : MonoBehaviour
             Dash?.Invoke();
         }
 
-        if (inputActions.Player.Heal.WasPressedThisFrame())
-        {
-            ExitRestSpot?.Invoke();
-        }
         
         UpdateFishingRodInput();
     }

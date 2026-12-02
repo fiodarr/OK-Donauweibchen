@@ -8,11 +8,11 @@ public class GreaterFishingRodSlowUpgrade: Upgrade
 {
     public override void Apply(PlayerComponents player)
     {
-        GameManager.Instance.ChangeAimSlowMotion(0.2f);
+        GameManager.Instance.ChangeAimSlowMotion(0.33f);
     }
 
     public override void Cancel(PlayerComponents player)
     {
-        GameManager.Instance.ChangeAimSlowMotion(0.6f);
+        GameManager.Instance.ChangeAimSlowMotion(0.66f);
     }
 }

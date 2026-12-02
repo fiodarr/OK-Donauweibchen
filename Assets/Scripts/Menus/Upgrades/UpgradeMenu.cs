@@ -9,45 +9,86 @@ public class UpgradeMenu: MonoBehaviour
     [SerializeField] private PlayerComponents player;
     [SerializeField] private GameObject visuals;
     [SerializeField] private UpgradeBox[] upgradeBoxes; //index 0 - current one, index 1 - down; index 2 - upper
-    [SerializeField] private TextMeshProUGUI feedbackText;
-    
-    [SerializeField] private RestSpotCloseController closeController;
+    [SerializeField] private TextMeshPro feedbackText;
+    [SerializeField] private TextMeshPro nameAndPriceText;
+
+    [SerializeField] private GameObject openMenuInputHint;
+    [SerializeField] private GameObject closeMenuInputHint;
+    [SerializeField] private GameObject toggleDescriptionHint;
     
     private int currentUpgradeIndex = 0;
     private bool descriptionShown = false;
     private bool menuIsOpen = false;
 
-    private void Start()
-    {
-        //Assign all inputs 
-        // public event Action<float> BuyTimePressedChanged;
-        // public event Action BuyPressed;
-        // public event Action BuyReleased;
-        // public event Action SavepointExitPressed;
-        // public event Action OpenUpgradeMenuPressed;
-        // public event Action CloseUpgradeMenuPressed;
-        // public event Action ToggleDescriptionPressed;
-        // public event Action<float> YDirectionalInputPressed;
+    public Action OnMenuOpen;
+    public Action OnMenuClose;
 
+    public void ActivateInputListening()
+    {
         player.inputHandler.OpenUpgradeMenuPressed += Open;
         player.inputHandler.CloseUpgradeMenuPressed += Close;
-        player.inputHandler.ToggleDescriptionPressed += ShowDescription;
-        
-        
-        //player.inputHandler.BuyTimePressedChanged
+        player.inputHandler.ToggleDescriptionPressed += ToggleDescription;
+        player.inputHandler.YDirectionalInputPressed += ScrollUpgrades;
+    }
+
+    public void DeactivateInputListening()
+    {
+        player.inputHandler.OpenUpgradeMenuPressed -= Open;
+        player.inputHandler.CloseUpgradeMenuPressed -= Close;
+        player.inputHandler.ToggleDescriptionPressed -= ToggleDescription;
+        player.inputHandler.YDirectionalInputPressed -= ScrollUpgrades;
+    }
+
+    public void ShowOpenHint()
+    {
+        openMenuInputHint.SetActive(true);
+        toggleDescriptionHint.SetActive(false);
+        closeMenuInputHint.SetActive(false);
+    }
+
+    public void ShowCloseHint()
+    {
+        openMenuInputHint.SetActive(false);
+        toggleDescriptionHint.SetActive(true);
+        closeMenuInputHint.SetActive(true);
+    }
+
+    public void HideOpenHint()
+    {
+        openMenuInputHint.SetActive(false);
+        closeMenuInputHint.SetActive(false);
     }
     
     private void Open()
     {
-        ResetState();
-        visuals.SetActive(true);
+        if (!menuIsOpen)
+        {
+            ResetState();
+            visuals.SetActive(true);
+            ShowCloseHint();
+            menuIsOpen = true;
+            OnMenuOpen?.Invoke();
+        }
+        else
+        {
+            TryBuyUpgrade();
+        }
     }
 
     private void Close()
     {
-        
-        ResetState();
-        visuals.SetActive(false);
+        if (menuIsOpen)
+        {
+            ResetState();
+            visuals.SetActive(false);
+            ShowOpenHint();
+            menuIsOpen = false;
+            OnMenuClose?.Invoke();
+        }
+        else
+        {
+            RestSpotManager.Instance.ExitRestSpot();
+        }
     }
 
     private void TryBuyUpgrade()
@@ -56,18 +97,38 @@ public class UpgradeMenu: MonoBehaviour
         if (player.inventory.TryUseUpgradePoints(upgradesList[currentUpgradeIndex].upgradeCost))
         {
             upgradesList[currentUpgradeIndex].Apply(player); //TODO: make upgrades remember themselves
+            feedbackText.color = Color.green;
+            feedbackText.text = upgradesList[currentUpgradeIndex].name + " has been obtained";
+        }
+        else
+        {
+            feedbackText.color = Color.red;
+            feedbackText.text = "Not enough upgrade points";
         }
     }
 
     private void ScrollUpgrades(float yDirection)
     {
+        if (!menuIsOpen)
+        {
+            return;
+        }
+        
         if (yDirection > 0)
         {
             currentUpgradeIndex++;
+            if (currentUpgradeIndex >= upgradeBoxes.Length)
+            {
+                currentUpgradeIndex = 0;
+            }
         }
         else
         {
             currentUpgradeIndex--;
+            if (currentUpgradeIndex < 0)
+            {
+                currentUpgradeIndex = upgradeBoxes.Length - 1;
+            }
         }
         
         SetupBoxes();
@@ -102,6 +163,7 @@ public class UpgradeMenu: MonoBehaviour
     {
         currentUpgradeIndex = 0;
         
+        feedbackText.text = "";
         SetupBoxes();
         HideDescription();
     }
@@ -111,9 +173,16 @@ public class UpgradeMenu: MonoBehaviour
         int index = currentUpgradeIndex;
         upgradeBoxes[0].SetUpgrade(upgradesList[index]);
         upgradeBoxes[2].SetUpgrade(upgradesList[(index + 1) % 3]); //top box with the upgrade that is going to be next
-        upgradeBoxes[1].SetUpgrade(upgradesList[(index - 1) % 3]); //bottom box with the previous upgrade
+        int prevIndex = index-1;
+        if (prevIndex == -1)
+        {
+            prevIndex = 2;
+        }
+        upgradeBoxes[1].SetUpgrade(upgradesList[prevIndex]); //bottom box with the previous upgrade
+        nameAndPriceText.text = upgradesList[currentUpgradeIndex].name + " - Cost: " + upgradesList[currentUpgradeIndex].upgradeCost + " Upgrade Point";
         
-        HideDescription();
+        //HideDescription();
+        feedbackText.text = "";
         descriptionBox.SetUpgrade(upgradesList[index]);
     }
 }
