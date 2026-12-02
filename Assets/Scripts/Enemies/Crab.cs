@@ -422,15 +422,6 @@ public class Crab : BaseEnemy
 
         if (characterSorting != null)
             characterSorting.SetFacingDirection(direction.x);
-
-        
-        
-        Vector3 position = hookPoint.transform.localPosition;
-
-        position.x = direction.x > 0 ? -0.57f : -0.6f;
-        position.y = direction.y > 0 ? 0f : 1f;
-
-        hookPoint.transform.localPosition = position;
         
         OnFacingDirectionChange?.Invoke(armorPhase, facingDirection);
     }
