@@ -11,6 +11,8 @@ public class UpgradeMenu: MonoBehaviour
     [SerializeField] private UpgradeBox[] upgradeBoxes; //index 0 - current one, index 1 - down; index 2 - upper
     [SerializeField] private TextMeshProUGUI feedbackText;
     
+    [SerializeField] private RestSpotCloseController closeController;
+    
     private int currentUpgradeIndex = 0;
     private bool descriptionShown = false;
     private bool menuIsOpen = false;
@@ -28,6 +30,10 @@ public class UpgradeMenu: MonoBehaviour
         // public event Action<float> YDirectionalInputPressed;
 
         player.inputHandler.OpenUpgradeMenuPressed += Open;
+        player.inputHandler.CloseUpgradeMenuPressed += Close;
+        player.inputHandler.ToggleDescriptionPressed += ShowDescription;
+        
+        
         //player.inputHandler.BuyTimePressedChanged
     }
     
@@ -39,6 +45,7 @@ public class UpgradeMenu: MonoBehaviour
 
     private void Close()
     {
+        
         ResetState();
         visuals.SetActive(false);
     }
@@ -66,6 +73,19 @@ public class UpgradeMenu: MonoBehaviour
         SetupBoxes();
     }
 
+    private void ToggleDescription()
+    {
+        descriptionShown = !descriptionShown;
+        if (descriptionShown)
+        {
+            ShowDescription();
+        }
+        else
+        {
+            HideDescription();
+        }
+    }
+    
     private void ShowDescription()
     {
         descriptionShown = true;

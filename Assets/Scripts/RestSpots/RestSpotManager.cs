@@ -18,7 +18,7 @@ public class RestSpotManager : MonoBehaviour
 
     private void Start()
     {
-        playerComponents.inputHandler.ExitRestSpot += ExitRestSpot;
+        //playerComponents.inputHandler.ExitRestSpot += ExitRestSpot;
     }
 
     public void ActivateRestSpot(RestSpot restSpot)
@@ -43,7 +43,7 @@ public class RestSpotManager : MonoBehaviour
         }
     }
 
-    private void ExitRestSpot()
+    public void ExitRestSpot()
     {
         if (isResting)
         {
