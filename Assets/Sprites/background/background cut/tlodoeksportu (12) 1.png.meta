@@ -1,0 +1,317 @@
+fileFormatVersion: 2
+guid: 7e9db3415848c4d4fad056199645f4be
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8969014127609035772
+    second: tlodoeksportu (12)_0
+  - first:
+      213: -6252685611120768487
+    second: tlodoeksportu (12)_1
+  - first:
+      213: 4967134664926015431
+    second: tlodoeksportu (12)_2
+  - first:
+      213: -7313888824648232876
+    second: tlodoeksportu (12)_3
+  - first:
+      213: 469786775665709299
+    second: tlodoeksportu (12)_4
+  - first:
+      213: 3028322310606657505
+    second: tlodoeksportu (12)_5
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tlodoeksportu (12)_0
+      rect:
+        serializedVersion: 2
+        x: 11188
+        y: 5112
+        width: 2746
+        height: 2388
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -738, y: -496}
+        - {x: -717, y: -440}
+        - {x: -684, y: -432}
+        - {x: -629, y: -372}
+        - {x: -613, y: -375}
+        - {x: -584, y: -353}
+        - {x: -539, y: -308}
+        - {x: -510, y: -283}
+        - {x: -407, y: -243}
+        - {x: -328, y: -208}
+        - {x: -239, y: -175}
+        - {x: -189, y: -158}
+        - {x: -136, y: -149}
+        - {x: -71, y: -135}
+        - {x: 46, y: -136}
+        - {x: 133, y: -149}
+        - {x: 229, y: -175}
+        - {x: 343, y: -217}
+        - {x: 397, y: -257}
+        - {x: 471, y: -319}
+        - {x: 542, y: -383}
+        - {x: 605, y: -454}
+        - {x: 646, y: -532}
+        - {x: 629, y: -614}
+        - {x: 637, y: -682}
+        - {x: 618, y: -757}
+        - {x: 562, y: -853}
+        - {x: 498, y: -927}
+        - {x: 443, y: -951}
+        - {x: 425, y: -1023}
+        - {x: 477, y: -1053}
+        - {x: 493, y: -1117}
+        - {x: 564, y: -1160}
+        - {x: 636, y: -1158}
+        - {x: 767, y: -1137}
+        - {x: 862, y: -1150}
+        - {x: 912, y: -1190}
+        - {x: 957, y: -1194}
+        - {x: 969, y: -1020}
+        - {x: 1005, y: -881}
+        - {x: 1065, y: -710}
+        - {x: 1074, y: -486}
+        - {x: 1053, y: -440}
+        - {x: 1015, y: -362}
+        - {x: 980, y: -332}
+        - {x: 960, y: -236}
+        - {x: 975, y: -118}
+        - {x: 1012, y: 7}
+        - {x: 1025, y: 60}
+        - {x: 1027, y: 84}
+        - {x: 1046, y: 141}
+        - {x: 1044, y: 162}
+        - {x: 1034, y: 179}
+        - {x: 1035, y: 193}
+        - {x: 1020, y: 211}
+        - {x: 1006, y: 219}
+        - {x: 994, y: 226}
+        - {x: 937, y: 244}
+        - {x: 903, y: 230}
+        - {x: 890, y: 231}
+        - {x: 840, y: 275}
+        - {x: 840, y: 297}
+        - {x: 839, y: 306}
+        - {x: 807, y: 324}
+        - {x: 798, y: 333}
+        - {x: 795, y: 407}
+        - {x: 784, y: 421}
+        - {x: 780, y: 438}
+        - {x: 757, y: 443}
+        - {x: 739, y: 438}
+        - {x: 722, y: 435}
+        - {x: 713, y: 442}
+        - {x: 695, y: 445}
+        - {x: 664, y: 443}
+        - {x: 644, y: 448}
+        - {x: 637, y: 459}
+        - {x: 644, y: 531}
+        - {x: 641, y: 548}
+        - {x: 615, y: 567}
+        - {x: 555, y: 649}
+        - {x: 502, y: 706}
+        - {x: 499, y: 712}
+        - {x: 475, y: 728}
+        - {x: 430, y: 762}
+        - {x: 398, y: 769}
+        - {x: 373, y: 780}
+        - {x: 362, y: 829}
+        - {x: 248, y: 850}
+        - {x: 77, y: 863}
+        - {x: 69, y: 855}
+        - {x: -9, y: 763}
+        - {x: -27, y: 761}
+        - {x: -44, y: 755}
+        - {x: -51, y: 745}
+        - {x: -93, y: 673}
+        - {x: -143, y: 658}
+        - {x: -170, y: 660}
+        - {x: -223, y: 651}
+        - {x: -336, y: 596}
+        - {x: -363, y: 630}
+        - {x: -464, y: 607}
+        - {x: -481, y: 589}
+        - {x: -490, y: 573}
+        - {x: -540, y: 554}
+        - {x: -543, y: 539}
+        - {x: -540, y: 506}
+        - {x: -529, y: 482}
+        - {x: -541, y: 437}
+        - {x: -573, y: 418}
+        - {x: -608, y: 408}
+        - {x: -618, y: 416}
+        - {x: -626, y: 435}
+        - {x: -669, y: 467}
+        - {x: -696, y: 464}
+        - {x: -731, y: 474}
+        - {x: -765, y: 498}
+        - {x: -818, y: 478}
+        - {x: -882, y: 439}
+        - {x: -895, y: 369}
+        - {x: -932, y: 333}
+        - {x: -999, y: 286}
+        - {x: -1028, y: 261}
+        - {x: -1021, y: 233}
+        - {x: -1024, y: 206}
+        - {x: -1065, y: 170}
+        - {x: -1123, y: 126}
+        - {x: -1147, y: 96}
+        - {x: -1150, y: 73}
+        - {x: -1156, y: 62}
+        - {x: -1129, y: -41}
+        - {x: -1119, y: -61}
+        - {x: -1117, y: -88}
+        - {x: -1075, y: -178}
+        - {x: -1075, y: -201}
+        - {x: -1070, y: -224}
+        - {x: -1053, y: -312}
+        - {x: -1051, y: -334}
+        - {x: -1053, y: -419}
+        - {x: -1042, y: -486}
+        - {x: -780, y: -562}
+        - {x: -753, y: -563}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfbb89544d6587c70800000000000000
+      internalID: 8969014127609035772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tlodoeksportu (12)_0: 8969014127609035772
+      tlodoeksportu (12)_1: -6252685611120768487
+      tlodoeksportu (12)_2: 4967134664926015431
+      tlodoeksportu (12)_3: -7313888824648232876
+      tlodoeksportu (12)_4: 469786775665709299
+      tlodoeksportu (12)_5: 3028322310606657505
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
