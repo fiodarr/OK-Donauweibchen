@@ -3,7 +3,7 @@ using UnityEngine;
 
 public abstract class HookableObjectBase : MonoBehaviour, IHookable
 {
-    [SerializeField] private GameObject hookableHint;
+    [SerializeField] protected GameObject hookableHint;
     [SerializeField] private Transform pivot;
     [SerializeField] private bool reusable = true;
     protected bool alreadyUsed = false;
