@@ -724,6 +724,7 @@ public class Crab : BaseEnemy
     public void RemoveArmour()
     {
         Debug.Log("RemoveArmour");
+        IsHookable = false;
         status.SetArmor(0);
         OnArmorChange?.Invoke();
         OnArmorPhaseChange?.Invoke();

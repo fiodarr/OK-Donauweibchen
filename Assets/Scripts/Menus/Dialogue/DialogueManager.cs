@@ -12,8 +12,22 @@ public class DialogueManager: MonoBehaviour
     private int currentLine;
     private int linesMax;
     
+    public static DialogueManager Instance { get; private set; }
+    
     public event Action OnCurrentDialogueComplete;
 
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+    
    public void StartDialogue(TextAsset textAsset)
     {
         inputHandler.DialogueNext += NextLine;
