@@ -93,6 +93,14 @@ public class ComicSequence : MonoBehaviour
             }
         }
 
+        if (comicPanels[currentPanel].changeMusicParameter)
+        {
+            EnvironmentDirector.Instance.GetCurrentMusic().setParameterByName(
+                    comicPanels[currentPanel].musicParameter,
+                    1
+                );
+        }
+
         if (comicPanels[currentPanel].createInstance)
         {
             persistentSounds.Add(
