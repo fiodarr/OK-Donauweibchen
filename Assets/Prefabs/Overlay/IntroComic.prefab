@@ -96,7 +96,7 @@ MonoBehaviour:
       Data4: -890283541
     Path: event:/Comics/BoatAmb
   refreshPrevious: 0
-  createInstance: 0
+  createInstance: 1
   stopPreviousInstance: 0
 --- !u!1 &1428197748756544757
 GameObject:
@@ -390,7 +390,7 @@ MonoBehaviour:
       Data4: 1693559583
     Path: event:/Comics/FishAmb
   refreshPrevious: 0
-  createInstance: 0
+  createInstance: 1
   stopPreviousInstance: 0
 --- !u!1 &3470130426785864982
 GameObject:
@@ -587,7 +587,7 @@ MonoBehaviour:
     Path: event:/Comics/DadBoat
   refreshPrevious: 0
   createInstance: 1
-  stopPreviousInstance: 1
+  stopPreviousInstance: 0
 --- !u!1 &5338779089806288218
 GameObject:
   m_ObjectHideFlags: 0
