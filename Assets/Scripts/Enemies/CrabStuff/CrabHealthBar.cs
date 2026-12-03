@@ -1,21 +1,28 @@
-﻿using System;
+﻿
+using System;
+using System.Collections;
 using UnityEngine;
 
-public class CrabHealthBar: MonoBehaviour
+public class CrabHealthBar : MonoBehaviour
 {
     [SerializeField] private Crab crab;
     [SerializeField] private HealthChunk[] healthChunks;
+    [SerializeField] private float depletionSpeed = 0.01f;
+
     private float oneChunkHp;
     private EntityStatus crabEntityStatus;
-    
+    private Coroutine healthUpdateCoroutine;
+
     private void Start()
     {
         crabEntityStatus = crab.EntityStatus;
         crabEntityStatus.OnHealthChanged += UpdateHealthBar;
         crab.OnArmorPhaseChange += UpdateArmorPhase;
-        oneChunkHp = crab.EntityStatus.GetMaxHealth() / healthChunks.Length;
+
+        oneChunkHp = crabEntityStatus.GetMaxHealth() / healthChunks.Length;
+
         SetupChunks(oneChunkHp);
-        
+
         UpdateHealthBar(
             crabEntityStatus.GetHealth(),
             crabEntityStatus.GetMaxHealth()
@@ -24,21 +31,63 @@ public class CrabHealthBar: MonoBehaviour
 
     private void UpdateHealthBar(float newHp, float maxHp)
     {
-        Debug.Log($"HP: {newHp}/{maxHp}");
+        if (healthUpdateCoroutine != null)
+            StopCoroutine(healthUpdateCoroutine);
+
+        healthUpdateCoroutine = StartCoroutine(
+            AnimateHealthBar(newHp)
+        );
+    }
+
+
+    private IEnumerator AnimateHealthBar(float newHp)
+    {
+        float[] targetValues = new float[healthChunks.Length];
+        float[] startValues = new float[healthChunks.Length];
 
         for (int i = 0; i < healthChunks.Length; i++)
         {
-            float chunkHp = Mathf.Clamp(
+            startValues[i] = healthChunks[i].GetCurrentValue();
+
+            targetValues[i] = Mathf.Clamp(
                 newHp - oneChunkHp * (healthChunks.Length - i - 1),
                 0,
                 oneChunkHp
             );
-            
-            SetNewHpToChunk(chunkHp, i);
-
-            Debug.Log($"Chunk {i}: {chunkHp}/{oneChunkHp}");
         }
+
+        float elapsed = 0f;
+        float duration = depletionSpeed;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+
+            float t = Mathf.Clamp01(elapsed / duration);
+            t = t * t;
+
+            for (int i = 0; i < healthChunks.Length; i++)
+            {
+                float value = Mathf.Lerp(
+                    startValues[i],
+                    targetValues[i],
+                    t
+                );
+
+                SetNewHpToChunk(value, i);
+            }
+
+            yield return null;
+        }
+
+        for (int i = 0; i < healthChunks.Length; i++)
+        {
+            SetNewHpToChunk(targetValues[i], i);
+        }
+
+        healthUpdateCoroutine = null;
     }
+
 
     private void UpdateArmorPhase()
     {
@@ -52,7 +101,7 @@ public class CrabHealthBar: MonoBehaviour
                 AddArmorOfChunk(i);
         }
     }
-    
+
     public void SetupChunks(float chunkMaxValue)
     {
         foreach (HealthChunk chunk in healthChunks)
@@ -60,7 +109,7 @@ public class CrabHealthBar: MonoBehaviour
             chunk.SetMaxValue(chunkMaxValue);
         }
     }
-    
+
     public void SetNewHpToChunk(float newChunkHp, int chunk)
     {
         newChunkHp = Math.Clamp(
@@ -81,12 +130,13 @@ public class CrabHealthBar: MonoBehaviour
     {
         healthChunks[chunk].AddArmor();
     }
-    
+
     private void OnDestroy()
     {
         if (crabEntityStatus != null)
             crabEntityStatus.OnHealthChanged -= UpdateHealthBar;
-        if (crab != null) 
+
+        if (crab != null)
             crab.OnArmorPhaseChange -= UpdateArmorPhase;
     }
 }

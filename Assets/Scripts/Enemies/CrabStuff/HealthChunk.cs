@@ -61,5 +61,10 @@ public class HealthChunk: MonoBehaviour
         return maxValue;
     }
 
-    
+    public float GetCurrentValue()
+    {
+        return currentValue;
+    }
+
+
 }

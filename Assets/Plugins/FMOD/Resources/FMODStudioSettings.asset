@@ -114,8 +114,8 @@ MonoBehaviour:
       Value: 
       HasValue: 0
     SpeakerMode:
-      Value: 3
-      HasValue: 1
+      Value: 0
+      HasValue: 0
     VirtualChannelCount:
       Value: 0
       HasValue: 0
@@ -941,10 +941,10 @@ MonoBehaviour:
       HasValue: 1
     DSPBufferLength:
       Value: 0
-      HasValue: 1
+      HasValue: 0
     DSPBufferCount:
       Value: 0
-      HasValue: 1
+      HasValue: 0
     Plugins:
       Value: []
       HasValue: 0
