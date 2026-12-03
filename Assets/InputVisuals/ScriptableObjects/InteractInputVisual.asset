@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: InteractInputVisual
   m_EditorClassIdentifier: Assembly-CSharp::InputVisual
   keyboardSchemeSprite: {fileID: -2224474878120320963, guid: 23b9d0a518f501a4b80aa20e8e0ee607, type: 3}
-  playstationSchemeSprite: {fileID: 3959922740387019359, guid: 0f942059d45d01a4c94ca1a316235be7, type: 3}
+  playstationSchemeSprite: {fileID: -1007973766121252009, guid: 1c2d60e99da36b84798c35094fb83a89, type: 3}
   xboxSchemeSprite: {fileID: -8680797543115379092, guid: 0fb2be6eef4c9f346add7d1a70475742, type: 3}
