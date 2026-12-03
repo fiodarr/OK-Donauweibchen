@@ -3,11 +3,11 @@ using UnityEngine;
 
 public abstract class HookableObjectBase : MonoBehaviour, IHookable
 {
-    [SerializeField] private GameObject hookableHint;
+    [SerializeField] protected GameObject hookableHint;
     [SerializeField] private Transform pivot;
     [SerializeField] private bool reusable = true;
     protected bool alreadyUsed = false;
-    
+    public bool IDecideForMyself = false;
 
     public void ShowHint()
     {
@@ -22,17 +22,22 @@ public abstract class HookableObjectBase : MonoBehaviour, IHookable
 
     public void HideHint()
     {
+        
         if (hookableHint)
             hookableHint.SetActive(false);
     }
 
     public void FoundObject()
     {
+        if (IDecideForMyself)
+            return;
         HideHint();
     }
 
     public void UnfoundObject()
     {
+        if (IDecideForMyself)
+            return;
         ShowHint();
     }
 

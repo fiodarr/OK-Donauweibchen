@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82ec3cd86a2a30d43823e4c8b07f3591, type: 3}
   m_Name: UseLanternInputVisual
   m_EditorClassIdentifier: Assembly-CSharp::InputVisual
-  keyboardSchemeSprite: {fileID: -2413806693520163455, guid: 4b6ba67629e42dc40b34eb2e163678ab, type: 3}
+  keyboardSchemeSprite: {fileID: 3422526970015338570, guid: ebee3bda192a4824bae64705522fcabc, type: 3}
   playstationSchemeSprite: {fileID: -1000056598864293288, guid: 5981d29df838461428a6acc68012a689, type: 3}
-  xboxSchemeSprite: {fileID: 7482667652216324306, guid: 1ba57e6e1c136dc438b231868bb2bcfa, type: 3}
+  xboxSchemeSprite: {fileID: 8737864646697384082, guid: c3276f297806fe24f99df5ced4e534c7, type: 3}

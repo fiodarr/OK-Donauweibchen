@@ -15,4 +15,4 @@ MonoBehaviour:
   upgradeSprite: {fileID: 21300000, guid: 0b17891f599676743855486d30d449dd, type: 3}
   upgradeName: +1 Lantern Charge
   upgradeDescription: Grants an additional healing charge to the lantern
-  upgradeCost: 0
+  upgradeCost: 1

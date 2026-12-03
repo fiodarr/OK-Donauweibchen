@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -13,6 +14,8 @@ public class EntityStatus : MonoBehaviour
     [SerializeField] float armorReduction;
     [SerializeField] float currentHealth;
     [SerializeField] float currentArmor;
+    private float[] healthThresholds;
+    private int currentThresholdIndex;
     protected bool isDead;
     public bool IsDead => isDead;
 
@@ -37,6 +40,16 @@ public class EntityStatus : MonoBehaviour
     {
         return maxHealth;
     }
+    
+    public void SetHealthThresholds(params float[] percentages)
+    {
+        healthThresholds = percentages
+            .Select(p => maxHealth * p)
+            .OrderByDescending(h => h)
+            .ToArray();
+
+        currentThresholdIndex = 0;
+    }
 
     protected virtual void FlashOnTakeDamage()
     {
@@ -49,7 +62,9 @@ public class EntityStatus : MonoBehaviour
     public virtual void TakeDamage(DamageData[] damages)
     {
         if (isDead) return;
+
         FlashOnTakeDamage();
+
         foreach (DamageData originalDamage in damages)
         {
             DamageData damage = new DamageData(originalDamage);
@@ -58,8 +73,6 @@ public class EntityStatus : MonoBehaviour
             {
                 damage = m.Apply(damage);
             }
-
-            damage.amount = Mathf.Max(0, damage.amount);
 
             switch (damage.type)
             {
@@ -70,15 +83,43 @@ public class EntityStatus : MonoBehaviour
                 case DamageType.Physical:
                     if (currentArmor > 0)
                     {
-                        damage.amount -= damage.amount*armorReduction;
+                        damage.amount -= damage.amount * armorReduction;
                     }
+
                     damage.amount = Mathf.Max(0, damage.amount);
-                    currentHealth = Mathf.Max(0, currentHealth - damage.amount);
-                    Debug.Log(damage.amount + "damage");
-                    OnHealthChanged?.Invoke(currentHealth,maxHealth);
+
+                    float minimumHealth = 0f;
+
+                    if (healthThresholds != null &&
+                        currentThresholdIndex < healthThresholds.Length)
+                    {
+                        minimumHealth = healthThresholds[currentThresholdIndex];
+                    }
+
+                    currentHealth = Mathf.Max(
+                        minimumHealth,
+                        currentHealth - damage.amount
+                    );
+
+                    if (currentThresholdIndex < (healthThresholds?.Length ?? 0) &&
+                        currentHealth <= healthThresholds[currentThresholdIndex])
+                    {
+                        currentThresholdIndex++;
+                    }
+
+                    OnHealthChanged?.Invoke(currentHealth, maxHealth);
                     break;
             }
+
+            if (healthThresholds != null &&
+                currentThresholdIndex > 0 &&
+                currentThresholdIndex <= healthThresholds.Length &&
+                currentHealth <= healthThresholds[currentThresholdIndex - 1])
+            {
+                break;
+            }
         }
+
         if (currentHealth <= 0 && !isDead)
         {
             isDead = true;
@@ -125,6 +166,7 @@ public class EntityStatus : MonoBehaviour
         healModifiers.Clear();
 
         isDead = false;
+        currentThresholdIndex = 0;
     }
 
     public float GetArmor()

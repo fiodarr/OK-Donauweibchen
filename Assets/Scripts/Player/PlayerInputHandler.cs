@@ -12,6 +12,7 @@ public class PlayerInputHandler : MonoBehaviour
     private InputActions inputActions;
 
     private ControlScheme controlScheme;
+    private ControlScheme startingControlScheme = ControlScheme.KeyboardMouse;
     
     public Vector2 MoveInput { get; private set; }
     public Vector2 MousePosition { get; private set; }
@@ -93,13 +94,15 @@ public class PlayerInputHandler : MonoBehaviour
 
     public event Action ComicNext;
     
+    public event Action AnyFkngButtonPressed;
+    
     
     private bool fishingRodPressed = false;
     
     private void Awake()
     {
         inputActions = new InputActions();
-        controlScheme = ControlScheme.Controller;
+        controlScheme = ControlScheme.KeyboardMouse;
     }
 
     private void OnEnable()
@@ -118,6 +121,11 @@ public class PlayerInputHandler : MonoBehaviour
 
     private void Update()
     {
+        if (inputActions.InputScheme.EVERYFUCKINGBUTTON.WasPressedThisFrame())
+        {
+            AnyFkngButtonPressed?.Invoke();
+        }
+        
         if (GameManager.Instance.CurrentState == GameState.Dialogue)
         {
             if (inputActions.Player.Interact.WasPressedThisFrame())

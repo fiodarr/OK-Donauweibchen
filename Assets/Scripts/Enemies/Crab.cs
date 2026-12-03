@@ -81,6 +81,7 @@ public class Crab : BaseEnemy
     private float nextAttackSwitchTime;
 
     public bool HasArmor => status.GetArmor() > 0;
+    public bool IsHookable = false;
 
     public event Action OnArmorPhaseChange;
     public event Action OnArmorChange;
@@ -113,6 +114,8 @@ public class Crab : BaseEnemy
     protected override void Start()
     {
         base.Start();
+        
+        status.SetHealthThresholds(0.666f, 0.333f);
     }
 
     private void Update()
@@ -137,13 +140,13 @@ public class Crab : BaseEnemy
     {
         float hpPercent = status.GetHealth() / status.GetMaxHealth();
 
-        if (armorPhase == 0 && hpPercent <= 0.66f)
+        if (armorPhase == 0 && hpPercent <= 0.666f)
         {
             status.SetArmor(999999);
             OnArmorChange?.Invoke();
             armorPhase = 1;
         }
-        else if (armorPhase == 1 && hpPercent <= 0.33f)
+        else if (armorPhase == 1 && hpPercent <= 0.333f)
         {
             status.SetArmor(999999);
             OnArmorChange?.Invoke();
@@ -413,17 +416,11 @@ public class Crab : BaseEnemy
             Mathf.Sign(direction.y)
         ).normalized;
 
-        Debug.Log("Currently Facing: " + facingDirection);
-
         animator.SetFloat("DirY", facingDirection.y);
 
         if (characterSorting != null)
             characterSorting.SetFacingDirection(facingDirection.x);
 
-
-        if (characterSorting != null)
-            characterSorting.SetFacingDirection(direction.x);
-        
         OnFacingDirectionChange?.Invoke(armorPhase, facingDirection);
     }
     
@@ -619,6 +616,9 @@ public class Crab : BaseEnemy
             );
         }
 
+        if (HasArmor) IsHookable = true;
+        hookPoint.UpdateSprite(armorPhase, facingDirection);
+
         Rb.linearVelocity = Vector2.zero;
 
         if (status.GetArmor() > 0)
@@ -724,6 +724,7 @@ public class Crab : BaseEnemy
     public void RemoveArmour()
     {
         Debug.Log("RemoveArmour");
+        IsHookable = false;
         status.SetArmor(0);
         OnArmorChange?.Invoke();
         OnArmorPhaseChange?.Invoke();
@@ -905,10 +906,10 @@ public class Crab : BaseEnemy
 
         CheckArmorPhase();
 
-        if ((healthBefore > status.GetMaxHealth() * 0.66f &&
-             healthAfter <= status.GetMaxHealth() * 0.66f) ||
-            (healthBefore > status.GetMaxHealth() * 0.33f &&
-             healthAfter <= status.GetMaxHealth() * 0.33f))
+        if ((healthBefore > status.GetMaxHealth() * 0.666f &&
+             healthAfter <= status.GetMaxHealth() * 0.666f) ||
+            (healthBefore > status.GetMaxHealth() * 0.333f &&
+             healthAfter <= status.GetMaxHealth() * 0.333f))
         {
             animator.SetTrigger("Hit");
             CameraShake.Instance.Shake(0.3f, 0.1f);
@@ -996,5 +997,5 @@ public class Crab : BaseEnemy
         OnArmorChange?.Invoke();
     }
 
-
+    
 }

@@ -16,7 +16,7 @@ public class GameManager: MonoBehaviour
     [SerializeField, Range(0.01f, 1f)] private float aimingTimeScale = 0.66f;
     [SerializeField] private float aimSlowInDuration = 0.25f;
     [SerializeField] private float aimSlowOutDuration = 0.12f;
-
+    
     private float currentAimingModifier = 1f;
     private float targetAimingModifier = 1f;
 
@@ -50,8 +50,6 @@ public class GameManager: MonoBehaviour
             EnvironmentDirector.Instance.ResumeMusic();
             dialogueManager.OnCurrentDialogueComplete += FleeMermaid;
         };
-
-
     }
     public PlayerInputHandler.ControlScheme CurrentControlScheme
     {

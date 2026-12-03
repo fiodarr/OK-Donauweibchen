@@ -45,6 +45,7 @@ public class ComicSequence : MonoBehaviour
             if (persistentSound.isValid())
             {
                 persistentSound.stop(STOP_MODE.ALLOWFADEOUT);
+                persistentSound.release();
             }
         }
         
