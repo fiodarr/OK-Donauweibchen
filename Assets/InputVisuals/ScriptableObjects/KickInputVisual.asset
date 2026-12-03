@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: KickInputVisual
   m_EditorClassIdentifier: Assembly-CSharp::InputVisual
   keyboardSchemeSprite: {fileID: 5735543336457254910, guid: 1d3b2bb7c0497ac488ed7c313539bce6, type: 3}
-  playstationSchemeSprite: {fileID: -6147029251019441016, guid: 09fce45ceebfe684498f5a71fde3489b, type: 3}
+  playstationSchemeSprite: {fileID: 1423841680437564089, guid: 961fb7ad67ce8324587355f193385d4e, type: 3}
   xboxSchemeSprite: {fileID: -2569985356698989325, guid: dd12ad9227cae544698905e1e5957ccf, type: 3}

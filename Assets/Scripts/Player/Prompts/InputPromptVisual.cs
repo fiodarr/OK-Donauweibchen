@@ -42,6 +42,11 @@ public class InputPromptVisual: MonoBehaviour
     {
         GameManager.Instance.controlSchemeChanged += UpdateSprite;
     }
+
+    private void OnEnable()
+    {
+        UpdateSprite();
+    }
     
     public void Hide()
     {
@@ -63,6 +68,9 @@ public class InputPromptVisual: MonoBehaviour
     
     private void ChangeSprite()
     {
+        if (!GameManager.Instance)
+            return;
+        
         switch (GameManager.Instance.CurrentControlScheme)
         {
             case PlayerInputHandler.ControlScheme.KeyboardMouse:

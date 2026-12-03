@@ -42,6 +42,7 @@ public class RestSpotManager : MonoBehaviour
                 lastRestSpot.upgradeMenu.DeactivateInputListening();
             }
             ActivateRestSpot(restSpot);
+            restSpot.HideInteractPrompt();
             playerComponents.status.Rest();
             GameManager.Instance.SetState(GameState.RestSpot);
             restSpot.ShowEndRestPrompt();
@@ -66,6 +67,7 @@ public class RestSpotManager : MonoBehaviour
             FinishResting();
             RespawnEnemies();
             lastRestSpot.HideEndRestPrompt();
+            lastRestSpot.ShowInteractPrompt();
             if (lastRestSpot.upgradeMenu)
             {
                 lastRestSpot.upgradeMenu.DeactivateInputListening();

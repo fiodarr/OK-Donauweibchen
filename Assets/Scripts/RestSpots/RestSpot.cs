@@ -33,6 +33,16 @@ public class RestSpot : InteractiveBase
         endRestPrompt.SetActive(false);
     }
 
+    public void HideInteractPrompt()
+    {
+        interactPrompt.gameObject.SetActive(false);
+    }
+
+    public void ShowInteractPrompt()
+    {
+        interactPrompt.gameObject.SetActive(true);
+    }
+
     public override string GetInteractionPrompt()
     {
         return "Rest";

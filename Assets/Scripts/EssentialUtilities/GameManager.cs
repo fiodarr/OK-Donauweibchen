@@ -9,6 +9,7 @@ public class GameManager: MonoBehaviour
     public static GameManager Instance;
     
     [SerializeField] private DialogueManager dialogueManager;
+    [SerializeField] private ComicSequence startingComicSequence;
     [SerializeField] private TextAsset startingDialogue;
     [SerializeField] private FleingMermaid mermaid;
     
@@ -41,9 +42,14 @@ public class GameManager: MonoBehaviour
 
     private void Start()
     {
-        dialogueManager.StartDialogue(startingDialogue);
-        dialogueManager.OnCurrentDialogueComplete += FleeMermaid;
-        
+        startingComicSequence.Play();
+        startingComicSequence.OnCurrentComicComplete += () =>
+        {
+            dialogueManager.StartDialogue(startingDialogue);
+            dialogueManager.OnCurrentDialogueComplete += FleeMermaid;
+        };
+
+
     }
     public PlayerInputHandler.ControlScheme CurrentControlScheme
     {
