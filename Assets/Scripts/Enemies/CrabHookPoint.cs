@@ -68,10 +68,12 @@ public class CrabHookPoint: HookableObjectBase
         if (crab.HasArmor)
         {
             gameObject.SetActive(true);
+            hookableHint.SetActive(true);
         }
         else 
         {
             gameObject.SetActive(false);
+            hookableHint.SetActive(false);
         }
     }
     

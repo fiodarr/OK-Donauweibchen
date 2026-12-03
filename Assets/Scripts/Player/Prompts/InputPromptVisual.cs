@@ -14,7 +14,7 @@ public class InputPromptVisual: MonoBehaviour
     {
         isShown = true;
         
-        ChangeSprite();
+        UpdateSprite();
         
         //check if parent is flipped
         bool shouldFlip = false;
