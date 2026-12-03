@@ -1,9 +1,12 @@
-﻿using UnityEngine;
+﻿using FMODUnity;
+using UnityEngine;
 public class CrabHookPoint: HookableObjectBase
 {
     [SerializeField] private Crab crab;
     [SerializeField] private SpriteRenderer armor;
     [SerializeField] private Sprite normalSouth, normalNorth, brokenSouth, brokenNorth;
+    
+    [SerializeField] private EventReference pullSound;
     
     public bool canHook = true;
 
@@ -42,6 +45,7 @@ public class CrabHookPoint: HookableObjectBase
         if (crab.IsPointBehind(origin) && crab.HasArmor)
         {
             crab.RemoveArmour();
+            RuntimeManager.PlayOneShot("event:/Crab/CrabPull", transform.position);
         }
     }
 

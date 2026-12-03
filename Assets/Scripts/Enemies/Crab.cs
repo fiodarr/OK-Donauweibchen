@@ -56,6 +56,7 @@ public class Crab : BaseEnemy
     [SerializeField] private EventReference smashSound;
     [SerializeField] private EventReference dieSound;
     [SerializeField] private EventReference walkSound;
+    [SerializeField] private EventReference roarSound;
     [SerializeField] private Transform arenaCenter;
 
     private float oneChunkHp;
