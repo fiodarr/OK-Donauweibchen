@@ -16,7 +16,7 @@ public class ComicSequence : MonoBehaviour
     private float size;
     private int currentPanel;
 
-    private List<EventInstance> persistentSounds;
+    private List<EventInstance> persistentSounds = new List<EventInstance>();
     
     public Action OnCurrentComicComplete;
     
