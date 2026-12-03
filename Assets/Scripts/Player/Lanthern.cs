@@ -28,6 +28,7 @@ public class Lantern : MonoBehaviour
 
     [SerializeField] private GameObject visuals;
     [SerializeField] private GameObject ui;
+    [SerializeField] private Animator animator;
 
     private int currentCharges;
     private float originalIntensity;
@@ -97,8 +98,8 @@ public class Lantern : MonoBehaviour
         float chargeRatio = maxCharges > 0
             ? Mathf.Clamp01((float)currentCharges / maxCharges)
             : 0f;
-        healthRatio += 0.2f; // Ensure the lantern is never completely dark
-        chargeRatio += 0.1f; // Ensure the lantern is never completely dark
+        healthRatio += 0.2f;
+        chargeRatio += 0.1f;
 
         healthRatio = Mathf.Clamp01(healthRatio);
         chargeRatio = Mathf.Clamp01(chargeRatio);
@@ -125,12 +126,15 @@ public class Lantern : MonoBehaviour
         if (status.IsDead || status.GetHealth() >= status.GetMaxHealth())
             return;
 
+        isHealing = true;
+        status.movementLocked = true;
+        animator.SetTrigger("Heal");
+
         StartCoroutine(HealRoutine());
     }
 
     private IEnumerator HealRoutine()
     {
-        isHealing = true;
         RuntimeManager.PlayOneShot(healSound);
 
         yield return new WaitForSeconds(healStartDelay);
@@ -149,6 +153,7 @@ public class Lantern : MonoBehaviour
 
         yield return new WaitForSeconds(healEndDelay);
 
+        status.movementLocked = false;
         isHealing = false;
     }
 
@@ -317,5 +322,26 @@ public class Lantern : MonoBehaviour
 
         OnChargesChanged?.Invoke(currentCharges, maxCharges);
     }
-}
 
+    public void Flash()
+    {
+        StopBlink();
+        blinkCoroutine = StartCoroutine(FlashRoutine());
+    }
+
+    private IEnumerator FlashRoutine()
+    {
+        lanternLight.intensity = targetLanternIntensity * 0.2f;
+        yield return new WaitForSeconds(blinkInterval);
+
+        lanternLight.intensity = targetLanternIntensity;
+
+        yield return new WaitForSeconds(blinkInterval);
+
+        lanternLight.intensity = targetLanternIntensity * 1.5f;
+        yield return new WaitForSeconds(0.2f);
+
+        lanternLight.intensity = targetLanternIntensity;
+        blinkCoroutine = null;
+    }
+}

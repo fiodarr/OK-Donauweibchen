@@ -90,12 +90,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ComicPanel
   soundOfAppearance:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -1046329223
+      Data2: 1109046388
+      Data3: 1444300977
+      Data4: -890283541
+    Path: event:/Comics/BoatAmb
   refreshPrevious: 0
+  createInstance: 1
+  stopPreviousInstance: 0
 --- !u!1 &1428197748756544757
 GameObject:
   m_ObjectHideFlags: 0
@@ -192,6 +194,8 @@ MonoBehaviour:
       Data4: 0
     Path: 
   refreshPrevious: 1
+  createInstance: 0
+  stopPreviousInstance: 0
 --- !u!1 &1690581417215027454
 GameObject:
   m_ObjectHideFlags: 0
@@ -282,12 +286,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ComicPanel
   soundOfAppearance:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -1613008352
+      Data2: 1341991269
+      Data3: 1654025603
+      Data4: 143526612
+    Path: event:/Comics/KidSplash
   refreshPrevious: 0
+  createInstance: 0
+  stopPreviousInstance: 1
 --- !u!1 &2726027653679277300
 GameObject:
   m_ObjectHideFlags: 0
@@ -378,12 +384,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ComicPanel
   soundOfAppearance:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -1793828237
+      Data2: 1243571064
+      Data3: -373590852
+      Data4: 1693559583
+    Path: event:/Comics/FishAmb
   refreshPrevious: 0
+  createInstance: 1
+  stopPreviousInstance: 0
 --- !u!1 &3470130426785864982
 GameObject:
   m_ObjectHideFlags: 0
@@ -480,6 +488,8 @@ MonoBehaviour:
       Data4: 0
     Path: 
   refreshPrevious: 0
+  createInstance: 0
+  stopPreviousInstance: 0
 --- !u!1 &5293411826254628537
 GameObject:
   m_ObjectHideFlags: 0
@@ -570,12 +580,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ComicPanel
   soundOfAppearance:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 47644783
+      Data2: 1265044401
+      Data3: 1521947523
+      Data4: -307963873
+    Path: event:/Comics/DadBoat
   refreshPrevious: 0
+  createInstance: 1
+  stopPreviousInstance: 0
 --- !u!1 &5338779089806288218
 GameObject:
   m_ObjectHideFlags: 0
@@ -749,12 +761,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ComicPanel
   soundOfAppearance:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 707157387
+      Data2: 1265690197
+      Data3: 992179880
+      Data4: 694125307
+    Path: event:/Comics/KoiPond
   refreshPrevious: 0
+  createInstance: 0
+  stopPreviousInstance: 1
 --- !u!1 &8491132511085677184
 GameObject:
   m_ObjectHideFlags: 0
@@ -914,9 +928,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ComicPanel
   soundOfAppearance:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -621772543
+      Data2: 1125268491
+      Data3: 880627358
+      Data4: -31161291
+    Path: event:/Comics/Seagulls
   refreshPrevious: 0
+  createInstance: 1
+  stopPreviousInstance: 0

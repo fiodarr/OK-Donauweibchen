@@ -222,7 +222,6 @@ Transform:
   - {fileID: 2954188702395672944}
   - {fileID: 6928329987890054562}
   - {fileID: 7023774203213945737}
-  - {fileID: 1163357928556715274}
   - {fileID: 5727754059270010698}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -862,6 +861,7 @@ GameObject:
   - component: {fileID: 7023774203213945737}
   - component: {fileID: 550493069142258798}
   - component: {fileID: 5056467316801955230}
+  - component: {fileID: 1039614245700277958}
   m_Layer: 6
   m_Name: Visuals
   m_TagString: Untagged
@@ -881,7 +881,8 @@ Transform:
   m_LocalPosition: {x: 0.007, y: -0.006, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1163357928556715274}
   m_Father: {fileID: 152861551690220347}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &550493069142258798
@@ -965,6 +966,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1039614245700277958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5596551279479866087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f643508722e6c364790df3fee18d40bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  lantern: {fileID: 8887739502799854354}
 --- !u!1 &7657736583750744400
 GameObject:
   m_ObjectHideFlags: 0
@@ -991,13 +1005,13 @@ Transform:
   m_GameObject: {fileID: 7657736583750744400}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.119, y: -0.049, z: 0}
+  m_LocalPosition: {x: 0.1120025, y: -0.04300079, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2545317578935771891}
   - {fileID: 2841296265782144173}
-  m_Father: {fileID: 152861551690220347}
+  m_Father: {fileID: 7023774203213945737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8887739502799854354
 MonoBehaviour:
@@ -1021,6 +1035,7 @@ MonoBehaviour:
   globalFadeDuration: 2
   blinkCount: 1
   blinkInterval: 0.08
+  blinkFadeDuration: 0.08
   healSound:
     Guid:
       Data1: 2090496290
@@ -1028,9 +1043,9 @@ MonoBehaviour:
       Data3: -454094706
       Data4: 1723009827
     Path: event:/Fisherman/Heal
-  blinkFadeDuration: 0.08
   visuals: {fileID: 7924162333950095688}
   ui: {fileID: 0}
+  animator: {fileID: 5056467316801955230}
 --- !u!1 &7924162333950095688
 GameObject:
   m_ObjectHideFlags: 0
