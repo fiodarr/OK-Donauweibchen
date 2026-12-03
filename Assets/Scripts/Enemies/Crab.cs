@@ -81,6 +81,7 @@ public class Crab : BaseEnemy
     private float nextAttackSwitchTime;
 
     public bool HasArmor => status.GetArmor() > 0;
+    public bool IsHookable = false;
 
     public event Action OnArmorPhaseChange;
     public event Action OnArmorChange;
@@ -413,17 +414,11 @@ public class Crab : BaseEnemy
             Mathf.Sign(direction.y)
         ).normalized;
 
-        Debug.Log("Currently Facing: " + facingDirection);
-
         animator.SetFloat("DirY", facingDirection.y);
 
         if (characterSorting != null)
             characterSorting.SetFacingDirection(facingDirection.x);
 
-
-        if (characterSorting != null)
-            characterSorting.SetFacingDirection(direction.x);
-        
         OnFacingDirectionChange?.Invoke(armorPhase, facingDirection);
     }
     
@@ -618,6 +613,9 @@ public class Crab : BaseEnemy
                 GetState() != EnemyState.Attack
             );
         }
+
+        if (HasArmor) IsHookable = true;
+        hookPoint.UpdateSprite(armorPhase, facingDirection);
 
         Rb.linearVelocity = Vector2.zero;
 
