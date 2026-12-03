@@ -7,7 +7,7 @@ public class CrabHealthBar : MonoBehaviour
 {
     [SerializeField] private Crab crab;
     [SerializeField] private HealthChunk[] healthChunks;
-    [SerializeField] private float depletionSpeed = 0.01f;
+    [SerializeField] private float depletionSpeed = 0.03f;
 
     private float oneChunkHp;
     private EntityStatus crabEntityStatus;
@@ -40,6 +40,7 @@ public class CrabHealthBar : MonoBehaviour
     }
 
 
+
     private IEnumerator AnimateHealthBar(float newHp)
     {
         float[] targetValues = new float[healthChunks.Length];
@@ -54,6 +55,8 @@ public class CrabHealthBar : MonoBehaviour
                 0,
                 oneChunkHp
             );
+
+            healthChunks[i].SetCurrentValue(targetValues[i]);
         }
 
         float elapsed = 0f;
@@ -74,7 +77,7 @@ public class CrabHealthBar : MonoBehaviour
                     t
                 );
 
-                SetNewHpToChunk(value, i);
+                healthChunks[i].SetAnimatedValue(value);
             }
 
             yield return null;
@@ -82,11 +85,12 @@ public class CrabHealthBar : MonoBehaviour
 
         for (int i = 0; i < healthChunks.Length; i++)
         {
-            SetNewHpToChunk(targetValues[i], i);
+            healthChunks[i].SetAnimatedValue(targetValues[i]);
         }
 
         healthUpdateCoroutine = null;
     }
+
 
 
     private void UpdateArmorPhase()
