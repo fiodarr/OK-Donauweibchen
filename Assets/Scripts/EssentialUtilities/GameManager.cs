@@ -43,9 +43,11 @@ public class GameManager: MonoBehaviour
     private void Start()
     {
         startingComicSequence.Play();
+        EnvironmentDirector.Instance.PauseMusic();
         startingComicSequence.OnCurrentComicComplete += () =>
         {
             dialogueManager.StartDialogue(startingDialogue);
+            EnvironmentDirector.Instance.ResumeMusic();
             dialogueManager.OnCurrentDialogueComplete += FleeMermaid;
         };
 
