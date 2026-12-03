@@ -51,6 +51,7 @@ public class EnvironmentDirector: MonoBehaviour
     {
         music = RuntimeManager.CreateInstance(defaultMusic);
         music.start();
+        PauseMusic();
         
         foreach (IntensityMonitor monitor in monitors)
         {

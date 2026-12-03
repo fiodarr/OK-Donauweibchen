@@ -143,6 +143,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   hookableHint: {fileID: 7050090644120150737}
   pivot: {fileID: 7156649958397272366}
+  reusable: 1
   loot:
   - {fileID: 8264589188269171633, guid: 2ce12eb533fd5441d9259fdb5437e87e, type: 3}
   - {fileID: 8264589188269171633, guid: 2ce12eb533fd5441d9259fdb5437e87e, type: 3}
@@ -311,6 +312,10 @@ PrefabInstance:
     - target: {fileID: 241951033649135000, guid: be6f7e574448dec4fb91a87823cae1f2, type: 3}
       propertyPath: m_Name
       value: HookableHint
+      objectReference: {fileID: 0}
+    - target: {fileID: 241951033649135000, guid: be6f7e574448dec4fb91a87823cae1f2, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
