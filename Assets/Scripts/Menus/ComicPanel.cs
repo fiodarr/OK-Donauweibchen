@@ -7,6 +7,8 @@ public class ComicPanel: MonoBehaviour
     public bool refreshPrevious;
     public bool createInstance = false;
     public bool stopPreviousInstance = false;
+    public bool changeMusicParameter = false;
+    public string musicParameter = "";
 
     private void OnEnable()
     {
