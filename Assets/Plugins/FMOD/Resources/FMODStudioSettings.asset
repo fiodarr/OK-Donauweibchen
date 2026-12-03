@@ -343,6 +343,7 @@ MonoBehaviour:
   MasterBanks:
   - Master
   Banks:
+  - Comics
   - Crab
   - Drowned
   - Environment

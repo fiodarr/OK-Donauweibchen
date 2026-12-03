@@ -1,6 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using FMOD.Studio;
+using FMODUnity;
+using Unity.VisualScripting;
 using UnityEngine;
+using STOP_MODE = FMOD.Studio.STOP_MODE;
 
 public class ComicSequence : MonoBehaviour
 {
@@ -10,6 +15,8 @@ public class ComicSequence : MonoBehaviour
     private List<ComicPanel> currentlyActivePanels = new List<ComicPanel>(); 
     private float size;
     private int currentPanel;
+
+    private List<EventInstance> persistentSounds = new List<EventInstance>();
     
     public Action OnCurrentComicComplete;
     
@@ -32,7 +39,17 @@ public class ComicSequence : MonoBehaviour
         GameManager.Instance.SetState(GameState.Gameplay);
         inputHandler.ComicNext -= NextPamel;
         HideComic();
+        
+        foreach (EventInstance persistentSound in persistentSounds)
+        {
+            if (persistentSound.isValid())
+            {
+                persistentSound.stop(STOP_MODE.ALLOWFADEOUT);
+            }
+        }
+        
         OnCurrentComicComplete?.Invoke();
+        
     }
 
     private void ShowComic()
@@ -63,6 +80,29 @@ public class ComicSequence : MonoBehaviour
 
             currentlyActivePanels.Clear();
         }
+
+        if (comicPanels[currentPanel].stopPreviousInstance)
+        {
+            foreach (EventInstance persistentSound in persistentSounds)
+            {
+                if (persistentSound.isValid())
+                {
+                    persistentSound.stop(STOP_MODE.ALLOWFADEOUT);
+                }
+            }
+        }
+
+        if (comicPanels[currentPanel].createInstance)
+        {
+            persistentSounds.Add(
+                RuntimeManager.CreateInstance(
+                comicPanels[currentPanel].soundOfAppearance
+                )
+            );
+
+            persistentSounds.Last().start();
+        }
+        
         comicPanels[currentPanel].gameObject.SetActive(true);
         currentlyActivePanels.Add(comicPanels[currentPanel]);
     }

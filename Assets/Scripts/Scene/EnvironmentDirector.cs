@@ -24,6 +24,16 @@ public class EnvironmentDirector: MonoBehaviour
     private EventInstance music;
 
     public static EnvironmentDirector Instance = null;
+
+    public void PauseMusic()
+    {
+        music.setPaused(true);
+    }
+
+    public void ResumeMusic()
+    {
+        music.setPaused(false);
+    }
     
     private void Awake()
     {
