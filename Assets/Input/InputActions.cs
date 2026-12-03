@@ -483,6 +483,16 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""EVERYFUCKINGBUTTON"",
+                    ""type"": ""Button"",
+                    ""id"": ""8932b63d-59ea-412a-b112-196da5000a02"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -914,6 +924,193 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
                     ""action"": ""XboxInput"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""8c6cbc81-0f38-4020-992f-f8dba8c8131c"",
+                    ""path"": ""<XInputController>/buttonWest"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EVERYFUCKINGBUTTON"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""6c213ede-6c08-4c77-a854-bc0631a2f1d5"",
+                    ""path"": ""<Gamepad>/buttonNorth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EVERYFUCKINGBUTTON"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e337b4fe-c8b1-4f43-b188-4acda6a002f7"",
+                    ""path"": ""<Gamepad>/buttonEast"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EVERYFUCKINGBUTTON"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4756a30a-b413-4b22-be04-290eb8340bba"",
+                    ""path"": ""<Gamepad>/buttonSouth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EVERYFUCKINGBUTTON"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4c1c1ccc-da0e-4fa6-9b75-84a67a5c5896"",
+                    ""path"": ""<Gamepad>/buttonWest"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EVERYFUCKINGBUTTON"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""6a2e61eb-6197-4e1a-a3e6-9350e4874021"",
+                    ""path"": ""<Gamepad>/leftTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EVERYFUCKINGBUTTON"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""7bc1edca-6920-4ab1-9350-8e63e49a044b"",
+                    ""path"": ""<Gamepad>/rightTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EVERYFUCKINGBUTTON"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""cebaa2a7-ced2-4c7c-a87c-5bc996ae0a5d"",
+                    ""path"": ""<Gamepad>/leftShoulder"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EVERYFUCKINGBUTTON"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""266f46cc-0f55-4a90-a3e7-41704f8cee6a"",
+                    ""path"": ""<Gamepad>/rightShoulder"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EVERYFUCKINGBUTTON"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""9422d977-3d23-4203-b19d-66fd9e3a8ab5"",
+                    ""path"": ""<Gamepad>/dpad/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EVERYFUCKINGBUTTON"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5d4664e6-6bab-4604-8a82-61238121e429"",
+                    ""path"": ""<Gamepad>/dpad/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EVERYFUCKINGBUTTON"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a72040ca-c015-4219-9013-a49299e2b4b5"",
+                    ""path"": ""<Gamepad>/dpad/left"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EVERYFUCKINGBUTTON"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""29a4d65d-4b33-456f-80a1-01b8a25a2d30"",
+                    ""path"": ""<Gamepad>/dpad/right"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EVERYFUCKINGBUTTON"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""95bb7784-72ec-4d82-80d9-a0c2f2273662"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EVERYFUCKINGBUTTON"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e0cb833c-c780-46c2-b32c-be22f2a3b869"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EVERYFUCKINGBUTTON"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f1cc9a60-dc69-4016-bfcf-0576e06dbbed"",
+                    ""path"": ""<Mouse>/press"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EVERYFUCKINGBUTTON"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""134adcb7-d0b6-44f3-9982-d814858590b5"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EVERYFUCKINGBUTTON"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -1170,6 +1367,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
         m_InputScheme_KeyboardMouseInput = m_InputScheme.FindAction("KeyboardMouseInput", throwIfNotFound: true);
         m_InputScheme_ControllerInput = m_InputScheme.FindAction("ControllerInput", throwIfNotFound: true);
         m_InputScheme_XboxInput = m_InputScheme.FindAction("XboxInput", throwIfNotFound: true);
+        m_InputScheme_EVERYFUCKINGBUTTON = m_InputScheme.FindAction("EVERYFUCKINGBUTTON", throwIfNotFound: true);
         // Menus
         m_Menus = asset.FindActionMap("Menus", throwIfNotFound: true);
         m_Menus_Confirm = m_Menus.FindAction("Confirm", throwIfNotFound: true);
@@ -1446,6 +1644,7 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_InputScheme_KeyboardMouseInput;
     private readonly InputAction m_InputScheme_ControllerInput;
     private readonly InputAction m_InputScheme_XboxInput;
+    private readonly InputAction m_InputScheme_EVERYFUCKINGBUTTON;
     /// <summary>
     /// Provides access to input actions defined in input action map "InputScheme".
     /// </summary>
@@ -1469,6 +1668,10 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "InputScheme/XboxInput".
         /// </summary>
         public InputAction @XboxInput => m_Wrapper.m_InputScheme_XboxInput;
+        /// <summary>
+        /// Provides access to the underlying input action "InputScheme/EVERYFUCKINGBUTTON".
+        /// </summary>
+        public InputAction @EVERYFUCKINGBUTTON => m_Wrapper.m_InputScheme_EVERYFUCKINGBUTTON;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1504,6 +1707,9 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
             @XboxInput.started += instance.OnXboxInput;
             @XboxInput.performed += instance.OnXboxInput;
             @XboxInput.canceled += instance.OnXboxInput;
+            @EVERYFUCKINGBUTTON.started += instance.OnEVERYFUCKINGBUTTON;
+            @EVERYFUCKINGBUTTON.performed += instance.OnEVERYFUCKINGBUTTON;
+            @EVERYFUCKINGBUTTON.canceled += instance.OnEVERYFUCKINGBUTTON;
         }
 
         /// <summary>
@@ -1524,6 +1730,9 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
             @XboxInput.started -= instance.OnXboxInput;
             @XboxInput.performed -= instance.OnXboxInput;
             @XboxInput.canceled -= instance.OnXboxInput;
+            @EVERYFUCKINGBUTTON.started -= instance.OnEVERYFUCKINGBUTTON;
+            @EVERYFUCKINGBUTTON.performed -= instance.OnEVERYFUCKINGBUTTON;
+            @EVERYFUCKINGBUTTON.canceled -= instance.OnEVERYFUCKINGBUTTON;
         }
 
         /// <summary>
@@ -1796,6 +2005,13 @@ public partial class @InputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnXboxInput(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "EVERYFUCKINGBUTTON" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnEVERYFUCKINGBUTTON(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Menus" which allows adding and removing callbacks.
