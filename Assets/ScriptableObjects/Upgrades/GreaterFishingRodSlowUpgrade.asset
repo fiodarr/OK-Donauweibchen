@@ -15,4 +15,4 @@ MonoBehaviour:
   upgradeSprite: {fileID: 21300000, guid: 415b04aabcc893645a5cb54a7746abbf, type: 3}
   upgradeName: Greater Slow
   upgradeDescription: Improves slow when aiming with the fishing rod
-  upgradeCost: 0
+  upgradeCost: 1

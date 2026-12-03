@@ -114,6 +114,8 @@ public class Crab : BaseEnemy
     protected override void Start()
     {
         base.Start();
+        
+        status.SetHealthThresholds(0.666f, 0.333f);
     }
 
     private void Update()
@@ -138,13 +140,13 @@ public class Crab : BaseEnemy
     {
         float hpPercent = status.GetHealth() / status.GetMaxHealth();
 
-        if (armorPhase == 0 && hpPercent <= 0.66f)
+        if (armorPhase == 0 && hpPercent <= 0.666f)
         {
             status.SetArmor(999999);
             OnArmorChange?.Invoke();
             armorPhase = 1;
         }
-        else if (armorPhase == 1 && hpPercent <= 0.33f)
+        else if (armorPhase == 1 && hpPercent <= 0.333f)
         {
             status.SetArmor(999999);
             OnArmorChange?.Invoke();
@@ -722,6 +724,7 @@ public class Crab : BaseEnemy
     public void RemoveArmour()
     {
         Debug.Log("RemoveArmour");
+        IsHookable = false;
         status.SetArmor(0);
         OnArmorChange?.Invoke();
         OnArmorPhaseChange?.Invoke();
@@ -903,10 +906,10 @@ public class Crab : BaseEnemy
 
         CheckArmorPhase();
 
-        if ((healthBefore > status.GetMaxHealth() * 0.66f &&
-             healthAfter <= status.GetMaxHealth() * 0.66f) ||
-            (healthBefore > status.GetMaxHealth() * 0.33f &&
-             healthAfter <= status.GetMaxHealth() * 0.33f))
+        if ((healthBefore > status.GetMaxHealth() * 0.666f &&
+             healthAfter <= status.GetMaxHealth() * 0.666f) ||
+            (healthBefore > status.GetMaxHealth() * 0.333f &&
+             healthAfter <= status.GetMaxHealth() * 0.333f))
         {
             animator.SetTrigger("Hit");
             CameraShake.Instance.Shake(0.3f, 0.1f);
@@ -994,5 +997,5 @@ public class Crab : BaseEnemy
         OnArmorChange?.Invoke();
     }
 
-
+    
 }

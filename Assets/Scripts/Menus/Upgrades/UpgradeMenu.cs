@@ -179,7 +179,7 @@ public class UpgradeMenu: MonoBehaviour
             prevIndex = 2;
         }
         upgradeBoxes[1].SetUpgrade(upgradesList[prevIndex]); //bottom box with the previous upgrade
-        nameAndPriceText.text = upgradesList[currentUpgradeIndex].upgradeName+ " - Cost: " + upgradesList[currentUpgradeIndex].upgradeCost + " Upgrade Point";
+        nameAndPriceText.text = upgradesList[currentUpgradeIndex].upgradeName+ "\nCost: " + upgradesList[currentUpgradeIndex].upgradeCost + " Upgrade Point";
         
         //HideDescription();
         feedbackText.text = "";
