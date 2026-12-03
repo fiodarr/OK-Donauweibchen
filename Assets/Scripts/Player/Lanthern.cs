@@ -39,6 +39,7 @@ public class Lantern : MonoBehaviour
 
     private Coroutine fadeCoroutine;
     private Coroutine blinkCoroutine;
+    private Coroutine flashCoroutine;
 
     private PlayerComponents playerComponents;
     private bool isHealing;
@@ -98,6 +99,7 @@ public class Lantern : MonoBehaviour
         float chargeRatio = maxCharges > 0
             ? Mathf.Clamp01((float)currentCharges / maxCharges)
             : 0f;
+
         healthRatio += 0.2f;
         chargeRatio += 0.1f;
 
@@ -106,6 +108,9 @@ public class Lantern : MonoBehaviour
 
         targetGlobalIntensity = originalGlobalIntensity * healthRatio;
         targetLanternIntensity = originalIntensity * chargeRatio;
+
+        if (flashCoroutine != null)
+            return;
 
         StopBlink();
 
@@ -313,6 +318,7 @@ public class Lantern : MonoBehaviour
         currentCharges += amount;
 
         OnChargesChanged?.Invoke(currentCharges, maxCharges);
+        UpdateLightLevels();
     }
 
     public void DecreaseMaxCharges(int amount)
@@ -321,27 +327,54 @@ public class Lantern : MonoBehaviour
         currentCharges = Mathf.Min(currentCharges, maxCharges);
 
         OnChargesChanged?.Invoke(currentCharges, maxCharges);
+        UpdateLightLevels();
     }
 
     public void Flash()
     {
         StopBlink();
-        blinkCoroutine = StartCoroutine(FlashRoutine());
+
+        if (flashCoroutine != null)
+            StopCoroutine(flashCoroutine);
+
+        flashCoroutine = StartCoroutine(FlashRoutine());
     }
 
     private IEnumerator FlashRoutine()
     {
-        lanternLight.intensity = targetLanternIntensity * 0.2f;
-        yield return new WaitForSeconds(blinkInterval);
+        float normal = targetLanternIntensity;
+        float bright = normal * 1.5f;
+        float elapsed = 0f;
 
-        lanternLight.intensity = targetLanternIntensity;
+        while (elapsed < blinkFadeDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.SmoothStep(0f, 1f,
+                Mathf.Clamp01(elapsed / blinkFadeDuration));
 
-        yield return new WaitForSeconds(blinkInterval);
+            lanternLight.intensity = Mathf.Lerp(normal, bright, t);
+            yield return null;
+        }
 
-        lanternLight.intensity = targetLanternIntensity * 1.5f;
+        lanternLight.intensity = bright;
+
         yield return new WaitForSeconds(0.2f);
 
-        lanternLight.intensity = targetLanternIntensity;
-        blinkCoroutine = null;
+        UpdateLightLevels();
+        normal = targetLanternIntensity;
+        elapsed = 0f;
+
+        while (elapsed < blinkFadeDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.SmoothStep(0f, 1f,
+                Mathf.Clamp01(elapsed / blinkFadeDuration));
+
+            lanternLight.intensity = Mathf.Lerp(bright, normal, t);
+            yield return null;
+        }
+
+        lanternLight.intensity = normal;
+        flashCoroutine = null;
     }
 }
