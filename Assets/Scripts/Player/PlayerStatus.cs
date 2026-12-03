@@ -1,3 +1,4 @@
+
 using System;
 using FMOD.Studio;
 using FMODUnity;
@@ -56,20 +57,24 @@ public class PlayerStatus : EntityStatus
 
     public void Die()
     {
+        playerComponents.animator.SetBool("IsDead", true);
         RuntimeManager.PlayOneShot(dieSound);
         RuntimeManager.PlayOneShot(dieBubbles);
         deathSnap = RuntimeManager.CreateInstance(dieSnapshot);
         deathSnap.start();
         movementLocked = true;
+        playerComponents.combat.SetExternalActionLock(true);
         playerComponents.lantern.FadeOut();
-        Invoke(nameof(Respawn), 3f);
+
     }
 
-    private void Respawn()
+    public void Respawn()
     {
         deathSnap.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
         deathSnap.release();
         movementLocked = false;
         RestSpotManager.Instance.RespawnPlayer();
+        playerComponents.animator.SetBool("IsDead", false);
+        playerComponents.combat.SetExternalActionLock(false);
     }
 }

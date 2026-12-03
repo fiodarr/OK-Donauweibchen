@@ -57,7 +57,7 @@ MonoBehaviour:
   - {fileID: 4017869388099782988}
   - {fileID: 2220122380655886811}
   - {fileID: 1497431736443673963}
-  depletionSpeed: 0.02
+  depletionSpeed: 0.4
 --- !u!222 &789756889872345441
 CanvasRenderer:
   m_ObjectHideFlags: 0

@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class CameraController : MonoBehaviour
@@ -40,5 +41,10 @@ public class CameraController : MonoBehaviour
             targetPosition3D,
             followSpeed * Time.deltaTime
         );
+    }
+
+    public void SetPosition(Vector2 pos)
+    {
+        transform.position = new Vector3(pos.x, pos.y, transform.position.z); ;
     }
 }

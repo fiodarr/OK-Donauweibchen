@@ -107,6 +107,7 @@ public class RestSpotManager : MonoBehaviour
 
         playerComponents.transform.position =
             lastRestSpot.transform.position + Vector3.up;
+        playerComponents.cameraController.SetPosition(lastRestSpot.transform.position);
 
         playerComponents.status.ResetStatus();
         playerComponents.lantern.RestoreLight();
