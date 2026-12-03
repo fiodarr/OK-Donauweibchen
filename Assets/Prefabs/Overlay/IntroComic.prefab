@@ -293,7 +293,7 @@ MonoBehaviour:
     Path: event:/Comics/KidSplash
   refreshPrevious: 0
   createInstance: 0
-  stopPreviousInstance: 0
+  stopPreviousInstance: 1
 --- !u!1 &2726027653679277300
 GameObject:
   m_ObjectHideFlags: 0
@@ -768,7 +768,7 @@ MonoBehaviour:
     Path: event:/Comics/KoiPond
   refreshPrevious: 0
   createInstance: 0
-  stopPreviousInstance: 0
+  stopPreviousInstance: 1
 --- !u!1 &8491132511085677184
 GameObject:
   m_ObjectHideFlags: 0
@@ -928,11 +928,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ComicPanel
   soundOfAppearance:
     Guid:
-      Data1: -831443177
-      Data2: 1192031049
-      Data3: 1076811948
-      Data4: -645549103
+      Data1: -621772543
+      Data2: 1125268491
+      Data3: 880627358
+      Data4: -31161291
     Path: event:/Comics/Seagulls
   refreshPrevious: 0
-  createInstance: 0
+  createInstance: 1
   stopPreviousInstance: 0
