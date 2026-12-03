@@ -94,6 +94,8 @@ public class PlayerInputHandler : MonoBehaviour
 
     public event Action ComicNext;
     
+    public event Action AnyFkngButtonPressed;
+    
     
     private bool fishingRodPressed = false;
     
@@ -119,6 +121,11 @@ public class PlayerInputHandler : MonoBehaviour
 
     private void Update()
     {
+        if (inputActions.InputScheme.EVERYFUCKINGBUTTON.WasPressedThisFrame())
+        {
+            AnyFkngButtonPressed?.Invoke();
+        }
+        
         if (GameManager.Instance.CurrentState == GameState.Dialogue)
         {
             if (inputActions.Player.Interact.WasPressedThisFrame())
