@@ -90,6 +90,8 @@ public class PlayerInputHandler : MonoBehaviour
 
     public event Action DialogueNext;
     public event Action ExitRestSpot;
+
+    public event Action ComicNext;
     
     
     private bool fishingRodPressed = false;
@@ -127,6 +129,8 @@ public class PlayerInputHandler : MonoBehaviour
         }
 
         UpdateRestSpotInputs();
+
+        UpdateComicInputs();
 
         if (GameManager.Instance.CurrentState != GameState.Gameplay) return;
         
@@ -264,6 +268,17 @@ public class PlayerInputHandler : MonoBehaviour
         {
             UtilityReleased?.Invoke();
             fishingRodPressed = false;
+        }
+    }
+
+    private void UpdateComicInputs()
+    {
+        if (GameManager.Instance.CurrentState == GameState.Comic)
+        {
+            if (inputActions.Player.Interact.WasPressedThisFrame())
+            {
+                ComicNext?.Invoke();
+            }
         }
     }
     

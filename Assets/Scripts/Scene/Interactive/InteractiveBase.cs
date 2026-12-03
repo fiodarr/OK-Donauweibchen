@@ -3,7 +3,7 @@ using UnityEngine.Rendering.Universal;
 
 public abstract class InteractiveBase: MonoBehaviour, IInteractable
 {
-    [SerializeField] private InputPromptVisual interactPrompt;
+    [SerializeField] protected InputPromptVisual interactPrompt;
 
     public void ChangePromptTransparency(float distance, float detectionRange, float interactionRange)
     {

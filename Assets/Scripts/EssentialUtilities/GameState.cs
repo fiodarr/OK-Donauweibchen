@@ -5,5 +5,6 @@
     RestSpot,
     Paused,
     Menu,
-    Cutscene
+    Cutscene,
+    Comic
 }

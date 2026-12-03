@@ -98,7 +98,7 @@ public class UpgradeMenu: MonoBehaviour
         {
             upgradesList[currentUpgradeIndex].Apply(player); //TODO: make upgrades remember themselves
             feedbackText.color = Color.green;
-            feedbackText.text = upgradesList[currentUpgradeIndex].name + " has been obtained";
+            feedbackText.text = upgradesList[currentUpgradeIndex].upgradeName + " has been obtained";
         }
         else
         {
@@ -179,7 +179,7 @@ public class UpgradeMenu: MonoBehaviour
             prevIndex = 2;
         }
         upgradeBoxes[1].SetUpgrade(upgradesList[prevIndex]); //bottom box with the previous upgrade
-        nameAndPriceText.text = upgradesList[currentUpgradeIndex].name + " - Cost: " + upgradesList[currentUpgradeIndex].upgradeCost + " Upgrade Point";
+        nameAndPriceText.text = upgradesList[currentUpgradeIndex].upgradeName+ " - Cost: " + upgradesList[currentUpgradeIndex].upgradeCost + " Upgrade Point";
         
         //HideDescription();
         feedbackText.text = "";
