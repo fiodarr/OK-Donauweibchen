@@ -1,11 +1,15 @@
 ﻿using UnityEngine;
 using System;
+using FMODUnity;
 
 [Serializable]
 public class DialogueLine
 {
     public string name;
     public string line;
+    public EventReference sound;
+    public Sprite leftSprite;
+    public Sprite rightSprite;
 }
 
 public class DialogueParser

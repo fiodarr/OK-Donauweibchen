@@ -1,3 +1,4 @@
+using FMODUnity;
 using UnityEngine;
 
 public class baseChest : HookableObjectBase
@@ -6,6 +7,7 @@ public class baseChest : HookableObjectBase
     [SerializeField] Animator animator;
 
     [SerializeField] GameObject particles;
+    [SerializeField] private EventReference openSound;
 
     bool isOpen = false;
 
@@ -19,6 +21,7 @@ public class baseChest : HookableObjectBase
         if (!isOpen)
         {
             animator.SetTrigger("open");
+            RuntimeManager.PlayOneShot(openSound, transform.position);
             isOpen = true;
             alreadyUsed = true;
         }

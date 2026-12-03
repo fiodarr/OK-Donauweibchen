@@ -17,6 +17,7 @@ public class CrabHealthBar : MonoBehaviour
     {
         crabEntityStatus = crab.EntityStatus;
         crabEntityStatus.OnHealthChanged += UpdateHealthBar;
+        crab.OnCrabDeath += () => {gameObject.SetActive(false);};
         crab.OnArmorPhaseChange += UpdateArmorPhase;
 
         oneChunkHp = crabEntityStatus.GetMaxHealth() / healthChunks.Length;

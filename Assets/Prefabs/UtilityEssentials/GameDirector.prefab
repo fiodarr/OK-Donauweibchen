@@ -50,6 +50,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   dialogueManager: {fileID: 0}
+  startingComicSequence: {fileID: 0}
   startingDialogue: {fileID: 0}
   mermaid: {fileID: 0}
   aimingTimeScale: 0.6
