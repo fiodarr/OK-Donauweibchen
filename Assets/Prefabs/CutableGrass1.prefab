@@ -65,7 +65,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b960cc8744d394c40bfd289c295ced0c, type: 2}
+  - {fileID: -876546973899608171, guid: e1a21656b56fa014483396ae8475a18d, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -117,6 +117,13 @@ MonoBehaviour:
   flashController: {fileID: 2349653709993273209}
   flashDuration: 0.1
   flashBrightness: 1
+  cutSound:
+    Guid:
+      Data1: -1053828276
+      Data2: 1153460829
+      Data3: -637866821
+      Data4: -1403408608
+    Path: event:/Fisherman/Attacks/HitAir
 --- !u!114 &2349653709993273209
 MonoBehaviour:
   m_ObjectHideFlags: 0

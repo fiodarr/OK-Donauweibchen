@@ -221,6 +221,17 @@
                 },
                 {
                     "name": "",
+                    "id": "53de7c6b-f8f6-4733-8f9c-0c4d4a8432c1",
+                    "path": "<DualShockGamepad>/leftShoulder",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Secondary Attack",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "79cca1a6-b5ee-44eb-949e-c528901d317b",
                     "path": "<Keyboard>/space",
                     "interactions": "",
@@ -234,6 +245,17 @@
                     "name": "",
                     "id": "5bed6023-2d67-4029-be5f-cab689224c46",
                     "path": "<XInputController>/leftTrigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Secondary Attack",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "064d2bf6-528b-404a-ad2a-346517ca6c9e",
+                    "path": "<XInputController>/leftShoulder",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -276,8 +298,30 @@
                 },
                 {
                     "name": "",
+                    "id": "3e539e27-206b-4861-90f9-9bcd60b5febc",
+                    "path": "<DualShockGamepad>/rightShoulder",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Evade",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "89ce4597-1085-415c-9a09-310db324074d",
                     "path": "<XInputController>/rightTrigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Evade",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "8d124d64-d573-4cb5-a44e-ba0b4e72f131",
+                    "path": "<XInputController>/rightShoulder",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

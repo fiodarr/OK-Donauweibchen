@@ -1,3 +1,4 @@
+using FMODUnity;
 using UnityEngine;
 
 public class CuttableGrass : Hitable
@@ -10,6 +11,8 @@ public class CuttableGrass : Hitable
     [Header("Flash")]
     [SerializeField] private float flashDuration = 0.1f;
     [SerializeField] private float flashBrightness = 1f;
+
+    [SerializeField] private EventReference cutSound;
 
     private Sprite originalSprite;
     private bool isCut;
@@ -31,6 +34,7 @@ public class CuttableGrass : Hitable
             return;
 
         isCut = true;
+        RuntimeManager.PlayOneShot(cutSound,transform.position);
 
         if (spriteRenderer != null && cutSprite != null)
             spriteRenderer.sprite = cutSprite;

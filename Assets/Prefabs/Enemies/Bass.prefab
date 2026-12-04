@@ -276,6 +276,8 @@ MonoBehaviour:
   - {fileID: 4414743930393434617}
   toTurnOffOnDeath:
   - {fileID: 4817109194177051876}
+  VulnerablePopup: {fileID: 0}
+  pivot: {fileID: 0}
   emittedLevel: 1
   detectionRange: 12
   prepareTime: 2
@@ -505,8 +507,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 0.43
+  m_Offset: {x: 0.34488165, y: 0}
+  m_Radius: 0.7748817
 --- !u!114 &1066366866497324237
 MonoBehaviour:
   m_ObjectHideFlags: 0
