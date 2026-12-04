@@ -1,8 +1,10 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Serialization;
+using UnityEngine.UI;
 
 [Serializable]
 public class UtilityItem: MonoBehaviour
@@ -16,13 +18,21 @@ public class UtilityItem: MonoBehaviour
     [SerializeField] private float pullSpeed;
     
     [SerializeField] private Transform pivot;
+
+    [SerializeField] private Image fillImage;
     
     public float swingTime = 0.2f;
     public float pullTime = 0.3f;
+    
+    public float cooldownTime = 3f;
+    public float currentCooldown = 3f;
 
     private HashSet<IHookable> hookables = new HashSet<IHookable>();
     private HookableObjectBase focusedObject;
+    private Coroutine cooldownCoroutine;
 
+    public bool IsOnCooldown => currentCooldown < cooldownTime;
+    
     public void UpdateLookupDirection(Vector2 direction)
     {
         float angle = Mathf.Atan2(
@@ -43,6 +53,15 @@ public class UtilityItem: MonoBehaviour
         {
             HookDefault(pivot);
         }
+        TriggerCooldown();
+    }
+    
+    public void TriggerCooldown()
+    {
+        if (cooldownCoroutine != null)
+            StopCoroutine(cooldownCoroutine);
+
+        cooldownCoroutine = StartCoroutine(StartCooldown());
     }
 
     public void HookDefault(Transform point)
@@ -69,6 +88,40 @@ public class UtilityItem: MonoBehaviour
         {
             HookDefault(point);
         }
+    }
+
+    private IEnumerator StartCooldown()
+    {
+        currentCooldown = 0f;
+
+        if (cooldownTime <= 0f)
+        {
+            if (fillImage != null)
+                fillImage.fillAmount = 0f;
+
+            cooldownCoroutine = null;
+            yield break;
+        }
+
+        if (fillImage != null)
+            fillImage.fillAmount = 1f;
+
+        while (currentCooldown < cooldownTime)
+        {
+            currentCooldown += Time.deltaTime;
+
+            if (fillImage != null)
+                fillImage.fillAmount = 1f - Mathf.Clamp01(currentCooldown / cooldownTime);
+
+            yield return null;
+        }
+
+        currentCooldown = cooldownTime;
+
+        if (fillImage != null)
+            fillImage.fillAmount = 0f;
+
+        cooldownCoroutine = null;
     }
 
     public void ShowChosenTargetSprite()
