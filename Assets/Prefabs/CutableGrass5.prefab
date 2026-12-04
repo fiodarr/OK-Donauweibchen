@@ -88,7 +88,7 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 0da191db4b38e7a448dc39d161eb6702, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f6a2733f8ee84ad4b96514c1db3793ab, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -112,11 +112,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CuttableGrass
   iTime: 0
   spriteRenderer: {fileID: 7972247485798066164}
-  cutSprite: {fileID: 21300000, guid: ebb0013f9bc15b045ae9babd7e6745fe, type: 3}
+  cutSprite: {fileID: 21300000, guid: 146aca600bd91084b8c046751b3a2d0f, type: 3}
   cutParticles: {fileID: 6664300563178451544, guid: 2301c919ec684da47a274f5cad224ffc, type: 3}
   flashController: {fileID: 2349653709993273209}
   flashDuration: 0.1
   flashBrightness: 1
+  cutSound:
+    Guid:
+      Data1: -1053828276
+      Data2: 1153460829
+      Data3: -637866821
+      Data4: -1403408608
+    Path: event:/Fisherman/Attacks/HitAir
 --- !u!114 &2349653709993273209
 MonoBehaviour:
   m_ObjectHideFlags: 0
