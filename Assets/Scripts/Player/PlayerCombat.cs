@@ -1,8 +1,8 @@
-
 using System.Collections;
 using UnityEngine;
 using FMODUnity;
 using UnityEngine.Shaders;
+using UnityEngine.UI;
 
 public class PlayerCombat : MonoBehaviour
 {
@@ -20,7 +20,7 @@ public class PlayerCombat : MonoBehaviour
     private CombatState currentState = CombatState.Default;
 
     [SerializeField] private PlayerComponents playerComponents;
-    
+
     [SerializeField] private EventReference dashSound;
     [SerializeField] private EventReference castSound;
     [SerializeField] private EventReference reelSound;
@@ -32,28 +32,30 @@ public class PlayerCombat : MonoBehaviour
     [Header("Weapon")]
     [SerializeField] private Weapon equippedWeapon;
     [SerializeField] private Weapon equippedSecondaryWeapon;
-    
+
     [Header("Utility")]
     [SerializeField] private UtilityItem equippedUtilityItem;
     [SerializeField] private float utilityTimeThreshold = 0.1f;
 
-    [Header("Kick visuals")] 
+    [Header("Kick visuals")]
     [SerializeField] private float nearestEnemyDetectionRadius = 5f;
     [SerializeField] private LayerMask enemyLayer;
     private BaseEnemy currentNearestEnemy;
-    
+
     private Rigidbody2D rb;
     private Coroutine currentUtilityCoroutine;
-    
+
     [Header("Dash")]
     [SerializeField] private float dashForce;
     [SerializeField] private float dashCooldown;
-    
+    [SerializeField] private Image dashCooldownImage;
+
     [Header("Other")]
     [SerializeField] private Transform playerPivot;
-    
+
     private int availableDashes = 1;
     private int maxDashes = 1;
+    private float dashCooldownTimer;
 
     public bool LockMove => currentState != CombatState.Default || externalActionLock || attackActionMoveLock;
     public bool CanAttack => currentState == CombatState.Default && !externalActionLock;
@@ -64,17 +66,15 @@ public class PlayerCombat : MonoBehaviour
 
     public bool IsAimingUtility => currentState == CombatState.ChoosingTarget;
 
-
     private int comboIndex = 0;
     private float lastAttackTime;
-
-
 
     private void Update()
     {
         UpdateUtility();
         UpdateComboTimer();
         UpdateNearestEnemy();
+        UpdateDashCooldown();
     }
 
     private void Awake()
@@ -83,6 +83,11 @@ public class PlayerCombat : MonoBehaviour
         if (enemyLayer == 0)
         {
             enemyLayer |= LayerMask.GetMask("Enemy");
+        }
+
+        if (dashCooldownImage != null)
+        {
+            dashCooldownImage.fillAmount = 0f;
         }
     }
 
@@ -100,7 +105,6 @@ public class PlayerCombat : MonoBehaviour
 
     private void OnDisable()
     {
-        playerComponents.controller.OnDamaged -= InterruptUtility;
         playerComponents.inputHandler.AttackPressed -= TryAttack;
         playerComponents.inputHandler.SecondaryAttackPressed -= TrySecondaryAttack;
         playerComponents.inputHandler.UtilityPressed -= TryStartUtility;
@@ -153,14 +157,16 @@ public class PlayerCombat : MonoBehaviour
 
         currentNearestEnemy?.TryDrawKickTrajectory(playerPivot.position);
     }
+
     private void ResetCombo()
     {
         comboIndex = 0;
         //attackActionMoveLock = false;
     }
+
     private void TryAttack()
     {
-        animator.SetInteger("attackType",0);
+        animator.SetInteger("attackType", 0);
         attackType = 0;
         if (!CanAttack || !equippedWeapon || !playerComponents.status.isActiveAndEnabled)
             return;
@@ -174,13 +180,13 @@ public class PlayerCombat : MonoBehaviour
                 ResetCombo();
             }
         }
-        
+
         StartCoroutine(PerformAttack(equippedWeapon));
     }
 
     private void TrySecondaryAttack()
     {
-        animator.SetInteger("attackType",1);
+        animator.SetInteger("attackType", 1);
         attackType = 1;
         if (!CanAttack || !equippedSecondaryWeapon)
             return;
@@ -201,12 +207,11 @@ public class PlayerCombat : MonoBehaviour
     private IEnumerator PerformAttack(Weapon weapon)
     {
         attackActionMoveLock = true;
-        animator.SetFloat("attackIndex",comboIndex);
-        animator.SetBool("IsAttacking",true);
+        animator.SetFloat("attackIndex", comboIndex);
+        animator.SetBool("IsAttacking", true);
         currentState = CombatState.Attacking;
 
         AttackData attack = weapon.GetAttack(comboIndex);
-       
 
         if (attack == null)
         {
@@ -214,13 +219,14 @@ public class PlayerCombat : MonoBehaviour
             yield break;
         }
 
-        if (!attack.chargeSound.IsNull){
+        if (!attack.chargeSound.IsNull)
+        {
             RuntimeManager.PlayOneShot(attack.chargeSound);
         }
         GamepadVibration.Instance.Vibrate(attack.vibrationVelocity, attack.vibrationLength);
         yield return new WaitForSeconds(attack.chargeTime);
         RuntimeManager.PlayOneShot(attack.attackSound);
-        
+
         currentDirection = playerComponents.inputHandler.LookDirection;
         Vector2 autolockDirection = TargetFinder.GetDirectionToClosestByAngle<BaseEnemy>(
             playerPivot.position,
@@ -234,7 +240,7 @@ public class PlayerCombat : MonoBehaviour
         animator.SetFloat("DirY", currentDirection.y);
 
         if (autolockDirection != Vector2.zero) currentDirection = autolockDirection;
-        
+
         // Launch player
         rb.AddForce(
             currentDirection * attack.launchForce,
@@ -249,7 +255,6 @@ public class PlayerCombat : MonoBehaviour
 
         attack.hitbox.transform.rotation = Quaternion.Euler(0f, 0f, angle);
         float verticalAngleLimit = 10f;
-
 
         // Execute attack
         attack.hitbox.BeginAttack(currentDirection, attack.damage, attack.knockback);
@@ -270,8 +275,6 @@ public class PlayerCombat : MonoBehaviour
 
         lastAttackTime = Time.time;
 
-
-
         // Advance combo
         comboIndex++;
 
@@ -280,11 +283,9 @@ public class PlayerCombat : MonoBehaviour
             ResetCombo();
             animator.SetBool("IsAttacking", false);
         }
-    
 
         currentState = CombatState.Default;
         attackActionMoveLock = false;
-
     }
 
     private void Dash()
@@ -302,8 +303,6 @@ public class PlayerCombat : MonoBehaviour
 
         availableDashes--;
 
-        StartCoroutine(DashCooldown());
-
         currentDirection = playerComponents.inputHandler.MoveInput.normalized;
 
         currentState = CombatState.Dashing;
@@ -315,17 +314,37 @@ public class PlayerCombat : MonoBehaviour
         currentState = CombatState.Default;
     }
 
-    private IEnumerator DashCooldown()
+    private void UpdateDashCooldown()
     {
-        yield return new WaitForSeconds(dashCooldown);
+        if (availableDashes < maxDashes)
+        {
+            dashCooldownTimer += Time.deltaTime;
 
-        //availableDashes = Mathf.Min(availableDashes + 1, maxDashes);
-        availableDashes = maxDashes;
+            if (dashCooldownTimer >= dashCooldown)
+            {
+                dashCooldownTimer = 0f;
+                availableDashes = Mathf.Min(availableDashes + 1, maxDashes);
+            }
+        }
+        else
+        {
+            dashCooldownTimer = 0f;
+        }
+
+        if (dashCooldownImage != null)
+        {
+            dashCooldownImage.fillAmount = availableDashes == 0 && dashCooldown > 0f
+                ? 1f - Mathf.Clamp01(dashCooldownTimer / dashCooldown)
+                : 0f;
+        }
     }
 
     private void TryStartUtility()
     {
-        if (currentState != CombatState.Default || !equippedUtilityItem || !equippedUtilityItem.isActiveAndEnabled)
+        if (currentState != CombatState.Default
+            || !equippedUtilityItem
+            || !equippedUtilityItem.isActiveAndEnabled
+            || equippedUtilityItem.IsOnCooldown)
         {
             return;
         }
@@ -335,35 +354,26 @@ public class PlayerCombat : MonoBehaviour
         animator.SetBool("IsAimingFish", true);
         GameManager.Instance.SetAimingSlowMotion(true);
     }
-    
+
     private void TryFinishUtility()
     {
         if (currentState != CombatState.ChoosingTarget)
         {
             return;
         }
-        
-        
+
         GameManager.Instance.SetAimingSlowMotion(false);
-        bool isSmart;
-        if (playerComponents.inputHandler.FishingRodTimePressed >= utilityTimeThreshold)
-        {
-            isSmart = true;
-        }
-        else
-        { 
-            isSmart = false;
-        }
-        
-        
+        bool isSmart = playerComponents.inputHandler.FishingRodTimePressed >= utilityTimeThreshold;
+
         currentUtilityCoroutine = StartCoroutine(Swing(isSmart));
     }
+
     private void UpdateComboTimer()
     {
         AttackData previousAttack = equippedWeapon.GetAttack(comboIndex - 1);
         if (attackType == 1)
         {
-            previousAttack = equippedSecondaryWeapon.GetAttack(comboIndex-1);
+            previousAttack = equippedSecondaryWeapon.GetAttack(comboIndex - 1);
         }
 
         if (previousAttack == null)
@@ -372,10 +382,11 @@ public class PlayerCombat : MonoBehaviour
         if (Time.time - lastAttackTime > previousAttack.comboTime)
         {
             animator.SetBool("IsAttacking", false);
-            animator.SetFloat("attackIndex",0);
+            animator.SetFloat("attackIndex", 0);
             //ResetCombo();
         }
     }
+
     private IEnumerator Swing(bool isSmart)
     {
         RuntimeManager.PlayOneShot(castSound);
@@ -385,7 +396,6 @@ public class PlayerCombat : MonoBehaviour
         equippedUtilityItem.Hook(isSmart);
         equippedUtilityItem.HideChosenTargetSprite();
         currentUtilityCoroutine = StartCoroutine(PullAnimation());
-        
     }
 
     private IEnumerator PullAnimation()
@@ -405,7 +415,7 @@ public class PlayerCombat : MonoBehaviour
         if (currentState != CombatState.ChoosingTarget && currentState != CombatState.Swinging) return;
         bool isSmart = playerComponents.inputHandler.FishingRodTimePressed >= utilityTimeThreshold;
         equippedUtilityItem.UpdateChosenTargetSpritePosition(isSmart);
-        
+
         if (currentState != CombatState.ChoosingTarget) return;
         if (playerComponents.inputHandler.AimDirection != Vector2.zero)
         {
@@ -414,7 +424,7 @@ public class PlayerCombat : MonoBehaviour
             animator.SetFloat("DirY", playerComponents.inputHandler.AimDirection.y);
         }
     }
-    
+
     private void InterruptUtility()
     {
         GameManager.Instance.SetAimingSlowMotion(false);
@@ -435,12 +445,9 @@ public class PlayerCombat : MonoBehaviour
             || currentState == CombatState.ChoosingTarget)
         {
             currentState = CombatState.Default;
-            
         }
-        
-        
     }
-    
+
     public void SetExternalActionLock(bool locked)
     {
         externalActionLock = locked;
@@ -469,15 +476,14 @@ public class PlayerCombat : MonoBehaviour
 
     private IEnumerator WaitForRestUp()
     {
-        
         yield return new WaitUntil(() =>
             animator.GetCurrentAnimatorStateInfo(0).IsName("restUp")
         );
-        
+
         yield return new WaitUntil(() =>
             animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 0.5f
         );
-        
+
         currentState = CombatState.Default;
         animator.ResetTrigger("restEnd");
     }
@@ -485,10 +491,12 @@ public class PlayerCombat : MonoBehaviour
     public void UpgradeDash()
     {
         maxDashes = 2;
+        availableDashes = Mathf.Min(availableDashes + 1, maxDashes);
     }
-    
+
     public void CancelUpgradeDash()
     {
         maxDashes = 1;
+        availableDashes = Mathf.Min(availableDashes, maxDashes);
     }
 }
