@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class CrabHealthBar : MonoBehaviour
 {
-    [SerializeField] private Crab crab;
+    [SerializeField] public Crab crab;
     [SerializeField] private HealthChunk[] healthChunks;
     [SerializeField] private float depletionSpeed = 0.03f;
 
@@ -18,6 +18,7 @@ public class CrabHealthBar : MonoBehaviour
         crabEntityStatus = crab.EntityStatus;
         crabEntityStatus.OnHealthChanged += UpdateHealthBar;
         crab.OnCrabDeath += () => {gameObject.SetActive(false);};
+        crab.OnCrabRespawn += () => {gameObject.SetActive(false);};
         crab.OnArmorPhaseChange += UpdateArmorPhase;
 
         oneChunkHp = crabEntityStatus.GetMaxHealth() / healthChunks.Length;

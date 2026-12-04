@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82ec3cd86a2a30d43823e4c8b07f3591, type: 3}
+  m_Name: AttackInputVisual
+  m_EditorClassIdentifier: Assembly-CSharp::InputVisual
+  keyboardSchemeSprite: {fileID: -1900438508720631966, guid: d01763fd0cedf8e4fbe0f72ca23c0eae, type: 3}
+  playstationSchemeSprite: {fileID: -5157349734458844720, guid: fa34c86fb8ba230488c620064008fc85, type: 3}
+  xboxSchemeSprite: {fileID: 2242464163159965456, guid: 32cc004dbe7556e49b2542e37e6c9ea2, type: 3}

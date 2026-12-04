@@ -135,6 +135,32 @@ public class PlayerInputHandler : MonoBehaviour
                 NextPanel?.Invoke();
             }
         }
+        
+        bool controlSchemeChanged = false;
+        
+        if (inputActions.InputScheme.KeyboardMouseInput.WasPressedThisFrame() && controlScheme != ControlScheme.KeyboardMouse)
+        {
+            Cursor.visible = true;
+            controlScheme = ControlScheme.KeyboardMouse;
+            GameManager.Instance.SetControlScheme(controlScheme);
+            Debug.Log("Now using Keyboard Mouse");
+        }
+
+        if (inputActions.InputScheme.ControllerInput.WasPressedThisFrame() && controlScheme != ControlScheme.Controller)
+        {
+            Cursor.visible = false;
+            controlScheme = ControlScheme.Controller;
+            GameManager.Instance.SetControlScheme(controlScheme);
+            Debug.Log("Now using PlayStation Controller");
+        }
+
+        if (inputActions.InputScheme.XboxInput.WasPressedThisFrame() && controlScheme != ControlScheme.XboxController)
+        {
+            Cursor.visible = false;
+            controlScheme = ControlScheme.XboxController;
+            GameManager.Instance.SetControlScheme(controlScheme);
+            Debug.Log("Now using Xbox Controller");
+        }
 
         UpdateRestSpotInputs();
 
@@ -146,28 +172,7 @@ public class PlayerInputHandler : MonoBehaviour
         MousePosition = inputActions.Player.Look.ReadValue<Vector2>();
         RightStickInput = inputActions.Player.ControllerStickLook.ReadValue<Vector2>().normalized;
 
-        bool controlSchemeChanged = false;
         
-        if (inputActions.InputScheme.KeyboardMouseInput.WasPressedThisFrame() && controlScheme != ControlScheme.KeyboardMouse)
-        {
-            controlScheme = ControlScheme.KeyboardMouse;
-            GameManager.Instance.SetControlScheme(controlScheme);
-            Debug.Log("Now using Keyboard Mouse");
-        }
-
-        if (inputActions.InputScheme.ControllerInput.WasPressedThisFrame() && controlScheme != ControlScheme.Controller)
-        {
-            controlScheme = ControlScheme.Controller;
-            GameManager.Instance.SetControlScheme(controlScheme);
-            Debug.Log("Now using PlayStation Controller");
-        }
-
-        if (inputActions.InputScheme.XboxInput.WasPressedThisFrame() && controlScheme != ControlScheme.XboxController)
-        {
-            controlScheme = ControlScheme.XboxController;
-            GameManager.Instance.SetControlScheme(controlScheme);
-            Debug.Log("Now using Xbox Controller");
-        }
 
         if (inputActions.Player.Interact.WasPressedThisFrame())
         {
@@ -283,7 +288,7 @@ public class PlayerInputHandler : MonoBehaviour
     {
         if (GameManager.Instance.CurrentState == GameState.Comic)
         {
-            if (inputActions.Player.Interact.WasPressedThisFrame())
+            if (inputActions.InputScheme.EVERYFUCKINGBUTTON.WasPressedThisFrame())
             {
                 ComicNext?.Invoke();
             }
