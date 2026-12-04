@@ -1,13 +1,13 @@
 fileFormatVersion: 2
-guid: 393904e5df7c4a6fa57f08a829b47535
+guid: 5e081d985e4198b4f86f13b5bbda1306
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2085438284057943657
-    second: fisherman 3_0
+      213: 7907538416369672953
+    second: fisherman 2_0
   - first:
-      213: -6871662390912559503
-    second: fisherman 3_1
+      213: -7582064303787396420
+    second: fisherman 2_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +51,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 0
+  spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -103,23 +103,45 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: fisherman 3_1
+      name: fisherman 2_0
       rect:
         serializedVersion: 2
-        x: 209
-        y: 0
-        width: 876
-        height: 1409
+        x: 980
+        y: 1831
+        width: 9
+        height: 12
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 176de3d8673f2a0a0800000000000000
-      internalID: -6871662390912559503
+      spriteID: 9f228733b483dbd60800000000000000
+      internalID: 7907538416369672953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fisherman 2_1
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 0
+        width: 1122
+        height: 1575
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb2359cefa817c690800000000000000
+      internalID: -7582064303787396420
       vertices: []
       indices: 
       edges: []
@@ -128,7 +150,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 27d9f7787d06a354995ff84c07b592ef
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -138,8 +160,8 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      fisherman 3_0: 2085438284057943657
-      fisherman 3_1: -6871662390912559503
+      fisherman 2_0: 7907538416369672953
+      fisherman 2_1: -7582064303787396420
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

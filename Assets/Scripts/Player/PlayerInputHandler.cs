@@ -13,10 +13,13 @@ public class PlayerInputHandler : MonoBehaviour
 
     private ControlScheme controlScheme;
     private ControlScheme startingControlScheme = ControlScheme.KeyboardMouse;
-    
+
+    public Vector2 LastNotNullMoveInput;
     public Vector2 MoveInput { get; private set; }
     public Vector2 MousePosition { get; private set; }
     public Vector2 RightStickInput { get; private set; }
+
+    private Vector2 lastLookDirection;
     
     public Vector2 AimDirection 
     {
@@ -37,21 +40,31 @@ public class PlayerInputHandler : MonoBehaviour
     {
         get
         {
+            Vector2 lookDirection = Vector2.zero;
+            
             if (controlScheme == ControlScheme.KeyboardMouse)
             {
                 Vector2 playerScreenPosition = Camera.main.WorldToScreenPoint(transform.position);
 
-                return (MousePosition - playerScreenPosition).normalized;
+                lookDirection = (MousePosition - playerScreenPosition).normalized;
             }
 
             if (controlScheme == ControlScheme.Controller ||  controlScheme == ControlScheme.XboxController)
             {
                 Vector2 moveInput = MoveInput;
                 moveInput.Normalize();
-                return moveInput;
+                lookDirection = moveInput;
             }
-            
-            return Vector2.zero;
+
+            if (lookDirection != Vector2.zero)
+            {
+                lastLookDirection = lookDirection;
+                return lookDirection;
+            }
+            else
+            {
+                return lastLookDirection;
+            }
         }
     }
 
@@ -169,6 +182,11 @@ public class PlayerInputHandler : MonoBehaviour
         if (GameManager.Instance.CurrentState != GameState.Gameplay) return;
         
         MoveInput = inputActions.Player.Move.ReadValue<Vector2>();
+        if (MoveInput != Vector2.zero)
+        {
+            LastNotNullMoveInput = MoveInput.normalized;
+        }
+        
         MousePosition = inputActions.Player.Look.ReadValue<Vector2>();
         RightStickInput = inputActions.Player.ControllerStickLook.ReadValue<Vector2>().normalized;
 

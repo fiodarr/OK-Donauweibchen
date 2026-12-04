@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 9212060146028367067}
   - component: {fileID: 8239344645869041137}
   - component: {fileID: 7990299511187295489}
+  - component: {fileID: 352004541069635407}
   m_Layer: 0
   m_Name: Mermaid
   m_TagString: Untagged
@@ -45,6 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad71285796e549f388750e7c96eed18c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FleingMermaid
+  animator: {fileID: 352004541069635407}
 --- !u!212 &7990299511187295489
 SpriteRenderer:
   serializedVersion: 2
@@ -91,16 +93,38 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1241637719
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4629049501556285755, guid: 661dc47116f814b16bf4292c2acd8700, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 661dc47116f814b16bf4292c2acd8700, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 8.0811205, y: 10.95}
+  m_Size: {x: 20.642862, y: 20.28}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &352004541069635407
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6255829100320728203}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7f4422198292f354295ce3b5e7b3f79d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 2
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

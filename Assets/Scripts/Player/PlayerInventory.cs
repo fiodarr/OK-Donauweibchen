@@ -95,5 +95,10 @@ public class PlayerInventory : MonoBehaviour
     {
         upgradePointsCount += count;
     }
+
+    public int GetUpgradePoints()
+    {
+        return upgradePointsCount;
+    }
     
 }

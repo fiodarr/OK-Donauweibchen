@@ -228,7 +228,7 @@ public class PlayerCombat : MonoBehaviour
         RuntimeManager.PlayOneShot(attack.attackSound);
 
         currentDirection = playerComponents.inputHandler.LookDirection;
-        Vector2 autolockDirection = TargetFinder.GetDirectionToClosestByAngle<BaseEnemy>(
+        Vector2 autolockDirection = TargetFinder.GetDirectionToClosestByAngle(
             playerPivot.position,
             attack.autolockDistance,
             currentDirection,
@@ -303,7 +303,7 @@ public class PlayerCombat : MonoBehaviour
 
         availableDashes--;
 
-        currentDirection = playerComponents.inputHandler.MoveInput.normalized;
+        currentDirection = playerComponents.inputHandler.LastNotNullMoveInput;
 
         currentState = CombatState.Dashing;
 

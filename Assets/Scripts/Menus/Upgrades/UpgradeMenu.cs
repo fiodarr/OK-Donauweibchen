@@ -9,12 +9,15 @@ public class UpgradeMenu: MonoBehaviour
     [SerializeField] private PlayerComponents player;
     [SerializeField] private GameObject visuals;
     [SerializeField] private UpgradeBox[] upgradeBoxes; //index 0 - current one, index 1 - down; index 2 - upper
+    private bool[] isObtained = new bool[3];
     [SerializeField] private TextMeshPro feedbackText;
     [SerializeField] private TextMeshPro nameAndPriceText;
 
     [SerializeField] private GameObject openMenuInputHint;
     [SerializeField] private GameObject closeMenuInputHint;
     [SerializeField] private GameObject toggleDescriptionHint;
+
+    [SerializeField] private TextMeshPro numberOfUpgradePointsText;
     
     private int currentUpgradeIndex = 0;
     private bool descriptionShown = false;
@@ -63,11 +66,13 @@ public class UpgradeMenu: MonoBehaviour
     {
         if (!menuIsOpen)
         {
+            ShowDescription();
             ResetState();
             visuals.SetActive(true);
             ShowCloseHint();
             menuIsOpen = true;
             OnMenuOpen?.Invoke();
+            UpdateUpgradePoints();
         }
         else
         {
@@ -79,11 +84,13 @@ public class UpgradeMenu: MonoBehaviour
     {
         if (menuIsOpen)
         {
+            HideDescription();
             ResetState();
             visuals.SetActive(false);
             ShowOpenHint();
             menuIsOpen = false;
             OnMenuClose?.Invoke();
+            UpdateUpgradePoints();
         }
         else
         {
@@ -93,10 +100,12 @@ public class UpgradeMenu: MonoBehaviour
 
     private void TryBuyUpgrade()
     {
-        //TODO: make player need to hold button for some time to buy upgrade (with screenshake obv)
+        if (isObtained[currentUpgradeIndex]) 
+            return;
         if (player.inventory.TryUseUpgradePoints(upgradesList[currentUpgradeIndex].upgradeCost))
         {
             upgradesList[currentUpgradeIndex].Apply(player); //TODO: make upgrades remember themselves
+            isObtained[currentUpgradeIndex] = true;
             feedbackText.color = Color.green;
             feedbackText.text = upgradesList[currentUpgradeIndex].upgradeName + " has been obtained";
         }
@@ -105,6 +114,7 @@ public class UpgradeMenu: MonoBehaviour
             feedbackText.color = Color.red;
             feedbackText.text = "Not enough upgrade points";
         }
+        UpdateUpgradePoints();
     }
 
     private void ScrollUpgrades(float yDirection)
@@ -162,10 +172,7 @@ public class UpgradeMenu: MonoBehaviour
     private void ResetState()
     {
         currentUpgradeIndex = 0;
-        
-        feedbackText.text = "";
         SetupBoxes();
-        HideDescription();
     }
 
     private void SetupBoxes()
@@ -180,9 +187,21 @@ public class UpgradeMenu: MonoBehaviour
         }
         upgradeBoxes[1].SetUpgrade(upgradesList[prevIndex]); //bottom box with the previous upgrade
         nameAndPriceText.text = upgradesList[currentUpgradeIndex].upgradeName+ "\nCost: " + upgradesList[currentUpgradeIndex].upgradeCost + " Upgrade Point";
-        
-        //HideDescription();
+
         feedbackText.text = "";
+        feedbackText.color = Color.white;
+        if (isObtained[currentUpgradeIndex])
+        {
+            feedbackText.color = Color.green;
+            feedbackText.text = "Already Obtained";
+        }
         descriptionBox.SetUpgrade(upgradesList[index]);
+    }
+
+    private void UpdateUpgradePoints()
+    {
+        int number = player.inventory.GetUpgradePoints();
+        string countSuffix = number == 1 ? "" : "s";
+        numberOfUpgradePointsText.text = "You currently have " + number + " Upgrade Point" + countSuffix;
     }
 }

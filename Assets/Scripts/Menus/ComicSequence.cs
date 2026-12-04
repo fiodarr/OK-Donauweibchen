@@ -1,10 +1,12 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using FMOD.Studio;
 using FMODUnity;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 using STOP_MODE = FMOD.Studio.STOP_MODE;
 
 public class ComicSequence : MonoBehaviour
@@ -12,6 +14,7 @@ public class ComicSequence : MonoBehaviour
     [SerializeField] private ComicPanel[] comicPanels;
     [SerializeField] private PlayerInputHandler inputHandler;
     [SerializeField] private GameObject fullComic;
+    [SerializeField] private float panelFadeDuration = 0.25f;
     private List<ComicPanel> currentlyActivePanels = new List<ComicPanel>(); 
     private float size;
     private int currentPanel;
@@ -113,7 +116,41 @@ public class ComicSequence : MonoBehaviour
         }
         
         comicPanels[currentPanel].gameObject.SetActive(true);
+        StartCoroutine(ComicAppearanceCoroutine(comicPanels[currentPanel].thisImage));
         currentlyActivePanels.Add(comicPanels[currentPanel]);
+    }
+
+    private IEnumerator ComicAppearanceCoroutine(Image image)
+    {
+        if (image == null)
+            yield break;
+
+        Color color = image.color;
+        color.a = 0f;
+        image.color = color;
+
+        if (panelFadeDuration <= 0f)
+        {
+            color.a = 1f;
+            image.color = color;
+            yield break;
+        }
+
+        float elapsed = 0f;
+        while (elapsed < panelFadeDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / panelFadeDuration);
+
+            // Ease-out curve: starts fast, settles smoothly
+            color.a = 1f - Mathf.Pow(1f - t, 3f);
+            image.color = color;
+
+            yield return null;
+        }
+
+        color.a = 1f;
+        image.color = color;
     }
     
     
