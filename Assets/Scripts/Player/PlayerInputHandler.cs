@@ -148,6 +148,9 @@ public class PlayerInputHandler : MonoBehaviour
             AnyFkngButtonPressed?.Invoke();
         }
         
+        if (!GameManager.Instance)
+            return;
+        
         if (GameManager.Instance.CurrentState == GameState.Dialogue)
         {
             if (inputActions.Player.Interact.WasPressedThisFrame())
