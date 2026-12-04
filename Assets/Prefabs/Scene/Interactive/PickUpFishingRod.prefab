@@ -196,15 +196,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 131481959942628892, guid: a11595786f5ced84b8712bb80dbe5551, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.2
+      value: 0.8000001
       objectReference: {fileID: 0}
     - target: {fileID: 131481959942628892, guid: a11595786f5ced84b8712bb80dbe5551, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.2
+      value: 0.8000001
       objectReference: {fileID: 0}
     - target: {fileID: 131481959942628892, guid: a11595786f5ced84b8712bb80dbe5551, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.2
+      value: 0.8000001
       objectReference: {fileID: 0}
     - target: {fileID: 131481959942628892, guid: a11595786f5ced84b8712bb80dbe5551, type: 3}
       propertyPath: m_AnchoredPosition.x

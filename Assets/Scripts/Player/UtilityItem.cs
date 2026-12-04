@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using FMODUnity;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
@@ -20,6 +21,8 @@ public class UtilityItem: MonoBehaviour
     [SerializeField] private Transform pivot;
 
     [SerializeField] private Image fillImage;
+    
+    [SerializeField] private EventReference rodReadySound;
     
     public float swingTime = 0.2f;
     public float pullTime = 0.3f;
@@ -120,6 +123,9 @@ public class UtilityItem: MonoBehaviour
 
         if (fillImage != null)
             fillImage.fillAmount = 0f;
+
+        if (!rodReadySound.IsNull)
+            RuntimeManager.PlayOneShot(rodReadySound, transform.position);
 
         cooldownCoroutine = null;
     }

@@ -455,5 +455,15 @@ MonoBehaviour:
   afterHookDistance: 1
   pullSpeed: 10
   pivot: {fileID: 8523198544259325414}
+  fillImage: {fileID: 0}
+  rodReadySound:
+    Guid:
+      Data1: 620168149
+      Data2: 1296102890
+      Data3: -278873427
+      Data4: -357132703
+    Path: event:/Fisherman/ReelOneShot
   swingTime: 0.2
   pullTime: 0.3
+  cooldownTime: 3
+  currentCooldown: 3

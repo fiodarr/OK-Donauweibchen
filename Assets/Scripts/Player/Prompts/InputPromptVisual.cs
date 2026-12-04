@@ -7,41 +7,36 @@ public class InputPromptVisual: MonoBehaviour
     [SerializeField] private GameObject visuals;
     [SerializeField] private Image image;
     [SerializeField] private GameObject imageBackFill;
+
+    private BaseEnemy parentEnemy;
+    private Vector3 originalScale;
     
     private bool isShown = false;
     public bool IsShown => isShown;
     
+    private void Awake()
+    {
+        originalScale = transform.localScale;
+    }
+    
     public void Show()
     {
         isShown = true;
-        
+
         UpdateSprite();
-        
-        //check if parent is flipped
-        bool shouldFlip = false;
-        Transform parent = transform.parent;
 
-        while (parent != null)
-        {
-            if (parent.localScale.x < 0)
-            {
-                shouldFlip = true;
-                break;
-            }
-
-            parent = parent.parent;
-        }
-
-        Vector3 scale = transform.localScale;
-        scale.x = shouldFlip ? -scale.x : scale.x;
-        transform.localScale = scale;
-        
         visuals.SetActive(true);
     }
 
     private void Start()
     {
         GameManager.Instance.controlSchemeChanged += UpdateSprite;
+        parentEnemy = GetComponentInParent<BaseEnemy>();
+        if (parentEnemy)
+        {
+            parentEnemy.OnDirectionChange += UpdateSprite;
+        }
+
     }
 
     private void OnEnable()
@@ -56,9 +51,29 @@ public class InputPromptVisual: MonoBehaviour
         visuals.SetActive(false);
     }
     
+    private void UpdateFlip()
+    {
+        bool shouldFlip = false;
+        Transform parent = transform.parent;
+
+        while (parent != null)
+        {
+            if (parent.localScale.x < 0)
+                shouldFlip = !shouldFlip;
+
+            parent = parent.parent;
+        }
+
+        Vector3 scale = originalScale;
+        scale.x = Mathf.Abs(originalScale.x) * (shouldFlip ? -1f : 1f);
+
+        transform.localScale = scale;
+    }
+
     public void UpdateSprite()
     {
         ChangeSprite();
+        UpdateFlip();
     }
 
     public void SetAlpha(float distance, float detectionRange, float interactionRange)
