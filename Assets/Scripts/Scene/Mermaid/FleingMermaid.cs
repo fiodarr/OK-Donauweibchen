@@ -2,8 +2,9 @@
 
 public class FleingMermaid: MonoBehaviour
 {
+    [SerializeField] private Animator animator;
     public void Flee()
     {
-        Destroy(gameObject);
+        animator.SetTrigger("Flea");
     }
 }

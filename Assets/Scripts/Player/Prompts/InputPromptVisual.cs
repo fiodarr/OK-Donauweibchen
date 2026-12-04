@@ -6,6 +6,7 @@ public class InputPromptVisual: MonoBehaviour
     [SerializeField] private InputVisual sprites;
     [SerializeField] private GameObject visuals;
     [SerializeField] private Image image;
+    [SerializeField] private GameObject imageBackFill;
     
     private bool isShown = false;
     public bool IsShown => isShown;
@@ -63,6 +64,15 @@ public class InputPromptVisual: MonoBehaviour
     public void SetAlpha(float distance, float detectionRange, float interactionRange)
     {
         float alpha = 1 - (distance - interactionRange) / (detectionRange - interactionRange);
+        Debug.Log($"{transform.root.name} | alpha={alpha:F2} | target={imageBackFill.name} | self={imageBackFill.activeSelf} | inHierarchy={imageBackFill.activeInHierarchy} | parent={imageBackFill.transform.root.name}");
+        if (alpha >= 1f)
+        {
+            imageBackFill.SetActive(true);
+        }
+        else
+        {
+            imageBackFill.SetActive(false);
+        }
         image.color = new Color(image.color.r, image.color.g, image.color.b, alpha);
     }
     
@@ -87,6 +97,4 @@ public class InputPromptVisual: MonoBehaviour
                 break;
         }
     }
-    
-    
 }

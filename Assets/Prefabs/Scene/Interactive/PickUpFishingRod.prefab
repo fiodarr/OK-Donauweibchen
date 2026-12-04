@@ -82,7 +82,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1424831913
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1122562975679632802, guid: 8033568a98f8640c3a291ad8dbebb6a0, type: 3}
@@ -154,6 +154,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickUpFishingRod
   interactPrompt: {fileID: 2143578344354130181}
+  fishingRodHintsToEnable: []
 --- !u!1 &3239823840377508736
 GameObject:
   m_ObjectHideFlags: 0
@@ -193,6 +194,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6746136721002592597}
     m_Modifications:
+    - target: {fileID: 131481959942628892, guid: a11595786f5ced84b8712bb80dbe5551, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.0000013709068
+      objectReference: {fileID: 0}
     - target: {fileID: 1941505055193870863, guid: a11595786f5ced84b8712bb80dbe5551, type: 3}
       propertyPath: m_Name
       value: InteractPromptCanvas
@@ -230,18 +235,6 @@ PrefabInstance:
       value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 5796765710697452299, guid: a11595786f5ced84b8712bb80dbe5551, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5796765710697452299, guid: a11595786f5ced84b8712bb80dbe5551, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5796765710697452299, guid: a11595786f5ced84b8712bb80dbe5551, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5796765710697452299, guid: a11595786f5ced84b8712bb80dbe5551, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -255,7 +248,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5796765710697452299, guid: a11595786f5ced84b8712bb80dbe5551, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.92387956
       objectReference: {fileID: 0}
     - target: {fileID: 5796765710697452299, guid: a11595786f5ced84b8712bb80dbe5551, type: 3}
       propertyPath: m_LocalRotation.x
@@ -267,15 +260,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5796765710697452299, guid: a11595786f5ced84b8712bb80dbe5551, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: 0.38268343
       objectReference: {fileID: 0}
     - target: {fileID: 5796765710697452299, guid: a11595786f5ced84b8712bb80dbe5551, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -0.18
+      value: -0.72
       objectReference: {fileID: 0}
     - target: {fileID: 5796765710697452299, guid: a11595786f5ced84b8712bb80dbe5551, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.94
+      value: 0.34
       objectReference: {fileID: 0}
     - target: {fileID: 5796765710697452299, guid: a11595786f5ced84b8712bb80dbe5551, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -287,7 +280,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5796765710697452299, guid: a11595786f5ced84b8712bb80dbe5551, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: 45
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
