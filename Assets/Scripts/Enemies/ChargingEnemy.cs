@@ -1,7 +1,9 @@
+
 using System;
 using System.Collections;
 using System.Linq;
 using FMODUnity;
+using FMOD.Studio;
 using UnityEngine;
 
 public class ChargingEnemy : BaseEnemy
@@ -44,6 +46,7 @@ public class ChargingEnemy : BaseEnemy
     private CharacterSorting characterSorting;
 
     private Coroutine attackCoroutine;
+    private EventInstance chaseInstance;
 
     private bool hasAttackSlot;
 
@@ -181,19 +184,20 @@ public class ChargingEnemy : BaseEnemy
 
         windUpEnded = false;
 
-        var chaseInstance = RuntimeManager.CreateInstance(chaseSound);
+        chaseInstance = RuntimeManager.CreateInstance(chaseSound);
         RuntimeManager.AttachInstanceToGameObject(chaseInstance, gameObject);
         chaseInstance.start();
 
         animator.SetTrigger("AttackStart");
         bubbles.Play();
+
         yield return StartCoroutine(Plunge(target.position));
 
-        chaseInstance.setParameterByName("HitSmth", 1);
+        if (chaseInstance.isValid())
+            chaseInstance.setParameterByName("HitSmth", 1);
 
         ReleaseAttackSlot();
-        chaseInstance.release();
-        bubbles.Stop();
+        StopChargeEffects();
 
         if (GetState() != EnemyState.Vulnerable)
         {
@@ -213,6 +217,21 @@ public class ChargingEnemy : BaseEnemy
         }
 
         attackCoroutine = null;
+    }
+
+    private void StopChargeEffects()
+    {
+        bubbles.Stop(
+            true,
+            ParticleSystemStopBehavior.StopEmittingAndClear
+        );
+
+        if (chaseInstance.isValid())
+        {
+            chaseInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            chaseInstance.release();
+            chaseInstance = default;
+        }
     }
 
     private void ReleaseAttackSlot()
@@ -246,7 +265,10 @@ public class ChargingEnemy : BaseEnemy
             attack.knockback
         );
 
-        while (!hitSolid && !attack.hitbox.hitObjects.Any())
+        while (!hitSolid && !attack.hitbox.hitObjects.Any(h =>
+            h != null &&
+            h.GetComponent<CuttableGrass>() == null &&
+            h.GetComponentInChildren<CuttableGrass>() == null))
         {
             time += Time.fixedDeltaTime;
 
@@ -279,7 +301,9 @@ public class ChargingEnemy : BaseEnemy
         if (!canHitWall || hitSolid || GetState() != EnemyState.Attack)
             return;
 
-        if (((1 << collision.gameObject.layer) & Layers.Walls) == 0)
+        int collisionLayer = collision.collider.gameObject.layer;
+
+        if (((1 << collisionLayer) & Layers.Walls) == 0)
             return;
 
         hitSolid = true;
@@ -328,17 +352,21 @@ public class ChargingEnemy : BaseEnemy
         float offset,
         float pullSpeed)
     {
-        if (GetState() == EnemyState.Attack)
-            //return;
+        if (attackCoroutine != null)
+        {
+            StopCoroutine(attackCoroutine);
+            attackCoroutine = null;
+        }
 
-        StopCoroutine(attackCoroutine);
+        StopChargeEffects();
+
         hitSolid = false;
         canHitWall = false;
         windUpEnded = false;
         target = null;
-        attackCoroutine = null;
-        hasAttackSlot = false;
+
         ReleaseAttackSlot();
+
         animator.SetTrigger("Hit");
         animator.SetBool("IsStunned", true);
 
@@ -359,10 +387,15 @@ public class ChargingEnemy : BaseEnemy
     protected override void Die()
     {
         RuntimeManager.PlayOneShot(dieSound, transform.position);
+
+        StopChargeEffects();
+
         attack.hitbox.EndAttack();
         canHitWall = false;
 
         StopAllCoroutines();
+
+        ReleaseAttackSlot();
 
         base.Die();
 
@@ -372,6 +405,8 @@ public class ChargingEnemy : BaseEnemy
     public override void Respawn()
     {
         StopAllCoroutines();
+        StopChargeEffects();
+
         animator.Rebind();
         animator.Update(0f);
         attack.hitbox.EndAttack();
@@ -385,6 +420,7 @@ public class ChargingEnemy : BaseEnemy
         windUpEnded = false;
         target = null;
         attackCoroutine = null;
+
         ReleaseAttackSlot();
         hasAttackSlot = false;
 

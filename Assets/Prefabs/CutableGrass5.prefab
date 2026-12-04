@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 2809458895958012018}
   - component: {fileID: 611851800034518196}
   - component: {fileID: 2562583525500646595}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: CutableGrass5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -113,7 +113,7 @@ MonoBehaviour:
   iTime: 0
   spriteRenderer: {fileID: 7972247485798066164}
   cutSprite: {fileID: 21300000, guid: 146aca600bd91084b8c046751b3a2d0f, type: 3}
-  cutParticles: {fileID: 6664300563178451544, guid: 2301c919ec684da47a274f5cad224ffc, type: 3}
+  cutParticles: {fileID: 6664300563178451544, guid: 89898c4f2001a78468b953007f9e92a6, type: 3}
   flashController: {fileID: 2349653709993273209}
   flashDuration: 0.1
   flashBrightness: 1
@@ -239,7 +239,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2091433472357018486}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: pivot
   m_TagString: Untagged
   m_Icon: {fileID: 0}

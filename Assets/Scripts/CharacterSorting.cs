@@ -98,7 +98,10 @@ public class CharacterSorting : MonoBehaviour
         }
 
         if (other.CompareTag("Wall"))
+        {
             SetSortingLayer(behindLayer);
+            Debug.Log(other.name);
+        }
     }
 
     private void OnTriggerExit2D(Collider2D other)

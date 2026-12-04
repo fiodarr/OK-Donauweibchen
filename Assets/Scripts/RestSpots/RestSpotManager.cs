@@ -1,3 +1,4 @@
+
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,17 +9,37 @@ public class RestSpotManager : MonoBehaviour
     public PlayerComponents playerComponents;
     public Transform player;
     public List<BaseEnemy> enemies;
+
     [SerializeField] private RestSpot lastRestSpot;
+    private readonly List<CuttableGrass> grasses = new List<CuttableGrass>();
     private bool isResting = false;
 
     private void Awake()
     {
         Instance = this;
+
+        CuttableGrass[] sceneGrasses = FindObjectsByType<CuttableGrass>(
+            FindObjectsSortMode.None
+        );
+
+        foreach (CuttableGrass grass in sceneGrasses)
+            RegisterGrass(grass);
     }
 
     private void Start()
     {
         //playerComponents.inputHandler.ExitRestSpot += ExitRestSpot;
+    }
+
+    public void RegisterGrass(CuttableGrass grass)
+    {
+        if (grass != null && !grasses.Contains(grass))
+            grasses.Add(grass);
+    }
+
+    public void UnregisterGrass(CuttableGrass grass)
+    {
+        grasses.Remove(grass);
     }
 
     public void ActivateRestSpot(RestSpot restSpot)
@@ -31,21 +52,22 @@ public class RestSpotManager : MonoBehaviour
         PlayerPrefs.Save();
     }
 
-    // Called when the player interacts with a RestSpot.
     public void RestAtRestSpot(RestSpot restSpot)
     {
-        if(!isResting){
+        if (!isResting)
+        {
             isResting = true;
             playerComponents.lantern.Refill();
+
             if (lastRestSpot.upgradeMenu)
-            {
                 lastRestSpot.upgradeMenu.DeactivateInputListening();
-            }
+
             ActivateRestSpot(restSpot);
             restSpot.HideInteractPrompt();
             playerComponents.status.Rest();
             GameManager.Instance.SetState(GameState.RestSpot);
             restSpot.ShowEndRestPrompt();
+
             if (restSpot.upgradeMenu)
             {
                 restSpot.upgradeMenu.ActivateInputListening();
@@ -66,8 +88,11 @@ public class RestSpotManager : MonoBehaviour
         {
             FinishResting();
             RespawnEnemies();
+            RespawnGrass();
+
             lastRestSpot.HideEndRestPrompt();
             lastRestSpot.ShowInteractPrompt();
+
             if (lastRestSpot.upgradeMenu)
             {
                 lastRestSpot.upgradeMenu.DeactivateInputListening();
@@ -79,39 +104,55 @@ public class RestSpotManager : MonoBehaviour
             {
                 playerComponents.inputHandler.SavepointExitPressed -= ExitRestSpot;
             }
+
             GameManager.Instance.SetState(GameState.Gameplay);
         }
     }
 
-    // Called when the player finishes resting and stands up.
     public void FinishResting()
     {
         isResting = false;
         playerComponents.status.FinishRest();
     }
 
-
     private void RespawnEnemies()
     {
         foreach (BaseEnemy enemy in enemies)
         {
-            enemy.Respawn();
-            Debug.Log("res");
+            if (enemy != null)
+                enemy.Respawn();
         }
-        
+    }
+
+    private void RespawnGrass()
+    {
+        for (int i = grasses.Count - 1; i >= 0; i--)
+        {
+            if (grasses[i] == null)
+            {
+                grasses.RemoveAt(i);
+                continue;
+            }
+
+            grasses[i].ResetGrass();
+        }
     }
 
     public void RespawnPlayer()
     {
-        if (lastRestSpot == null) return;
+        if (lastRestSpot == null)
+            return;
 
         playerComponents.transform.position =
             lastRestSpot.transform.position + Vector3.up;
+
         playerComponents.cameraController.SetPosition(lastRestSpot.transform.position);
 
         playerComponents.status.ResetStatus();
         playerComponents.lantern.RestoreLight();
+
         RespawnEnemies();
+        RespawnGrass();
     }
 
     public void SetRestSpot(RestSpot restSpot)
