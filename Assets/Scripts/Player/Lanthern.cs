@@ -125,7 +125,7 @@ public class Lantern : MonoBehaviour
 
     public void Use()
     {
-        if (isHealing || currentCharges <= 0)
+        if (isHealing || currentCharges <= 0 || !pickedUp)
             return;
 
         PlayerStatus status = playerComponents.status;
