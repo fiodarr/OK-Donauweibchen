@@ -294,6 +294,7 @@ MonoBehaviour:
   sprites: {fileID: 11400000, guid: 0fe1d9e3456da9e479e69a20b9779958, type: 2}
   visuals: {fileID: 7009903137812472998}
   image: {fileID: 4130497537792032952}
+  imageBackFill: {fileID: 0}
 --- !u!1 &2516249132664329791
 GameObject:
   m_ObjectHideFlags: 0
@@ -651,6 +652,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4955957257802818126}
     m_Modifications:
+    - target: {fileID: 131481959942628892, guid: a11595786f5ced84b8712bb80dbe5551, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 131481959942628892, guid: a11595786f5ced84b8712bb80dbe5551, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 131481959942628892, guid: a11595786f5ced84b8712bb80dbe5551, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 131481959942628892, guid: a11595786f5ced84b8712bb80dbe5551, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1941505055193870863, guid: a11595786f5ced84b8712bb80dbe5551, type: 3}
       propertyPath: m_Name
       value: InteractPromptCanvas
