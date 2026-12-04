@@ -144,6 +144,7 @@ MonoBehaviour:
   hookableHint: {fileID: 7050090644120150737}
   pivot: {fileID: 7156649958397272366}
   reusable: 1
+  IDecideForMyself: 0
   loot:
   - {fileID: 8264589188269171633, guid: 2ce12eb533fd5441d9259fdb5437e87e, type: 3}
   - {fileID: 8264589188269171633, guid: 2ce12eb533fd5441d9259fdb5437e87e, type: 3}
@@ -157,6 +158,13 @@ MonoBehaviour:
   - {fileID: 8264589188269171633, guid: 2ce12eb533fd5441d9259fdb5437e87e, type: 3}
   animator: {fileID: 7939606399790888028}
   particles: {fileID: 3297002460049448459, guid: 2bc9f4297ada55647adffb7d4983ccc4, type: 3}
+  openSound:
+    Guid:
+      Data1: 986620653
+      Data2: 1222474429
+      Data3: 32348800
+      Data4: -1863783376
+    Path: event:/Environment/Chest
 --- !u!95 &7939606399790888028
 Animator:
   serializedVersion: 7
