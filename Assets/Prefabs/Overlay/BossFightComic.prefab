@@ -50,6 +50,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc9f4e0b043f497186a9beeb1078aa1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComicPanel
+  thisImage: {fileID: 0}
   soundOfAppearance:
     Guid:
       Data1: 0
@@ -155,6 +156,7 @@ MonoBehaviour:
   - {fileID: 5391520906665719039}
   inputHandler: {fileID: 0}
   fullComic: {fileID: 1918458366201769802}
+  panelFadeDuration: 0.25
 --- !u!1 &1918458366201769802
 GameObject:
   m_ObjectHideFlags: 0
@@ -284,6 +286,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc9f4e0b043f497186a9beeb1078aa1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComicPanel
+  thisImage: {fileID: 0}
   soundOfAppearance:
     Guid:
       Data1: 0
@@ -384,13 +387,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc9f4e0b043f497186a9beeb1078aa1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComicPanel
+  thisImage: {fileID: 0}
   soundOfAppearance:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -534910102
+      Data2: 1156890640
+      Data3: 1234878894
+      Data4: 49953979
+    Path: event:/Crab/Rage
   refreshPrevious: 1
   createInstance: 0
   stopPreviousInstance: 0
