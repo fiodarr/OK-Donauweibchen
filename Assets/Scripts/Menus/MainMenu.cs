@@ -9,14 +9,18 @@ public class MainMenu: MonoBehaviour
     [SerializeField] Animator fadeOutAnimator;
     [SerializeField] string nextScene;
     [SerializeField] LoadingScene loadingScene;
+    private bool isLoading;
 
     private void Start()
     {
         playerInput.AnyFkngButtonPressed += StartFadeOut;
+        isLoading = false;
     }
     
     private void StartFadeOut()
     {
+        if (isLoading) 
+            return;
         fadeOutAnimator.SetTrigger("CountinueGame");
         playerInput.AnyFkngButtonPressed -= StartFadeOut;
         StartCoroutine(NextScene());
