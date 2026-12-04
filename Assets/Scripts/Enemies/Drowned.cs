@@ -1,3 +1,4 @@
+
 using FMODUnity;
 using System.Collections;
 using System.Collections.Generic;
@@ -13,7 +14,6 @@ public class Drowned : BaseEnemy
     [SerializeField] private float attackRange = 1f;
     [SerializeField] private FlashController flashController;
 
-
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 3f;
 
@@ -21,6 +21,7 @@ public class Drowned : BaseEnemy
     [SerializeField] private EventReference dieSound;
     [SerializeField] private EventReference windUpSound;
     [SerializeField] private EventReference attackSound;
+    [SerializeField] private GameObject attackParticles;
     [SerializeField] Transform detectionPivot;
 
     private Transform target;
@@ -50,12 +51,14 @@ public class Drowned : BaseEnemy
     {
         hasHitTarget = true;
     }
+
     private void Update()
     {
         if (GetState() != EnemyState.Idle)
             return;
-        
-        if (GetState() == EnemyState.Pingponged) return;
+
+        if (GetState() == EnemyState.Pingponged)
+            return;
 
         if (target == null)
         {
@@ -69,30 +72,35 @@ public class Drowned : BaseEnemy
 
     private void FixedUpdate()
     {
-        if (GetState() == EnemyState.Pingponged) return;
+        if (GetState() == EnemyState.Pingponged)
+            return;
+
         if (GetState() != EnemyState.Idle)
         {
             Rb.linearVelocity = Vector2.zero;
             animator.SetBool("IsMoving", false);
             return;
         }
-        
 
         if (target != null &&
             Vector2.Distance(detectionPivot.position, target.position) < attackRange)
         {
-            hasAttackSlot = EnemyAttackManager.TryAcquire(this);
-            if (!hasAttackSlot)
-            {
-                hasAttackSlot = EnemyAttackManager.TryAcquire(this);
-            }
+            Rb.linearVelocity = Vector2.zero;
 
-            if (hasAttackSlot && attackRoutine == null)
+            if (attackRoutine == null)
             {
+                if (!EnemyAttackManager.TryAcquire(this))
+                    return;
+
+                direction = ((Vector2)target.position - Rb.position).normalized;
+
+                animator.SetFloat("MoveX", direction.x);
+                animator.SetFloat("MoveY", direction.y);
+
                 attackRoutine = StartCoroutine(PerformAttack());
             }
-            return;
 
+            return;
         }
 
         if (target == null)
@@ -101,8 +109,6 @@ public class Drowned : BaseEnemy
             animator.SetBool("IsMoving", false);
             return;
         }
-
-
 
         direction = ((Vector2)target.position - Rb.position).normalized;
 
@@ -121,18 +127,28 @@ public class Drowned : BaseEnemy
         hasHitTarget = false;
         isStuck = false;
         recoveryEnded = false;
+
         RuntimeManager.PlayOneShot(windUpSound, transform.position);
         Debug.Log("Attack start");
-        recoveryEnded = false;
+
         SetState(EnemyState.Attack);
         animator.SetBool("IsInWindUp", true);
 
         yield return new WaitForSeconds(1f);
 
+        if (target != null)
+            direction = ((Vector2)target.position - Rb.position).normalized;
+
+        animator.SetFloat("MoveX", direction.x);
+        animator.SetFloat("MoveY", direction.y);
+
         animator.SetBool("IsInWindUp", false);
         RuntimeManager.PlayOneShot(attackSound, transform.position);
+
         yield return new WaitUntil(() => isStuck == true);
+
         ReleaseAttackSlot();
+
         if (!hasHitTarget)
         {
             animator.SetBool("IsStuck", true);
@@ -141,17 +157,19 @@ public class Drowned : BaseEnemy
             flashController.FlashMultiple(5, 0.3f, 0.3f, 0.5f);
             yield return new WaitForSeconds(3f);
         }
+
         animator.SetBool("IsStuck", false);
 
         yield return new WaitUntil(() => recoveryEnded == true);
+
         status.RemoveDamageModifier(GlobalModifiers.Instance.Get("Vulnerable"));
         SetState(EnemyState.Idle);
+
         yield return new WaitForSeconds(1f);
 
         attackRoutine = null;
-
     }
-    //        flashController.FlashMultiple(5, 0.1f, 0.1f, 1f);
+
     private void DetectPlayer()
     {
         Collider2D player = Physics2D.OverlapCircle(
@@ -163,6 +181,7 @@ public class Drowned : BaseEnemy
         if (player != null)
             target = player.transform;
     }
+
     private void ReleaseAttackSlot()
     {
         if (!hasAttackSlot)
@@ -171,6 +190,7 @@ public class Drowned : BaseEnemy
         EnemyAttackManager.Release(this);
         hasAttackSlot = false;
     }
+
     protected override void OnTakeDamage(Vector2 damageDirection, DamageData[] damage, float knockback)
     {
         animator.SetTrigger("hit");
@@ -205,6 +225,8 @@ public class Drowned : BaseEnemy
             attack.damage,
             attack.knockback
         );
+
+        Instantiate(attackParticles, attack.hitbox.GetHitboxPos(), Quaternion.identity);
     }
 
     public void DeActivateHitbox()
@@ -218,12 +240,10 @@ public class Drowned : BaseEnemy
         isStuck = false;
     }
 
-
     public void GetStuck()
     {
         isStuck = true;
     }
-
 
     public void ForbidMove()
     {
@@ -246,6 +266,7 @@ public class Drowned : BaseEnemy
         animator.SetBool("IsDead", true);
         ReleaseAttackSlot();
     }
+
     protected override void OnPullStart()
     {
         animator.SetBool("IsHooked", true);
