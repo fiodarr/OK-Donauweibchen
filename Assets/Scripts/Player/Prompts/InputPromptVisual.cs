@@ -53,8 +53,16 @@ public class InputPromptVisual: MonoBehaviour
     
     private void UpdateFlip()
     {
+        Transform parent;
         bool shouldFlip = false;
-        Transform parent = transform.parent;
+        if (transform.parent)
+        {
+            parent = transform.parent;
+        }
+        else
+        {
+            parent = null;
+        }
 
         while (parent != null)
         {
