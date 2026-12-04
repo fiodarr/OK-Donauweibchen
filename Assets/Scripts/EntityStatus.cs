@@ -63,7 +63,8 @@ public class EntityStatus : MonoBehaviour
     {
         if (isDead) return;
 
-        FlashOnTakeDamage();
+        if (damages.All(d => d.tag != AttackDataTag.PingPongTrigger))
+            FlashOnTakeDamage();
 
         foreach (DamageData originalDamage in damages)
         {

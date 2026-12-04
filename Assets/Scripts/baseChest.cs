@@ -1,8 +1,11 @@
+using System;
 using FMODUnity;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
-public class baseChest : HookableObjectBase
+public class baseChest : HookableObjectBase, IPopupCancelObject
 {
+    public event Action CancelPopup;
     [SerializeField] GameObject[] loot;
     [SerializeField] Animator animator;
 
@@ -10,6 +13,7 @@ public class baseChest : HookableObjectBase
     [SerializeField] private EventReference openSound;
 
     bool isOpen = false;
+
 
     public override bool AllowedToHook()
     {
@@ -24,6 +28,7 @@ public class baseChest : HookableObjectBase
             RuntimeManager.PlayOneShot(openSound, transform.position);
             isOpen = true;
             alreadyUsed = true;
+            CancelPopup?.Invoke();
         }
     }
 

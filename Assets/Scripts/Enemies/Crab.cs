@@ -983,6 +983,10 @@ public class Crab : BaseEnemy
         animator.SetBool("IsMoving", false);
 
         // Notify anything listening to armor phase changes, e.g. the health bar.
+        attack.hitbox.EndAttack();
+        jumpAttack.hitbox.EndAttack();
+        StopAllShockwaves();
+
         status.SetArmor(0);
 
         OnArmorPhaseChange?.Invoke();
