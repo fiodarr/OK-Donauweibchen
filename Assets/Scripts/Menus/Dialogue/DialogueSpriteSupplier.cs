@@ -29,6 +29,14 @@ public class DialogueSpriteSupplier: MonoBehaviour
 
     public Sprite GetSprite(string name)
     {
-        return spriteElements.Find(x => x.name == name).sprite;
+        StringSpriteElement element = spriteElements.Find(x => x.name == name);
+
+        if (element == null)
+        {
+            Debug.LogWarning($"Dialogue sprite '{name}' not found!");
+            return null;
+        }
+
+        return element.sprite;
     }
 }
