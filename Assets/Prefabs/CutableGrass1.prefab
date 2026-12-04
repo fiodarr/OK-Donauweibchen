@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 2809458895958012018}
   - component: {fileID: 611851800034518196}
   - component: {fileID: 2562583525500646595}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: CutableGrass1
   m_TagString: Untagged
   m_Icon: {fileID: 0}

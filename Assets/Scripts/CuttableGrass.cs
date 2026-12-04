@@ -1,3 +1,4 @@
+
 using FMODUnity;
 using UnityEngine;
 
@@ -23,7 +24,22 @@ public class CuttableGrass : Hitable
             originalSprite = spriteRenderer.sprite;
     }
 
-    protected override void OnTakeDamage(Vector2 damageDirection, DamageData[] damage, float knockback)
+    private void OnEnable()
+    {
+        if (RestSpotManager.Instance != null)
+            RestSpotManager.Instance.RegisterGrass(this);
+    }
+
+    private void OnDisable()
+    {
+        if (RestSpotManager.Instance != null)
+            RestSpotManager.Instance.UnregisterGrass(this);
+    }
+
+    protected override void OnTakeDamage(
+        Vector2 damageDirection,
+        DamageData[] damage,
+        float knockback)
     {
         Cut();
     }
@@ -34,7 +50,8 @@ public class CuttableGrass : Hitable
             return;
 
         isCut = true;
-        RuntimeManager.PlayOneShot(cutSound,transform.position);
+
+        RuntimeManager.PlayOneShot(cutSound, transform.position);
 
         if (spriteRenderer != null && cutSprite != null)
             spriteRenderer.sprite = cutSprite;
