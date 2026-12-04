@@ -458,11 +458,11 @@ MonoBehaviour:
   fillImage: {fileID: 0}
   rodReadySound:
     Guid:
-      Data1: 620168149
-      Data2: 1296102890
-      Data3: -278873427
-      Data4: -357132703
-    Path: event:/Fisherman/ReelOneShot
+      Data1: 1291540378
+      Data2: 1214863327
+      Data3: 671396002
+      Data4: -1773400049
+    Path: event:/Fisherman/ReelRecover
   swingTime: 0.2
   pullTime: 0.3
   cooldownTime: 3

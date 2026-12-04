@@ -313,6 +313,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e896a7b257aac42478854539032a98d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInputHandler
+  LastNotNullMoveInput: {x: 0, y: 0}
 --- !u!114 &236362429090502072
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -396,6 +397,13 @@ MonoBehaviour:
   dashCooldown: 1
   dashCooldownImage: {fileID: 0}
   playerPivot: {fileID: 3535269130643892904}
+  dashReadySound:
+    Guid:
+      Data1: -1725276703
+      Data2: 1103714311
+      Data3: -1507570025
+      Data4: -247824350
+    Path: event:/Fisherman/DashRecover
   animator: {fileID: 5056467316801955230}
   hasFishingRod: 0
 --- !u!114 &6713670092330104184
