@@ -168,6 +168,7 @@ MonoBehaviour:
   toTurnOffOnDeath:
   - {fileID: 8266029562242441174}
   VulnerablePopup: {fileID: 11400000, guid: b3ab7873df2589746b42f84b993fb9e1, type: 2}
+  pivot: {fileID: 2797358161977635230}
   emittedLevel: 1
   detectionRange: 6.46
   loseTargetRange: 9.05

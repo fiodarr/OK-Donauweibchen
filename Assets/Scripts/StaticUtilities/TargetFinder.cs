@@ -104,6 +104,26 @@ public static class TargetFinder
             return Vector2.zero;
         }
 
-        return ((Vector2)closest.transform.position - origin).normalized;
+        return ( (Vector2)closest.transform.position - origin).normalized;
+    }
+    
+    public static Vector2 GetDirectionToClosestByAngle(
+        Vector2 origin, 
+        float radius, 
+        Vector2 forwardDir, 
+        LayerMask layerMask, 
+        bool isHalfCircle)
+    {
+        BaseEnemy closest = FindClosestInCircleByAngle<BaseEnemy>(origin, radius, forwardDir, layerMask, isHalfCircle);
+        
+        if (closest == null)
+        {
+            return Vector2.zero;
+        }
+        
+        
+        return (
+            (closest.pivot ? (Vector2)closest.pivot.position : closest.GetPosition())
+            - origin).normalized;
     }
 }

@@ -46,6 +46,7 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
     [SerializeField] private GameObject[] toTurnOffOnDeath;
     
     [SerializeField] private PopupData VulnerablePopup;
+    [SerializeField] public Transform pivot;
 
     protected Rigidbody2D Rb;
     private SpriteRenderer spriteRenderer;
@@ -313,7 +314,7 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
             return;
         }
 
-        Vector2 enemyPosition = Rb.position;
+        Vector2 enemyPosition = pivot? pivot.position : Rb.position;
 
         Vector2 kickDirection = (enemyPosition - origin).normalized;
         Vector2 trajectoryOrigin = enemyPosition - kickDirection * 0.5f;

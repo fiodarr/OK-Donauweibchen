@@ -178,5 +178,13 @@ MonoBehaviour:
     sprite: {fileID: 3121948714740247390, guid: 9ca89851a345a0b48b49aefef2ac86c6, type: 3}
   - name: MermaidUpgrade
     sprite: {fileID: 7775815082386852511, guid: d329ad073ac885f4986c93ef0d1e20fd, type: 3}
-  - name: FishermanDefault
-    sprite: {fileID: -6871662390912559503, guid: 393904e5df7c4a6fa57f08a829b47535, type: 3}
+  - name: FishermanAsking
+    sprite: {fileID: 21300000, guid: 0da1477b08aa8ab4cb71ebc94d1af544, type: 3}
+  - name: FishermanAnnoyed
+    sprite: {fileID: 21300000, guid: 5e081d985e4198b4f86f13b5bbda1306, type: 3}
+  - name: FishermanSceptic
+    sprite: {fileID: 21300000, guid: 96fa83e83f31d854088fbb127e3d1bc4, type: 3}
+  - name: FishermanScared
+    sprite: {fileID: 21300000, guid: 29a397519a6e3d04aa69946370c75b1f, type: 3}
+  - name: FishermanWhatTheHell
+    sprite: {fileID: 21300000, guid: 49336a951ee76734ca1a13c7eb9441dc, type: 3}
