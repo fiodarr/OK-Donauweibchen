@@ -9,7 +9,7 @@ public class FlashController : MonoBehaviour
     private Coroutine flashCoroutine;
 
     private static readonly int FlashAmount =
-        Shader.PropertyToID("_Amount");
+        Shader.PropertyToID("_FlashAmount");
 
     private void Awake()
     {

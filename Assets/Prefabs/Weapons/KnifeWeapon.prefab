@@ -767,7 +767,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VerticalSlash
   spriteRenderer: {fileID: 5163810782349760169}
-  animator: {fileID: 0}
+  animator: {fileID: 6030506613938971952}
   animationTrigger: Slash
   frontOrder: 2
   backOrder: -2
@@ -805,6 +805,7 @@ GameObject:
   - component: {fileID: 7222588590460498211}
   - component: {fileID: 5041121286428234069}
   - component: {fileID: 7054567240320063601}
+  - component: {fileID: 7806050621102277260}
   m_Layer: 6
   m_Name: Square (1)
   m_TagString: Untagged
@@ -876,7 +877,7 @@ SpriteRenderer:
   m_SortingLayer: 5
   m_SortingOrder: 32767
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: fa49f079bae9382479fa0635741210b1, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2198dacba66a2f841b5c1c27eb0344de, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 1
@@ -899,10 +900,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slash
   spriteRenderer: {fileID: 5041121286428234069}
-  animator: {fileID: 0}
+  animator: {fileID: 7806050621102277260}
   animationTrigger: Slash
   frontOrder: 2
   backOrder: -2
+--- !u!95 &7806050621102277260
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5749655326663908382}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 593a325621741e3488a50137c119b444, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &6000699515175018250
 GameObject:
   m_ObjectHideFlags: 0
