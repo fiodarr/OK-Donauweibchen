@@ -53,7 +53,6 @@ public class PlayerCombat : MonoBehaviour
     [Header("Other")]
     [SerializeField] private Transform playerPivot;
 
-    [SerializeField] private EventReference dashReadySound;
     
     private int availableDashes = 1;
     private int maxDashes = 1;
@@ -331,10 +330,7 @@ public class PlayerCombat : MonoBehaviour
                 availableDashes = Mathf.Min(availableDashes + 1, maxDashes);
 
                 // Play only when the displayed cooldown finishes.
-                if (wasCooldownVisible && dashCooldown > 0f && !dashReadySound.IsNull)
-                {
-                    RuntimeManager.PlayOneShot(dashReadySound, transform.position);
-                }
+                
             }
         }
         else

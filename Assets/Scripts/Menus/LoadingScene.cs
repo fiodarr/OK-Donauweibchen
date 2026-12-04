@@ -8,10 +8,15 @@ public class LoadingScene: MonoBehaviour
     public GameObject loadingScreen;
     [SerializeField] private Image FishyFishImage;
     [SerializeField] private Sprite[] fishAnimationSprites;
+    private bool wasOpened = false;
 
     public void LoadScene(string sceneName)
     {
-        StartCoroutine(LoadSceneAsync(sceneName));
+        if (!wasOpened)
+        {
+            wasOpened = true;
+            StartCoroutine(LoadSceneAsync(sceneName));
+        }
     }
     
     IEnumerator LoadSceneAsync(string sceneName)
