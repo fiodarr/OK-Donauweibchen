@@ -58,6 +58,15 @@ public class GameManager: MonoBehaviour
     public void SetControlScheme(PlayerInputHandler.ControlScheme controlScheme)
     {
         currentControlScheme = controlScheme;
+        if (controlScheme == PlayerInputHandler.ControlScheme.Controller ||
+            controlScheme == PlayerInputHandler.ControlScheme.XboxController)
+        {
+            Cursor.visible = false;
+        }
+        else
+        {
+            Cursor.visible = true;
+        }
         controlSchemeChanged?.Invoke();
     }
 
