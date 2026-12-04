@@ -4,7 +4,7 @@ using FMOD.Studio;
 using FMODUnity;
 using UnityEngine;
 using Random = UnityEngine.Random;
-
+using UnityEngine.Events;
 public class Crab : BaseEnemy
 {
     [Header("Detection")]
@@ -12,7 +12,7 @@ public class Crab : BaseEnemy
     [SerializeField] private float loseTargetRange = 15f;
     [SerializeField] private float attackRange = 1.5f;
     [SerializeField] private Transform detectionPivot;
-
+    [SerializeField] private UnityEvent onArmorStageEntered;
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 2f;
 
@@ -145,14 +145,16 @@ public class Crab : BaseEnemy
         if (armorPhase == 0 && hpPercent <= 0.666f)
         {
             status.SetArmor(999999);
-            OnArmorChange?.Invoke();
             armorPhase = 1;
+            OnArmorChange?.Invoke();
+            onArmorStageEntered?.Invoke();
         }
         else if (armorPhase == 1 && hpPercent <= 0.333f)
         {
             status.SetArmor(999999);
-            OnArmorChange?.Invoke();
             armorPhase = 2;
+            OnArmorChange?.Invoke();
+            onArmorStageEntered?.Invoke();
         }
     }
 

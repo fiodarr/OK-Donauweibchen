@@ -4881,7 +4881,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1241637719
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_RenderMode: 4
@@ -4942,7 +4942,7 @@ SortingGroup:
   m_GameObject: {fileID: 389445455740828946}
   m_Enabled: 1
   m_SortingLayerID: 1241637719
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
@@ -9842,7 +9842,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1241637719
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_RenderMode: 0
@@ -9903,7 +9903,7 @@ SortingGroup:
   m_GameObject: {fileID: 581581846700932403}
   m_Enabled: 1
   m_SortingLayerID: -1639239577
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
@@ -14803,7 +14803,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1241637719
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_RenderMode: 0
@@ -14864,7 +14864,7 @@ SortingGroup:
   m_GameObject: {fileID: 2294989167578011567}
   m_Enabled: 1
   m_SortingLayerID: -1639239577
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
@@ -19775,7 +19775,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1241637719
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_RenderMode: 0
@@ -19836,7 +19836,7 @@ SortingGroup:
   m_GameObject: {fileID: 2477820977367735816}
   m_Enabled: 1
   m_SortingLayerID: -1639239577
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
@@ -20145,8 +20145,8 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 6
-      minScalar: 4
+      scalar: 0.8
+      minScalar: 1
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -20838,7 +20838,7 @@ ParticleSystem:
       countCurve:
         serializedVersion: 2
         minMaxState: 0
-        scalar: 300
+        scalar: 45
         minScalar: 30
         maxCurve:
           serializedVersion: 2
@@ -21233,8 +21233,8 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 0.92156863, g: 1, b: 0.97791934, a: 0.019607844}
-        key1: {r: 0.88235295, g: 1, b: 0.9988241, a: 0.019607844}
+        key0: {r: 1, g: 1, b: 1, a: 1}
+        key1: {r: 1, g: 1, b: 1, a: 1}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -21412,10 +21412,10 @@ ParticleSystem:
     uvChannelMask: -1
     rowMode: 1
     sprites:
-    - sprite: {fileID: 21300000, guid: 2c6f549941412464ea0e88be2903f5aa, type: 3}
-    - sprite: {fileID: 21300000, guid: c465c7a87bda32448aa35aee2e285823, type: 3}
-    - sprite: {fileID: 21300000, guid: 4b26661868315aa4dbcb25c2f611d7bc, type: 3}
-    - sprite: {fileID: 21300000, guid: 3b5c541bc5a9dc64394d498c62b16ba5, type: 3}
+    - sprite: {fileID: 4619248598060133510, guid: a93bfd27c23276442bdaae2aa26a0040, type: 3}
+    - sprite: {fileID: 705464004542357862, guid: 2bad64470f49a2b45ba144f11908be5f, type: 3}
+    - sprite: {fileID: -2304528872710641871, guid: 1392daf9d63e3ff4dbf7628cde9b46ac, type: 3}
+    - sprite: {fileID: 6952493293832192862, guid: 2a9750fba94f3504ba95e38dfdea8867, type: 3}
     flipU: 0
     flipV: 0
   VelocityModule:
@@ -23577,7 +23577,7 @@ ParticleSystem:
     m_Dampen:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.92
+      scalar: 0.7
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -24748,7 +24748,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1241637719
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_RenderMode: 0
@@ -24809,7 +24809,7 @@ SortingGroup:
   m_GameObject: {fileID: 5034135632270341369}
   m_Enabled: 1
   m_SortingLayerID: -1639239577
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
@@ -29706,7 +29706,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1241637719
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_RenderMode: 4
@@ -29767,7 +29767,7 @@ SortingGroup:
   m_GameObject: {fileID: 7899991845807727631}
   m_Enabled: 1
   m_SortingLayerID: 1241637719
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
