@@ -86,6 +86,7 @@ public class Crab : BaseEnemy
     public event Action OnArmorPhaseChange;
     public event Action OnArmorChange;
     public event Action<int, Vector2> OnFacingDirectionChange;
+    public event Action OnCrabDeath;
 
     private enum AttackType
     {
@@ -928,6 +929,7 @@ public class Crab : BaseEnemy
         base.Die();
         EventInstance music = EnvironmentDirector.Instance.GetCurrentMusic();
         music.setParameterByName("FinishCrab", 1);
+        OnCrabDeath?.Invoke();
         animator.SetBool("IsDead", true);
     }
 
