@@ -30,6 +30,14 @@ public class DialogueSoundSupplier: MonoBehaviour
     
     public EventReference GetEventReference(string name)
     {
-        return soundElements.Find(x => x.name == name).eventReference;
+        StringSoundElement element = soundElements.Find(x => x.name == name);
+
+        if (element == null)
+        {
+            Debug.LogWarning($"Dialogue sound '{name}' not found!");
+            return default;
+        }
+
+        return element.eventReference;
     }
 }

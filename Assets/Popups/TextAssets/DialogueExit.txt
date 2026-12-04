@@ -1,1 +1,9 @@
-Mermaid:You made it!;Mermaid:Sorry for the lukewarm welcome.;Fisherman:What’s happening? Where am I?;Mermaid:Oh… You really don’t know?;Fisherman:Where is my kid?;Mermaid:I’ll tell you everything, but we need to keep going;Mermaid:Take this, it will help you along the way;???:*thud* *thud* *thud*;Mermaid:*gasp*
+Mermaid[s1|MermaidStandart]:You made it!;
+Mermaid[s1|MermaidSad]:Sorry for the lukewarm welcome.;
+Fisherman[s1|FishermanScared]:What’s happening? Where am I?;
+Mermaid[s1|MermaidSad]:Oh… You really don’t know?;
+Fisherman[s1|FishermanAnnoyed]:Where is my kid?;
+Mermaid[s1|MermaidStandart]:I’ll tell you everything, but we need to keep going;
+Mermaid[s1|MermaidUpgrade]:Take this, it will help you along the way;
+???[s1|MermaidUpgrade]{CrabThud}:*thud* *thud* *thud*;
+Mermaid[s1|MermaidScared]:*gasp*

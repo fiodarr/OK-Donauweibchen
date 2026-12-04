@@ -15,6 +15,8 @@ GameObject:
   - component: {fileID: 5659055515339654452}
   - component: {fileID: 1122116683274046918}
   - component: {fileID: 1842339724155803796}
+  - component: {fileID: 8511215623174400682}
+  - component: {fileID: 3721844179757160304}
   m_Layer: 0
   m_Name: GameDirector
   m_TagString: Untagged
@@ -134,3 +136,55 @@ MonoBehaviour:
   player: {fileID: 0}
   enemies: []
   lastRestSpot: {fileID: 0}
+--- !u!114 &8511215623174400682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2252102628238153948}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 739206b948b14ccfa997afe0c807cf2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSoundSupplier
+  soundElements:
+  - name: CrabThud
+    eventReference:
+      Guid:
+        Data1: -1863400610
+        Data2: 1237450512
+        Data3: -721502562
+        Data4: -1486953517
+      Path: event:/CrabThud
+--- !u!114 &3721844179757160304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2252102628238153948}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca05cee44eb249cea861662dab879ff7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSpriteSupplier
+  spriteElements:
+  - name: MermaidStandart
+    sprite: {fileID: -8451681028896464686, guid: 03ee1164e0b798c4dba5613d99b30bd1, type: 3}
+  - name: MermaidScared
+    sprite: {fileID: -3411274588624994568, guid: eee96d6af42c43541a4deec08dbe7420, type: 3}
+  - name: MermaidSad
+    sprite: {fileID: 3121948714740247390, guid: 9ca89851a345a0b48b49aefef2ac86c6, type: 3}
+  - name: MermaidUpgrade
+    sprite: {fileID: 7775815082386852511, guid: d329ad073ac885f4986c93ef0d1e20fd, type: 3}
+  - name: FishermanAsking
+    sprite: {fileID: 21300000, guid: 0da1477b08aa8ab4cb71ebc94d1af544, type: 3}
+  - name: FishermanAnnoyed
+    sprite: {fileID: 21300000, guid: 5e081d985e4198b4f86f13b5bbda1306, type: 3}
+  - name: FishermanSceptic
+    sprite: {fileID: 21300000, guid: 96fa83e83f31d854088fbb127e3d1bc4, type: 3}
+  - name: FishermanScared
+    sprite: {fileID: 21300000, guid: 29a397519a6e3d04aa69946370c75b1f, type: 3}
+  - name: FishermanWhatTheHell
+    sprite: {fileID: 21300000, guid: 49336a951ee76734ca1a13c7eb9441dc, type: 3}

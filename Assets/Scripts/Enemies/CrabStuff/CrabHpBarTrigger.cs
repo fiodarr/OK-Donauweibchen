@@ -12,7 +12,20 @@ public class CrabHpBarTrigger: MonoBehaviour
         {
             crabHealthBar.gameObject.SetActive(true);
             RestSpotManager.Instance.SetRestSpot(newRestSpot);
-            blockingObject.SetActive(true);
+            if (blockingObject)
+            {
+                blockingObject.SetActive(true);
+                crabHealthBar.crab.OnCrabDeath += SubOnDeath;
+                crabHealthBar.crab.OnCrabRespawn += SubOnDeath;
+            }
+
         }
+    }
+    private void SubOnDeath()
+    {
+        crabHealthBar.gameObject.SetActive(false);
+        blockingObject.SetActive(false);
+        crabHealthBar.crab.OnCrabDeath -= SubOnDeath;
+        crabHealthBar.crab.OnCrabRespawn -= SubOnDeath;
     }
 }

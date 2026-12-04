@@ -4,6 +4,8 @@ using System.Collections;
 public class Slash : MonoBehaviour
 {
     [SerializeField] protected SpriteRenderer spriteRenderer;
+    [SerializeField] private Animator animator;
+    [SerializeField] private string animationTrigger = "Slash";
     [SerializeField] private int frontOrder = 99;
     [SerializeField] private int backOrder = -99;
 
@@ -11,13 +13,20 @@ public class Slash : MonoBehaviour
 
     private void Awake()
     {
-        spriteRenderer.enabled = false;
+        if (spriteRenderer != null)
+            spriteRenderer.enabled = false;
     }
 
     public virtual void DoSlash(Vector2 direction)
     {
-        spriteRenderer.sortingOrder =
-            direction.y > 0 ? backOrder : frontOrder;
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.sortingOrder =
+                direction.y > 0 ? backOrder : frontOrder;
+        }
+
+        if (animator != null)
+            animator.SetTrigger(animationTrigger);
 
         if (slashCoroutine != null)
             StopCoroutine(slashCoroutine);
@@ -27,6 +36,9 @@ public class Slash : MonoBehaviour
 
     protected virtual IEnumerator ShowSlash()
     {
+        if (spriteRenderer == null)
+            yield break;
+
         spriteRenderer.enabled = true;
         yield return new WaitForSeconds(0.2f);
         spriteRenderer.enabled = false;

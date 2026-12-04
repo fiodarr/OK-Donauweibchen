@@ -165,6 +165,10 @@ MonoBehaviour:
   hurtbox:
   - {fileID: 189320825254731443}
   - {fileID: 3334766372010155868}
+  toTurnOffOnDeath:
+  - {fileID: 8266029562242441174}
+  VulnerablePopup: {fileID: 11400000, guid: b3ab7873df2589746b42f84b993fb9e1, type: 2}
+  pivot: {fileID: 2797358161977635230}
   emittedLevel: 1
   detectionRange: 6.46
   loseTargetRange: 9.05
@@ -199,6 +203,7 @@ MonoBehaviour:
       Data3: 165703312
       Data4: 1118921989
     Path: event:/Drowned/Drowned1Hit
+  attackParticles: {fileID: 508254081758106648, guid: 97529412befbf3249b79b7456479e996, type: 3}
   detectionPivot: {fileID: 2797358161977635230}
   animator: {fileID: 946572679469188585}
   attack:
@@ -270,7 +275,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.17056751, y: -1.3585672}
+  m_Offset: {x: -0.029035568, y: -1.3585672}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -280,7 +285,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.2081013, y: 0.92982006}
+  m_Size: {x: 0.99036026, y: 0.92982006}
   m_EdgeRadius: 0
 --- !u!114 &2910952536466804198
 MonoBehaviour:
@@ -465,7 +470,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSorting
   sortingGroup: {fileID: 1660795063112675439}
-  feetPoint: {fileID: 0}
+  feetPoint: {fileID: 2797358161977635230}
   overLayer: over
   behindLayer: basic
   precision: 100
@@ -531,7 +536,7 @@ Transform:
   m_GameObject: {fileID: 4366700074116489672}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.12, y: -1.24, z: 0}
+  m_LocalPosition: {x: -0.12, y: -1.54, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -597,6 +602,11 @@ PrefabInstance:
 --- !u!4 &7529350533207909525 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7632888818214934298, guid: 8ab5b6220fc51fc4fa955c15c865373e, type: 3}
+  m_PrefabInstance: {fileID: 112827049432970127}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8266029562242441174 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8297321072787156057, guid: 8ab5b6220fc51fc4fa955c15c865373e, type: 3}
   m_PrefabInstance: {fileID: 112827049432970127}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1390471328419835150

@@ -14,6 +14,8 @@ public class PlayerController : Hitable
     [SerializeField] private EventReference footsteps;
     [SerializeField] private EventReference takeDamageSound;
     [SerializeField] private ParticleSystem walkingParticles;
+    [SerializeField] private ParticleSystem damageParticles;
+    [SerializeField] private Transform damPartPiv;
     private bool isMoving = false;
 
     [SerializeField] private float moveSpeed = 5f;
@@ -31,7 +33,7 @@ public class PlayerController : Hitable
     private AnimationCurve movementCurve = AnimationCurve.Linear(0, 0, 1, 1);
     private AnimationCurve heightCurve = AnimationCurve.EaseInOut(0, 0, 1, 0);
 
-    [SerializeField] private Animator animator;
+    [SerializeField] private Animator animator, damageScreenAnimator;
 
     private int originalLayer;
 
@@ -205,6 +207,9 @@ public class PlayerController : Hitable
         Vector2 knockbackDirection = damageDirection.normalized;
         rb.AddForce(knockbackDirection * knockback, ForceMode2D.Impulse);
         playerComponents.lantern.Blink();
+        Instantiate(damageParticles, damPartPiv.position, Quaternion.identity);
+        if (damageScreenAnimator!=null)
+            damageScreenAnimator.SetTrigger("hit");
         Debug.Log("Took Damage");
     }
 

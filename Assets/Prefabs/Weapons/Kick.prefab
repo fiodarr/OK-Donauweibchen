@@ -57,7 +57,7 @@ MonoBehaviour:
       tag: 1
     knockback: 50
     launchForce: 50
-    autolockDistance: 3
+    autolockDistance: 5
     attackSound:
       Guid:
         Data1: -1437764739
@@ -79,6 +79,11 @@ MonoBehaviour:
     recoveryTime: 0.4
     comboTime: 0
     hitbox: {fileID: 8788264919326412803}
+    slashPivot: {fileID: 0}
+    slash:
+      m_PersistentCalls:
+        m_Calls: []
+    heavy: 0
     tag: 1
 --- !u!1 &2639458953712721554
 GameObject:
@@ -130,6 +135,7 @@ MonoBehaviour:
   hitbox: {fileID: 285591741808513588}
   hitObjectsToIgnore:
   - {fileID: 0}
+  pivot: {fileID: 0}
 --- !u!50 &931635583012250125
 Rigidbody2D:
   serializedVersion: 5

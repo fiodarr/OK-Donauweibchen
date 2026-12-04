@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ShockwaveHitbox : Hitbox
@@ -11,6 +12,9 @@ public class ShockwaveHitbox : Hitbox
     [SerializeField] private float expansionDuration = 1f;
     [SerializeField] private float maxRadius = 5f;
 
+    private readonly List<ShockwaveHitbox> activeClones = new List<ShockwaveHitbox>();
+
+    private ShockwaveHitbox ownerTemplate;
     private Coroutine expansionCoroutine;
     private bool isClone;
 
@@ -22,7 +26,8 @@ public class ShockwaveHitbox : Hitbox
 
     public override void BeginAttack(Vector2 direction, DamageData[] damage, float knockback)
     {
-        if (expansionCoroutine != null)
+        // Keep the original hitbox dormant as a clean template and spawn a clone for EVERY wave (1, 2, and 3).
+        if (!isClone)
         {
             GameObject cloneObject = Instantiate(
                 gameObject,
@@ -33,20 +38,36 @@ public class ShockwaveHitbox : Hitbox
 
             ShockwaveHitbox clone = cloneObject.GetComponent<ShockwaveHitbox>();
             clone.isClone = true;
-            clone.BeginAttack(direction, damage, knockback);
+            clone.ownerTemplate = this;
+            clone.attackOrigin = attackOrigin;
 
+            activeClones.Add(clone);
+            clone.BeginAttack(direction, damage, knockback);
             return;
         }
 
         base.BeginAttack(direction, damage, knockback);
 
+        if (expansionCoroutine != null)
+            StopCoroutine(expansionCoroutine);
+
         expansionCoroutine = StartCoroutine(Expand());
+    }
+
+    public void CancelAllActiveWaves()
+    {
+        for (int i = activeClones.Count - 1; i >= 0; i--)
+        {
+            if (activeClones[i] != null)
+                Destroy(activeClones[i].gameObject);
+        }
+
+        activeClones.Clear();
     }
 
     private IEnumerator Expand()
     {
         float elapsed = 0f;
-
         transform.localScale = Vector3.zero;
 
         while (elapsed < expansionDuration)
@@ -74,6 +95,9 @@ public class ShockwaveHitbox : Hitbox
         if ((Layers.IgnoreHits & (1 << other.gameObject.layer)) != 0)
             return;
 
+        if ((obstacleLayer.value & (1 << other.gameObject.layer)) != 0)
+            return;
+
         Hitable hitable = other.GetComponentInParent<Hitable>();
 
         if (hitable == null ||
@@ -81,9 +105,15 @@ public class ShockwaveHitbox : Hitbox
             hitObjectsToIgnore.Contains(hitable))
             return;
 
+        Vector2 origin = attackOrigin != null
+            ? (Vector2)attackOrigin.position
+            : (Vector2)transform.position;
+
+        Vector2 targetPoint = other.ClosestPoint(origin);
+
         RaycastHit2D hit = Physics2D.Linecast(
-            attackOrigin.position,
-            hitable.transform.position,
+            origin,
+            targetPoint,
             obstacleLayer
         );
 
@@ -91,5 +121,11 @@ public class ShockwaveHitbox : Hitbox
             return;
 
         base.OnTriggerStay2D(other);
+    }
+
+    private void OnDestroy()
+    {
+        if (isClone && ownerTemplate != null)
+            ownerTemplate.activeClones.Remove(this);
     }
 }
