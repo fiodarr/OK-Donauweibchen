@@ -88,6 +88,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc9f4e0b043f497186a9beeb1078aa1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComicPanel
+  thisImage: {fileID: 0}
   soundOfAppearance:
     Guid:
       Data1: -1046329223
@@ -188,6 +189,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc9f4e0b043f497186a9beeb1078aa1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComicPanel
+  thisImage: {fileID: 0}
   soundOfAppearance:
     Guid:
       Data1: 0
@@ -288,6 +290,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc9f4e0b043f497186a9beeb1078aa1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComicPanel
+  thisImage: {fileID: 0}
   soundOfAppearance:
     Guid:
       Data1: -1613008352
@@ -388,6 +391,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc9f4e0b043f497186a9beeb1078aa1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComicPanel
+  thisImage: {fileID: 0}
   soundOfAppearance:
     Guid:
       Data1: -1793828237
@@ -488,6 +492,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc9f4e0b043f497186a9beeb1078aa1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComicPanel
+  thisImage: {fileID: 0}
   soundOfAppearance:
     Guid:
       Data1: 0
@@ -588,6 +593,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc9f4e0b043f497186a9beeb1078aa1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComicPanel
+  thisImage: {fileID: 0}
   soundOfAppearance:
     Guid:
       Data1: 47644783
@@ -772,6 +778,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc9f4e0b043f497186a9beeb1078aa1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComicPanel
+  thisImage: {fileID: 0}
   soundOfAppearance:
     Guid:
       Data1: 707157387
@@ -853,6 +860,7 @@ MonoBehaviour:
   - {fileID: 2841462567942439005}
   inputHandler: {fileID: 0}
   fullComic: {fileID: 5338779089806288218}
+  panelFadeDuration: 0.25
 --- !u!1 &8692597925038996551
 GameObject:
   m_ObjectHideFlags: 0
@@ -941,6 +949,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc9f4e0b043f497186a9beeb1078aa1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComicPanel
+  thisImage: {fileID: 0}
   soundOfAppearance:
     Guid:
       Data1: -621772543

@@ -53,6 +53,8 @@ public class PlayerCombat : MonoBehaviour
     [Header("Other")]
     [SerializeField] private Transform playerPivot;
 
+    [SerializeField] private EventReference dashReadySound;
+    
     private int availableDashes = 1;
     private int maxDashes = 1;
     private float dashCooldownTimer;
@@ -322,8 +324,17 @@ public class PlayerCombat : MonoBehaviour
 
             if (dashCooldownTimer >= dashCooldown)
             {
+                // Was the cooldown indicator showing?
+                bool wasCooldownVisible = availableDashes == 0;
+
                 dashCooldownTimer = 0f;
                 availableDashes = Mathf.Min(availableDashes + 1, maxDashes);
+
+                // Play only when the displayed cooldown finishes.
+                if (wasCooldownVisible && dashCooldown > 0f && !dashReadySound.IsNull)
+                {
+                    RuntimeManager.PlayOneShot(dashReadySound, transform.position);
+                }
             }
         }
         else
