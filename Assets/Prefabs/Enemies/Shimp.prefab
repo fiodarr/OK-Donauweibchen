@@ -168,6 +168,8 @@ MonoBehaviour:
   hurtbox:
   - {fileID: 3395480195577358217}
   - {fileID: 7888076823479116308}
+  toTurnOffOnDeath:
+  - {fileID: 3954613897940427722}
   emittedLevel: 1
   detectionRange: 8.5
   loseTargetRange: 10
@@ -488,6 +490,11 @@ PrefabInstance:
 --- !u!4 &3182613504542120073 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7632888818214934298, guid: 8ab5b6220fc51fc4fa955c15c865373e, type: 3}
+  m_PrefabInstance: {fileID: 5028161157603037075}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3954613897940427722 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8297321072787156057, guid: 8ab5b6220fc51fc4fa955c15c865373e, type: 3}
   m_PrefabInstance: {fileID: 5028161157603037075}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7016544218454607925

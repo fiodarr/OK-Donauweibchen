@@ -114,7 +114,7 @@ public class Crab : BaseEnemy
     protected override void Start()
     {
         base.Start();
-        
+
         status.SetHealthThresholds(0.666f, 0.333f);
     }
 
@@ -152,7 +152,6 @@ public class Crab : BaseEnemy
             OnArmorChange?.Invoke();
             armorPhase = 2;
         }
-
     }
 
     private void FixedUpdate()
@@ -199,8 +198,6 @@ public class Crab : BaseEnemy
         }
 
         direction = ((Vector2)target.position - Rb.position).normalized;
-
-        //RefreshDirection(direction);
 
         float distance = Vector2.Distance(Rb.position, target.position);
 
@@ -423,8 +420,6 @@ public class Crab : BaseEnemy
 
         OnFacingDirectionChange?.Invoke(armorPhase, facingDirection);
     }
-    
-    
 
     public bool IsPointBehind(Vector2 point)
     {
@@ -484,7 +479,6 @@ public class Crab : BaseEnemy
 
         SetState(EnemyState.Attack);
 
-
         yield return new WaitUntil(() =>
             GetState() != EnemyState.Attack
         );
@@ -542,7 +536,6 @@ public class Crab : BaseEnemy
         Coroutine movement = StartCoroutine(MoveTowardsTarget(jumpTarget));
 
         yield return new WaitUntil(() => jumpEnded);
-
 
         isJumpMoving = false;
         StopCoroutine(movement);
@@ -608,7 +601,6 @@ public class Crab : BaseEnemy
 
             windUpEnded = false;
 
-
             SetState(EnemyState.Attack);
 
             yield return new WaitUntil(() =>
@@ -632,8 +624,6 @@ public class Crab : BaseEnemy
         if (GetState() != EnemyState.Idle)
             yield break;
     }
-
-
 
     private IEnumerator MoveTowardsTarget(Vector2 tg)
     {
@@ -770,20 +760,28 @@ public class Crab : BaseEnemy
     {
         attack.hitbox.EndAttack();
         jumpAttack.hitbox.EndAttack();
-        shockwaveAttack.hitbox.EndAttack();
+        // ShockwaveHitbox manages its own lifetime via cloned Expand() coroutines
 
         if (GetState() == EnemyState.Attack)
             SetState(EnemyState.Idle);
     }
-    
+
+    private void StopAllShockwaves()
+    {
+        shockwaveAttack.hitbox.EndAttack();
+
+        if (shockwaveAttack.hitbox is ShockwaveHitbox sw)
+            sw.CancelAllActiveWaves();
+    }
+
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
-    
+
         Vector2 position = Application.isPlaying && Rb != null
             ? Rb.position
             : (Vector2)transform.position;
-    
+
         Gizmos.DrawLine(
             position,
             position + facingDirection * 5f
@@ -793,19 +791,6 @@ public class Crab : BaseEnemy
     private void OnDrawGizmosSelected()
     {
         Vector3 pivot = detectionPivot != null
-            ? detectionPivot.position
-            : transform.position;
-
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(pivot, detectionRange);
-
-        Gizmos.color = Color.blue;
-        Gizmos.DrawWireSphere(pivot, loseTargetRange);
-
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(pivot, attackRange);
-
-       pivot = detectionPivot != null
             ? detectionPivot.position
             : transform.position;
 
@@ -896,6 +881,7 @@ public class Crab : BaseEnemy
     {
         return false;
     }
+
     protected override void OnTakeDamage(Vector2 damageDirection, DamageData[] damage, float knockback)
     {
         float healthBefore = status.GetHealth();
@@ -922,7 +908,7 @@ public class Crab : BaseEnemy
 
             attack.hitbox.EndAttack();
             jumpAttack.hitbox.EndAttack();
-            shockwaveAttack.hitbox.EndAttack();
+            StopAllShockwaves();
 
             canAttack = true;
             isJumpMoving = false;
@@ -931,10 +917,13 @@ public class Crab : BaseEnemy
             SetState(EnemyState.Idle);
         }
     }
+
     protected override void Die()
     {
         RuntimeManager.PlayOneShot(dieSound, transform.position);
         attack.hitbox.EndAttack();
+        jumpAttack.hitbox.EndAttack();
+        StopAllShockwaves();
         StopAllCoroutines();
         base.Die();
         EventInstance music = EnvironmentDirector.Instance.GetCurrentMusic();
@@ -950,7 +939,7 @@ public class Crab : BaseEnemy
         // Make sure none of the Crab's hitboxes remain active.
         attack.hitbox.EndAttack();
         jumpAttack.hitbox.EndAttack();
-        shockwaveAttack.hitbox.EndAttack();
+        StopAllShockwaves();
 
         // Reset shared enemy state: position, health, colliders, alpha, etc.
         base.Respawn();
@@ -996,6 +985,4 @@ public class Crab : BaseEnemy
         OnArmorPhaseChange?.Invoke();
         OnArmorChange?.Invoke();
     }
-
-    
 }

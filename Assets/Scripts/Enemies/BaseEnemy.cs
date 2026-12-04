@@ -1,3 +1,4 @@
+
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -33,7 +34,7 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
 
     protected EntityStatus status;
     [SerializeField] private float knockbackForce = 5f;
-    
+
     [SerializeField] private float knockbackPingPongMultiplier = 2f;
     [SerializeField] private float knockbackPingPongTime = 1f;
     [SerializeField] private KickTrajectoryVisual kickTrajectory;
@@ -41,24 +42,25 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
 
     [SerializeField] private EventReference pingPongSound;
 
-    
     [SerializeField] protected Collider2D[] hurtbox;
+    [SerializeField] private GameObject[] toTurnOffOnDeath;
+
     protected Rigidbody2D Rb;
     private SpriteRenderer spriteRenderer;
-    
+
     private Coroutine stunCoroutine = null;
     private Coroutine pingpongCoroutine = null;
 
     private DamageData pingPongAttack;
-    
+
     private bool canShowKickPrompt = true;
 
     public bool IsDead => currentState == EnemyState.Died;
 
     [SerializeField] private IntensityMonitor.IntensityLevel emittedLevel = IntensityMonitor.IntensityLevel.Low;
+
     protected virtual void Awake()
     {
-
         Rb = GetComponent<Rigidbody2D>();
         status = GetComponent<EntityStatus>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
@@ -73,12 +75,14 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
             type = DamageType.Physical
         };
     }
+
     private void SpawnParticles(GameObject prefab)
     {
         if (prefab == null) return;
 
         Instantiate(prefab, transform.position, Quaternion.identity);
     }
+
     protected virtual void Start()
     {
         RestSpotManager.Instance.enemies.Add(this);
@@ -90,47 +94,53 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
 
         status.TakeDamage(damage);
         SpawnParticles(hitParticlesPrefab);
+
         if (status.GetHealth() <= 0)
             Die();
-        
+
         bool isPingPong = false;
-        if (currentState == EnemyState.Stunned 
+
+        if (currentState == EnemyState.Stunned
             && damage.Any(d => d.tag == AttackDataTag.PingPongTrigger))
         {
             RuntimeManager.PlayOneShot(pingPongSound);
             StartPingPong(knockbackPingPongTime);
-            isPingPong =  true;
+            isPingPong = true;
         }
-        
-        ApplyKnockback(isPingPong ? damageDirection.normalized : lastKickDirection,
-            knockback);
-        
-        
+
+        ApplyKnockback(isPingPong ? damageDirection.normalized : lastKickDirection, knockback);
     }
 
     private void ApplyKnockback(Vector2 direction, float amount)
     {
-        Rb.AddForce(direction 
-                    * knockbackForce * amount 
-                    * (currentState == EnemyState.Pingponged ? knockbackPingPongMultiplier : 1), 
+        Rb.AddForce(
+            direction * knockbackForce * amount
+            * (currentState == EnemyState.Pingponged ? knockbackPingPongMultiplier : 1),
             ForceMode2D.Impulse);
     }
+
     protected virtual void Die()
     {
         SetState(EnemyState.Died);
 
         StopAllCoroutines();
         HideKickVisuals();
-       
+
         HitStopManager.Instance.Stop(0.35f, 0f);
-        CameraShake.Instance.Shake(0.02f,0.04f);
+        CameraShake.Instance.Shake(0.02f, 0.04f);
         GamepadVibration.Instance.Vibrate(2, 0.05f);
+
         Rb.linearVelocity = Vector2.zero;
         Rb.angularVelocity = 0f;
 
         foreach (Collider2D col in hurtbox)
         {
             col.enabled = false;
+        }
+
+        foreach (GameObject obj in toTurnOffOnDeath)
+        {
+            obj.SetActive(false);
         }
 
         StartCoroutine(FadeOut());
@@ -154,15 +164,20 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
             col.enabled = true;
         }
 
+        foreach (GameObject obj in toTurnOffOnDeath)
+        {
+            obj.SetActive(true);
+        }
+
         status.ResetStatus();
 
         //dont touch if you dont know what youre doing ദ്ദി( • ᴗ - ) ✧
         currentState = EnemyState.Idle;
-        
+
         Color color = spriteRenderer.color;
         color.a = 1f;
         spriteRenderer.color = color;
-        
+
         if (shadowCaster != null)
         {
             shadowCaster.enabled = true;
@@ -177,14 +192,18 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
     protected virtual IEnumerator HookRoutine(Vector2 origin, Vector2 direction, float offset, float pullSpeed)
     {
         SetState(EnemyState.Hooked);
+
         Vector2 destination = origin + direction.normalized * offset;
         float distance = Vector2.Distance(transform.position, destination);
         float pullDuration = distance / pullSpeed;
+
         OnPullStart();
+
         yield return PullTowards(origin + direction.normalized * offset, pullDuration);
-        
+
         stunCoroutine = StartCoroutine(StunRoutine(2f));
         yield return stunCoroutine;
+
         Debug.Log("STUN ENDED");
         OnPullEnd();
     }
@@ -192,18 +211,19 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
     private IEnumerator StunRoutine(float duration)
     {
         SetState(EnemyState.Stunned);
+
         yield return new WaitForSeconds(duration);
+
         SetState(EnemyState.Idle);
         OnPullEnd();
         stunCoroutine = null;
     }
-    
+
     private IEnumerator PullTowards(Vector2 destination, float duration = 0.15f)
     {
-        
         Vector2 startPosition = transform.position;
         float elapsed = 0f;
-        
+
         while (elapsed < duration)
         {
             elapsed += Time.deltaTime;
@@ -212,7 +232,7 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
             this.transform.position = Vector2.Lerp(startPosition, destination, t);
             yield return null;
         }
-        
+
         this.transform.position = destination;
     }
 
@@ -230,15 +250,17 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
     {
         throw new NotImplementedException();
     }
+
     public virtual void Stun()
     {
         SetState(EnemyState.Stunned);
     }
+
     public virtual void DeStun()
     {
         SetState(EnemyState.Idle);
     }
-    
+
     protected virtual void ResetConditions()
     {
         StopAllCoroutines();
@@ -253,9 +275,9 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
         }
 
         UpdateKickPrompt(state);
-       
-        currentState = state; 
-        
+
+        currentState = state;
+
         Debug.Log(currentState);
     }
 
@@ -263,32 +285,34 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
     {
         if (kickPrompt == null || kickTrajectory == null)
             return;
+
         if (currentState == EnemyState.Stunned && state != EnemyState.Stunned)
         {
             kickPrompt.Hide();
         }
+
         if (state == EnemyState.Stunned && canShowKickPrompt)
         {
             kickPrompt.Show();
         }
     }
-    
+
     public virtual void TryDrawKickTrajectory(Vector2 origin)
     {
-
         if (kickPrompt == null || kickTrajectory == null)
             return;
+
         if (currentState != EnemyState.Stunned || !canShowKickPrompt)
         {
             kickTrajectory.Hide();
             return;
         }
-        
+
         Vector2 enemyPosition = Rb.position;
 
         Vector2 kickDirection = (enemyPosition - origin).normalized;
         Vector2 trajectoryOrigin = enemyPosition - kickDirection * 0.5f;
-    
+
         lastKickDirection = kickDirection;
 
         if (!kickPrompt.IsShown)
@@ -299,9 +323,8 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
         kickTrajectory.Draw(
             trajectoryOrigin,
             kickDirection,
-            5f //TODO: the max length of this trajectory - to be calculated later
+            5f
         );
-        
     }
 
     public void HideKickTrajectory()
@@ -312,11 +335,9 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
             kickPrompt.Hide();
         }
     }
-    
 
     protected virtual void OnPullStart()
     {
-        
     }
 
     protected virtual void OnPullEnd()
@@ -346,6 +367,7 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
         Color finalColor = originalColor;
         finalColor.a = 0f;
         spriteRenderer.color = finalColor;
+
         if (shadowCaster != null)
         {
             shadowCaster.enabled = false;
@@ -359,19 +381,24 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
             StopCoroutine(stunCoroutine);
             stunCoroutine = null;
         }
+
         kickTrajectory.Hide();
         pingpongCoroutine = StartCoroutine(PingPongRoutine(duration));
     }
 
     private IEnumerator PingPongRoutine(float duration)
     {
-        
         Debug.Log("StartPingPong");
+
         SetState(EnemyState.Pingponged);
+
         yield return new WaitForSeconds(duration);
+
         pingpongCoroutine = null;
+
         SetState(EnemyState.Idle);
         OnPullEnd();
+
         Debug.Log("EndPingPong");
     }
 
@@ -385,27 +412,27 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
         if (currentState != EnemyState.Pingponged) return;
 
         Vector2 direction;
-        
+
         if (((1 << collision.gameObject.layer) & Layers.Walls) != 0)
         {
             direction = collision.contacts[0].normal;
-            this.TakeDamage(direction,new[]{pingPongAttack},15f);
+            this.TakeDamage(direction, new[] { pingPongAttack }, 15f);
             StopPingPong(0.5f);
             return;
         }
-        
+
         if (!collision.gameObject.TryGetComponent(out Hitable hittable)) return;
         if (hittable.gameObject.layer == Layers.IgnoreHits || hittable.gameObject.TryGetComponent(out PlayerController playerController)) return;
-        
-        direction = (transform.position - collision.transform.position).normalized;;//calculate direction opposing of hitted object
-        this.TakeDamage(direction,new [] {pingPongAttack},10f);
-        hittable.TakeDamage(-direction,new[]{pingPongAttack},10f);
+
+        direction = (transform.position - collision.transform.position).normalized;
+        this.TakeDamage(direction, new[] { pingPongAttack }, 10f);
+        hittable.TakeDamage(-direction, new[] { pingPongAttack }, 10f);
         StopPingPong(0.1f);
     }
 
     private void StopPingPong(float recoveryStunTime = 0f)
     {
-        if (pingpongCoroutine != null) 
+        if (pingpongCoroutine != null)
         {
             StopCoroutine(pingpongCoroutine);
         }
@@ -422,12 +449,12 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
         }
     }
 
-    
-
     private IEnumerator PingPongEndRoutine(float recoveryStunTime)
     {
         canShowKickPrompt = false;
+
         yield return new WaitForSeconds(recoveryStunTime);
+
         canShowKickPrompt = true;
     }
 
@@ -435,10 +462,10 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
     {
         return currentState;
     }
-    
+
     private void HideKickVisuals()
     {
-        if (kickTrajectory != null) 
+        if (kickTrajectory != null)
             kickTrajectory.Hide();
     }
 }
