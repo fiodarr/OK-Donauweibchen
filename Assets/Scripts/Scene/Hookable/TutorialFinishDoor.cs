@@ -1,11 +1,14 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
-public class TutorialFinishDoor: HookableObjectBase
+public class TutorialFinishDoor: HookableObjectBase, IPopupCancelObject
 {
+    public event Action CancelPopup;
     [SerializeField] private FinishDoor doorObject;
 
     [SerializeField] private GameObject closed,open;
     private bool isUnlocked = false;
+
 
     public override void Hook(Vector2 origin, Vector2 direction, float offset, float pullSpeed)
     {
@@ -16,6 +19,7 @@ public class TutorialFinishDoor: HookableObjectBase
         open.SetActive(true);
         isUnlocked = true;
         alreadyUsed = true;
+        CancelPopup?.Invoke();
     }
 
     public override bool AllowedToHook()

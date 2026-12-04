@@ -44,6 +44,8 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
 
     [SerializeField] protected Collider2D[] hurtbox;
     [SerializeField] private GameObject[] toTurnOffOnDeath;
+    
+    [SerializeField] private PopupData VulnerablePopup;
 
     protected Rigidbody2D Rb;
     private SpriteRenderer spriteRenderer;
@@ -273,6 +275,9 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
         {
             return;
         }
+
+        if (VulnerablePopup && state == EnemyState.Vulnerable)
+            PopupManager.Instance.TriggerPopup(VulnerablePopup);
 
         UpdateKickPrompt(state);
 

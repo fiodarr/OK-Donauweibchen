@@ -91,7 +91,7 @@ MonoBehaviour:
       tag: 0
     knockback: 5
     launchForce: 30
-    autolockDistance: 3
+    autolockDistance: 5
     attackSound:
       Guid:
         Data1: 1433852577
@@ -140,7 +140,7 @@ MonoBehaviour:
       tag: 0
     knockback: 5
     launchForce: 30
-    autolockDistance: 3
+    autolockDistance: 5
     attackSound:
       Guid:
         Data1: 64468693
@@ -189,7 +189,7 @@ MonoBehaviour:
       tag: 0
     knockback: 5
     launchForce: 60
-    autolockDistance: 3
+    autolockDistance: 5
     attackSound:
       Guid:
         Data1: -1712789327

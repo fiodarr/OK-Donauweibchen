@@ -45,5 +45,15 @@ public class PopupManager: MonoBehaviour
             popupUI.OpenTimedPopup(data.textAsset, data.isPaused, data.timer);
         else
             popupUI.OpenPopup(data.textAsset, data.isPaused);
+
+        if (data.CancelObject != null)
+        {
+            data.CancelObject.CancelPopup += ClosePopup;
+        }
+    }
+
+    private void ClosePopup()
+    {
+        popupUI.ClosePopup();
     }
 }
