@@ -172,7 +172,7 @@ MonoBehaviour:
   emittedLevel: 1
   detectionRange: 6.46
   loseTargetRange: 9.05
-  attackRange: 1.63
+  attackRange: 1.8
   flashController: {fileID: 2910952536466804198}
   moveSpeed: 2
   stepSound:

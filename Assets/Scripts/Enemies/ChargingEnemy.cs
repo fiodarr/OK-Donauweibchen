@@ -92,7 +92,7 @@ public class ChargingEnemy : BaseEnemy
 
         float distance = Vector2.Distance(Rb.position, target.position);
 
-        if (distance > 6f || hitSolid)
+        if (distance > 4f || hitSolid)
         {
             animator.SetBool("IsMoving", false);
 
@@ -329,8 +329,16 @@ public class ChargingEnemy : BaseEnemy
         float pullSpeed)
     {
         if (GetState() == EnemyState.Attack)
-            return;
+            //return;
 
+        StopCoroutine(attackCoroutine);
+        hitSolid = false;
+        canHitWall = false;
+        windUpEnded = false;
+        target = null;
+        attackCoroutine = null;
+        hasAttackSlot = false;
+        ReleaseAttackSlot();
         animator.SetTrigger("Hit");
         animator.SetBool("IsStunned", true);
 
@@ -377,6 +385,7 @@ public class ChargingEnemy : BaseEnemy
         windUpEnded = false;
         target = null;
         attackCoroutine = null;
+        ReleaseAttackSlot();
         hasAttackSlot = false;
 
         animator.Rebind();
