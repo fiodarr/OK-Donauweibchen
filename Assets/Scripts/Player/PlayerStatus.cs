@@ -11,6 +11,8 @@ public class PlayerStatus : EntityStatus
     [SerializeField] private EventReference dieSnapshot;
     [SerializeField] private EventReference dieSound;
     [SerializeField] private EventReference dieBubbles;
+    [SerializeField] private GameObject healWhenLowHpPrompt;
+    
     private EventInstance deathSnap;
 
 
@@ -19,6 +21,18 @@ public class PlayerStatus : EntityStatus
 
     private void Awake()
     {
+        OnHealthChanged += (f, f1) =>
+        {
+            if (f / f1 < 0.3 && playerComponents.lantern.CurrentCharges > 0)
+            {
+                healWhenLowHpPrompt.SetActive(true);
+            }
+            else
+            {
+                healWhenLowHpPrompt.SetActive(false);
+            }
+        };
+        
         playerComponents = GetComponent<PlayerComponents>();
     }
 
@@ -57,6 +71,7 @@ public class PlayerStatus : EntityStatus
 
     public void Die()
     {
+        healWhenLowHpPrompt.SetActive(false);
         playerComponents.animator.SetBool("IsDead", true);
         RuntimeManager.PlayOneShot(dieSound);
         RuntimeManager.PlayOneShot(dieBubbles);

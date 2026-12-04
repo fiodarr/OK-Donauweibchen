@@ -87,6 +87,7 @@ public class Crab : BaseEnemy
     public event Action OnArmorChange;
     public event Action<int, Vector2> OnFacingDirectionChange;
     public event Action OnCrabDeath;
+    public event Action OnCrabRespawn;
 
     private enum AttackType
     {
@@ -986,5 +987,6 @@ public class Crab : BaseEnemy
 
         OnArmorPhaseChange?.Invoke();
         OnArmorChange?.Invoke();
+        OnCrabRespawn?.Invoke();
     }
 }
