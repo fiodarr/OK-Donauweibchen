@@ -1,10 +1,13 @@
 ﻿using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class LoadingScene: MonoBehaviour
 {
     public GameObject loadingScreen;
+    [SerializeField] private Image FishyFishImage;
+    [SerializeField] private Sprite[] fishAnimationSprites;
 
     public void LoadScene(string sceneName)
     {
@@ -29,7 +32,8 @@ public class LoadingScene: MonoBehaviour
         // Wait until the scene is fully loaded in the background (stops at 0.9)
         while (operation.progress < 0.9f)
         {
-            float progress = Mathf.Clamp01(operation.progress / 0.9f);
+            //float progress = Mathf.Clamp01(operation.progress / 0.9f);
+            //FishyFishImage.sprite = fishAnimationSprites[((int)(progress * 100)) % 3];
             yield return null;
         }
 

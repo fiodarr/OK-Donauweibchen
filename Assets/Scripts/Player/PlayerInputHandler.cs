@@ -1,5 +1,7 @@
 using System;
+using FMOD.Studio;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerInputHandler : MonoBehaviour
 {
@@ -134,6 +136,13 @@ public class PlayerInputHandler : MonoBehaviour
 
     private void Update()
     {
+        if (inputActions.Player.Restart.WasPressedThisFrame() && SceneManager.GetActiveScene().name == "FinalTutorial")
+        {
+            EnvironmentDirector.Instance.GetCurrentMusic().stop(STOP_MODE.IMMEDIATE);
+            EnvironmentDirector.Instance.GetCurrentMusic().release();
+            SceneManager.LoadScene("MainMenu");
+        }
+        
         if (inputActions.InputScheme.EVERYFUCKINGBUTTON.WasPressedThisFrame())
         {
             AnyFkngButtonPressed?.Invoke();

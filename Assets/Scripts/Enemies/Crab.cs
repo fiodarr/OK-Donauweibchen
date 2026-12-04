@@ -900,6 +900,7 @@ public class Crab : BaseEnemy
              healthAfter <= status.GetMaxHealth() * 0.333f))
         {
             animator.SetTrigger("Hit");
+            RuntimeManager.PlayOneShot(roarSound, transform.position);
             CameraShake.Instance.Shake(0.3f, 0.1f);
             GamepadVibration.Instance.Vibrate(0.3f, 0.3f);
             if (attackCoroutine != null)
