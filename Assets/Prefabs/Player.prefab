@@ -394,6 +394,7 @@ MonoBehaviour:
     m_Bits: 0
   dashForce: 110
   dashCooldown: 1
+  dashCooldownImage: {fileID: 0}
   playerPivot: {fileID: 3535269130643892904}
   animator: {fileID: 5056467316801955230}
   hasFishingRod: 0
@@ -490,7 +491,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSorting
   sortingGroup: {fileID: 881292116867228136}
-  feetPoint: {fileID: 0}
+  feetPoint: {fileID: 5727754059270010698}
   overLayer: over
   behindLayer: behind
   precision: 100
