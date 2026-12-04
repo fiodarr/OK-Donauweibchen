@@ -298,6 +298,7 @@ public class PlayerCombat : MonoBehaviour
     private IEnumerator PerformDash()
     {
         RuntimeManager.PlayOneShot(dashSound);
+        animator.SetTrigger("Dash");
 
         availableDashes--;
 
@@ -331,6 +332,7 @@ public class PlayerCombat : MonoBehaviour
         Debug.Log("TryStartUtility");
         UpdateUtility();
         currentState = CombatState.ChoosingTarget;
+        animator.SetBool("IsAimingFish", true);
         GameManager.Instance.SetAimingSlowMotion(true);
     }
     
@@ -388,6 +390,7 @@ public class PlayerCombat : MonoBehaviour
 
     private IEnumerator PullAnimation()
     {
+        animator.SetBool("IsAimingFish", false);
         animator.SetTrigger("pull");
         currentState = CombatState.Pulling;
         RuntimeManager.PlayOneShot(reelSound);
@@ -407,6 +410,8 @@ public class PlayerCombat : MonoBehaviour
         if (playerComponents.inputHandler.AimDirection != Vector2.zero)
         {
             equippedUtilityItem.UpdateLookupDirection(playerComponents.inputHandler.AimDirection);
+            animator.SetFloat("DirX", playerComponents.inputHandler.AimDirection.x);
+            animator.SetFloat("DirY", playerComponents.inputHandler.AimDirection.y);
         }
     }
     
@@ -414,7 +419,7 @@ public class PlayerCombat : MonoBehaviour
     {
         GameManager.Instance.SetAimingSlowMotion(false);
         equippedUtilityItem.HideChosenTargetSprite();
-        
+        animator.SetBool("IsAimingFish", false);
         if (currentUtilityCoroutine != null)
         {
             StopCoroutine(currentUtilityCoroutine);
