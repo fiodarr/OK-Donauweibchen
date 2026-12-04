@@ -59,6 +59,7 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
     private bool canShowKickPrompt = true;
 
     public bool IsDead => currentState == EnemyState.Died;
+    public event Action OnDirectionChange;
 
     [SerializeField] private IntensityMonitor.IntensityLevel emittedLevel = IntensityMonitor.IntensityLevel.Low;
 
@@ -203,7 +204,8 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
         OnPullStart();
 
         yield return PullTowards(origin + direction.normalized * offset, pullDuration);
-
+        OnDirectionChange?.Invoke();
+        
         stunCoroutine = StartCoroutine(StunRoutine(2f));
         yield return stunCoroutine;
 

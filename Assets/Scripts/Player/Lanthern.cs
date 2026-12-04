@@ -43,6 +43,8 @@ public class Lantern : MonoBehaviour
 
     private PlayerComponents playerComponents;
     private bool isHealing;
+    
+    private bool pickedUp = false;
 
     public int CurrentCharges => currentCharges;
     public int MaxCharges => maxCharges;
@@ -310,6 +312,7 @@ public class Lantern : MonoBehaviour
         visuals.SetActive(true);
         ui.SetActive(true);
         UpdateLightLevels();
+        pickedUp = true;
     }
 
     public void IncreaseMaxCharges(int amount)
