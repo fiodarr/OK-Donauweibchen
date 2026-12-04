@@ -184,6 +184,12 @@ public class PlayerInputHandler : MonoBehaviour
             Debug.Log("Now using Xbox Controller");
         }
 
+        if (inputActions.InputScheme.XboxInput.WasPressedThisFrame() ||
+            inputActions.InputScheme.ControllerInput.WasReleasedThisFrame())
+        {
+            Cursor.visible = false;
+        }
+
         UpdateRestSpotInputs();
 
         UpdateComicInputs();
