@@ -12,9 +12,6 @@ public class PlayerStatus : EntityStatus
     [SerializeField] private EventReference dieSound;
     [SerializeField] private EventReference dieBubbles;
     [SerializeField] private GameObject healWhenLowHpPrompt;
-    
-    private EventInstance deathSnap;
-
 
     public event Action StartedRest;
     public event Action FinishedRest;
@@ -75,8 +72,6 @@ public class PlayerStatus : EntityStatus
         playerComponents.animator.SetBool("IsDead", true);
         RuntimeManager.PlayOneShot(dieSound);
         RuntimeManager.PlayOneShot(dieBubbles);
-        deathSnap = RuntimeManager.CreateInstance(dieSnapshot);
-        deathSnap.start();
         movementLocked = true;
         playerComponents.combat.SetExternalActionLock(true);
         playerComponents.lantern.FadeOut();
@@ -85,8 +80,6 @@ public class PlayerStatus : EntityStatus
 
     public void Respawn()
     {
-        deathSnap.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
-        deathSnap.release();
         movementLocked = false;
         RestSpotManager.Instance.RespawnPlayer();
         playerComponents.animator.SetBool("IsDead", false);
