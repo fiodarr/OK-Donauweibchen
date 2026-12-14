@@ -27,6 +27,7 @@ public class PlayerController : Hitable
 
     [SerializeField] private Collider2D solidCollider;
 
+    //Cliff Jumping will be different in future
     [Header("Cliff Jump")]
     [SerializeField] private Transform visualRoot;
     [SerializeField] private float jumpVisualHeight = 1f;
@@ -87,6 +88,16 @@ public class PlayerController : Hitable
         }
 
         Vector2 movement = playerComponents.inputHandler.MoveInput.normalized;
+        
+        Vector2 cameraForward = mainCamera.transform.forward;
+        
+        movement.x = movement.x * cameraForward.x;
+        
+        //Here I should calculate final velocity, but adjust its direction to be forward for camera for W,
+        //opposite for that for S, right for D, and left for A. It should be affected only by horizontal axis of camera
+        //and shouldn't affect movespeed
+        
+        
 
         rb.linearVelocity = movement * moveSpeed * (isOnStairs ? 0.7f : 1f);
 
