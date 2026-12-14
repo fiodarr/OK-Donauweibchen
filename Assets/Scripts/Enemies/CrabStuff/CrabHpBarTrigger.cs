@@ -8,7 +8,7 @@ public class CrabHpBarTrigger: MonoBehaviour
     
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.tag == "Player")
+        if (other.tag == "Player" && !crabHealthBar.crab.IsDead)
         {
             crabHealthBar.gameObject.SetActive(true);
             RestSpotManager.Instance.SetRestSpot(newRestSpot);

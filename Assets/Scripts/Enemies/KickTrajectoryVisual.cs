@@ -32,6 +32,7 @@ public class KickTrajectoryVisual : MonoBehaviour
 
     public void Draw(Vector2 origin, Vector2 direction, float maxDistance)
     {
+        return; //TODO: investigate offset by 90 fkng degree
         direction.Normalize();
 
         RaycastHit2D hit = Physics2D.Raycast(

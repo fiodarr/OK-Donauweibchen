@@ -397,13 +397,6 @@ MonoBehaviour:
   dashCooldown: 1
   dashCooldownImage: {fileID: 0}
   playerPivot: {fileID: 3535269130643892904}
-  dashReadySound:
-    Guid:
-      Data1: -1725276703
-      Data2: 1103714311
-      Data3: -1507570025
-      Data4: -247824350
-    Path: event:/Fisherman/DashRecover
   animator: {fileID: 5056467316801955230}
   hasFishingRod: 0
 --- !u!114 &6713670092330104184
@@ -436,10 +429,10 @@ MonoBehaviour:
     Path: snapshot:/Death
   dieSound:
     Guid:
-      Data1: 112720003
-      Data2: 1084207370
-      Data3: -914624884
-      Data4: 1641616453
+      Data1: 953949629
+      Data2: 1163986916
+      Data3: -358678649
+      Data4: -1432056617
     Path: event:/Fisherman/Die
   dieBubbles:
     Guid:
@@ -1292,10 +1285,10 @@ MonoBehaviour:
   blinkFadeDuration: 0.08
   healSound:
     Guid:
-      Data1: 2090496290
-      Data2: 1311175340
-      Data3: -454094706
-      Data4: 1723009827
+      Data1: 2057582287
+      Data2: 1334388686
+      Data3: -1070430046
+      Data4: 2040677048
     Path: event:/Fisherman/Heal
   visuals: {fileID: 7924162333950095688}
   ui: {fileID: 0}
