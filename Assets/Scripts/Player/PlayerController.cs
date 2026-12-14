@@ -90,8 +90,14 @@ public class PlayerController : Hitable
         Vector2 movement = playerComponents.inputHandler.MoveInput.normalized;
         
         Vector2 cameraForward = mainCamera.transform.forward;
+        Vector2 cameraRight = mainCamera.transform.right;
+
+        cameraForward.y = 0;
+        cameraForward.Normalize();
+        cameraRight.y = 0;
+        cameraRight.Normalize();
         
-        movement.x = movement.x * cameraForward.x;
+        movement = cameraForward * movement.x + cameraRight * movement.y;
         
         //Here I should calculate final velocity, but adjust its direction to be forward for camera for W,
         //opposite for that for S, right for D, and left for A. It should be affected only by horizontal axis of camera
