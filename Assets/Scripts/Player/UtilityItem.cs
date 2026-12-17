@@ -7,6 +7,13 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
+//TODO: [TODO-3D-022] Migrate `UtilityItem` aiming rotation, hook direction math, and target indicator positioning from 2D XY (`Vector2`, Z-Euler) to 3D XZ (`Vector3`, Y-Yaw).
+// Why: `UpdateLookupDirection` rotates the trigger cone around Z (`Quaternion.Euler(0f, 0f, angle)`), which swings the cone vertically into the floor/sky
+// instead of horizontally across the 3D XZ ground plane; `(Vector2)` casts in `HookDefault`/`HookSmart` strip Z; and `UpdateChosenTargetSpritePosition`
+// assigns `position + new Vector2(0, 1.5f)`, which implicitly zeroes `chosenTargetSprite.transform.position.z` to `0f`!
+// Approach: Accept `Vector3 direction` (flattened on XZ) in `UpdateLookupDirection` and set `transform.rotation = Quaternion.LookRotation(directionXZ, Vector3.up)`,
+// compute `Vector3` hook pull directions, and position `chosenTargetSprite` at `Vector3 position + Vector3.up * 1.5f` (with camera billboarding or a 3D target ring).
+// Dependencies: IHookable, TargetChooseUtility, HookableObjectBase, PlayerCombat, PlayerInputHandler, UtilityItem.prefab.
 [Serializable]
 public class UtilityItem: MonoBehaviour
 {

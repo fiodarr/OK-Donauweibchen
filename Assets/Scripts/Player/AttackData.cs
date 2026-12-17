@@ -31,6 +31,10 @@ public class AttackData
     public Hitbox hitbox;
     public Transform slashPivot;
 
+    //TODO: [TODO-3D-013] Change `slash` event payload from `UnityEvent<Vector2>` to `UnityEvent<Vector3>`.
+    // Why: `Vector2` strips the Z component of 3D XZ-plane attack directions before notifying `Slash` / `VerticalSlash` visual handlers.
+    // Approach: Update to `UnityEvent<Vector3>` and rebind serialized slash listeners on weapon prefabs (`KnifeWeapon.prefab`, `Kick.prefab`).
+    // Dependencies: PlayerCombat.PerformAttack, Slash, VerticalSlash, KnifeWeapon.prefab.
     public UnityEvent<Vector2> slash;
 
     public bool heavy;

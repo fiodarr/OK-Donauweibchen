@@ -2,6 +2,10 @@
 using FMODUnity;
 using UnityEngine;
 
+//TODO: [TODO-3D-030] Update `Hook` override signature from `Vector2` to `Vector3` to match 3D `HookableObjectBase` / `IHookable`.
+// Why: `Vector2` parameters are part of the 2D `IHookable` contract being migrated to 3D `Vector3`; `Planks.prefab` also requires 3D `Collider` and 3D mesh break visuals.
+// Approach: Change signature to `Hook(Vector3 origin, Vector3 direction, float offset, float pullSpeed)` and disable 3D blocking `Collider` when broken.
+// Dependencies: HookableObjectBase, IHookable, Planks.prefab.
 public class Planks: HookableObjectBase, IPopupCancelObject
 {
     public event Action CancelPopup;

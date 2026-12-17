@@ -2,6 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+//TODO: [TODO-3D-006] Adapt `ShockwaveHitbox` expansion geometry and wall-occlusion linecast from 2D XY to 3D XZ physics.
+// Why: `Expand()` scales `localScale` as `(diameter, diameter, 1f)` (a vertical XY disc instead of a horizontal 3D ground ring/cylinder),
+// while `OnTriggerStay2D` and `Physics2D.Linecast` only operate on 2D colliders in the XY plane.
+// Approach: Update `BeginAttack` to `Vector3`, scale the expanding 3D trigger collider (e.g., cylinder/sphere/capsule on XZ) as
+// `new Vector3(diameter, fixedWaveHeight, diameter)`, migrate `OnTriggerStay2D(Collider2D)` to `OnTriggerStay(Collider)`, and use
+// `Physics.Linecast(origin, targetPoint, obstacleLayer)` elevated slightly above floor height (`+0.3f * Vector3.up`) so floor meshes
+// do not falsely occlude the shockwave.
+// Dependencies: Hitbox, Crab.StartShockwave, Crab.prefab, Layers.Walls.
 public class ShockwaveHitbox : Hitbox
 {
     [Header("Wall Detection")]

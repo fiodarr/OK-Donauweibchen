@@ -5,6 +5,16 @@ using FMODUnity;
 using UnityEngine;
 using Random = UnityEngine.Random;
 using UnityEngine.Events;
+//TODO: [TODO-3D-035] Migrate `Crab` boss AI detection, obstacle-avoidance casts, jump/chase movement, facing orientation, and back-angle checks from 2D XY to 3D XZ.
+// Why: `Physics2D.OverlapCircle` and the five `Physics2D.CircleCast` obstacle-avoidance queries in `GetMovementDirection` (+ gizmos) only detect 2D colliders;
+// `CharacterSorting` X-flipping and 4-quadrant `(Mathf.Sign(x), Mathf.Sign(y))` `DirY` quantization are designed for 2D diagonal sprites rather than a 3D boss rig;
+// `hookPointInitialX`/`hookPointInitialY` omit `localPosition.z`; and `MoveTowardsTarget`/`JumpAttack` overwrite velocity in 2D XY without vertical 3D jump arc or gravity preservation.
+// Approach: Remove `CharacterSorting`, cache full `Vector3 hookPointInitialLocalPos`, replace `Physics2D.OverlapCircle` with `Physics.OverlapSphere`, and replace
+// `Physics2D.CircleCast` + 2D `RotateDirection` with horizontal 3D `Physics.SphereCast` elevated slightly above floor height + `Quaternion.AngleAxis(angle, Vector3.up)`
+// (preserving exact boss steering without rewriting AI, or optionally adopt `NavMeshAgent`); smoothly rotate the 3D Crab around Y (`transform.forward`) and test
+// `IsPointBehind(Vector3 point)` via `Vector3.Dot(transform.forward, toPointXZ) < 0f`; migrate `JumpAttack`/`MoveTowardsTarget` and `OnTakeDamage` to 3D `Vector3` XZ
+// (adding an optional vertical Y arc during jumps); and preserve all `CrabAnimationEvents` callbacks on the 3D animation clips.
+// Dependencies: BaseEnemy, CrabHookPoint, CrabAnimationEvents, ShockwaveHitbox, Crab.prefab, Layers.Walls.
 public class Crab : BaseEnemy
 {
     [Header("Detection")]

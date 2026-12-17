@@ -23,6 +23,14 @@ public class PlayerInputHandler : MonoBehaviour
 
     private Vector2 lastLookDirection;
     
+    //TODO: [TODO-3D-009] Convert `AimDirection` and `LookDirection` from 2D screen-space vectors to 3D world-space XZ ground directions (`Vector3`).
+    // Why: Subtracting `Camera.main.WorldToScreenPoint(transform.position)` from `MousePosition` in 2D screen pixels does not map 1:1
+    // to 3D world XZ directions under an angled or perspective 3D camera (due to perspective foreshortening and camera yaw), and raw
+    // gamepad stick `(x, y)` must also be rotated by the camera's horizontal yaw to match camera-relative movement in `PlayerController`.
+    // Approach: For `KeyboardMouse`, cast `Camera.main.ScreenPointToRay(MousePosition)` against a horizontal mathematical plane at player
+    // pivot height (`new Plane(Vector3.up, transform.position)`) or 3D ground raycast and take `(hitPoint - transform.position)` flattened
+    // to XZ (`y = 0`). For `Controller`/`XboxController`, map stick `(x, y)` onto `camRightXZ * stick.x + camForwardXZ * stick.y`.
+    // Dependencies: PlayerCombat, PlayerController, UtilityItem, FishingRodAimEffect, Main Camera.
     public Vector2 AimDirection 
     {
         get

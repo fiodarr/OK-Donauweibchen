@@ -1,5 +1,12 @@
 ﻿using FMODUnity;
 using UnityEngine;
+//TODO: [TODO-3D-036] Replace 2D directional armor `SpriteRenderer` swapping (`normalSouth`/`normalNorth`/`brokenSouth`/`brokenNorth`, `sortingOrder`)
+// and negative X-scale hint flipping with 3D back-mounted armor mesh states and `Vector3` hook coordinates.
+// Why: In 2D, the crab's back armor had to swap North/South sprites and `sortingOrder` (2 vs 4) whenever the sprite faced up or down, and counter-flip
+// `hookableHint.localScale.x`. In 3D, a back-mounted armor mesh parented to the Crab's 3D skeleton rotates naturally in world space and is occluded by the Z-buffer.
+// Approach: Parent a 3D armor sub-mesh + 3D hookable trigger `Collider` to the Crab's back bone/socket, toggle intact vs cracked/vulnerable 3D mesh or material
+// based solely on `crab.IsHookable`, billboard `hookableHint` toward the 3D camera, and update `Hook` / `IsPointBehind` calls to `Vector3`.
+// Dependencies: Crab, HookableObjectBase, HookableHint.prefab, Crab.prefab.
 public class CrabHookPoint: HookableObjectBase
 {
     [SerializeField] private Crab crab;

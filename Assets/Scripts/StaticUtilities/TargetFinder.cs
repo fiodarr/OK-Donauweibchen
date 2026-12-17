@@ -1,5 +1,13 @@
 ﻿using UnityEngine;
 
+//TODO: [TODO-3D-002] Migrate all spatial target-acquisition queries from 2D XY physics (`Physics2D.OverlapCircleAll`,
+// `Collider2D`, `Vector2`) to 3D physics (`Physics.OverlapSphere` / `OverlapSphereNonAlloc`, `Collider`, `Vector3`).
+// Why: `Physics2D.OverlapCircleAll` cannot detect 3D `Collider` components, and casting target positions to `Vector2` projects
+// coordinates onto the XY plane while discarding the 3D Z depth axis (which is part of the horizontal XZ ground plane in 3D).
+// Approach: Accept `Vector3 origin` and `Vector3 forwardDirection`, query 3D colliders via `Physics.OverlapSphere` (resolving
+// components with `GetComponentInParent<T>()` for multi-collider 3D rigs), and flatten target offset vectors onto the horizontal
+// XZ plane (`delta.y = 0f`) before computing `Vector3.Dot`, `Vector3.Angle`, and `sqrMagnitude` for melee autolock.
+// Dependencies: PlayerCombat.PerformAttack, BaseEnemy (`pivot` / `GetPosition`), 3D enemy colliders.
 public static class TargetFinder
 {
     public static T FindClosestInCircleByDistance<T>(Vector2 origin,

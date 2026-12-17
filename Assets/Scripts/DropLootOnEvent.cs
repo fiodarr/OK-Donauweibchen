@@ -52,6 +52,10 @@ public class DropLootOnEvent : MonoBehaviour
                     RandomOffset
                 );
 
+                //TODO: [TODO-3D-029] Scatter dropped loot on the horizontal 3D XZ ground plane (`spawnPosition.z`) instead of vertical Y (`spawnPosition.y`).
+                // Why: Offsetting `spawnPosition.y` in 3D spawns loot floating in mid-air or buried beneath the floor collider rather than spread across the ground.
+                // Approach: Replace `spawnPosition.y += Random.Range(...)` with `spawnPosition.z += Random.Range(-RandomOffset, RandomOffset)` (keeping Y at ground/spawn height).
+                // Dependencies: BasePearl, Pearl.prefab, enemy `EntityStatus.OnDeath` events.
                 spawnPosition.y += Random.Range(
                     -RandomOffset,
                     RandomOffset

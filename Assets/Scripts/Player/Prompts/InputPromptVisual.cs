@@ -51,6 +51,13 @@ public class InputPromptVisual: MonoBehaviour
         visuals.SetActive(false);
     }
     
+    //TODO: [TODO-3D-063] Replace 2D parent X-scale counter-flipping (`UpdateFlip`) with 3D camera billboarding in `LateUpdate`.
+    // Why: `UpdateFlip()` counteracts negative `parent.localScale.x` used to mirror 2D enemy sprites. In 3D, enemies rotate 360 degrees around the Y axis
+    // instead of flipping X scale, and an angled 3D camera views un-billboarded world-space prompt canvases (`KickPromptCanvas`, `InteractPromptCanvas`)
+    // skewed or backwards whenever the parent rotates.
+    // Approach: Remove negative-scale flipping once `CharacterSorting` is retired, and orient the world-space prompt toward the active 3D camera in `LateUpdate()`
+    // (`transform.rotation = Camera.main.transform.rotation`) while removing 2D `worldui` SortingLayer reliance in favor of depth-tested or overlay UI material.
+    // Dependencies: BaseEnemy, InteractiveBase, RestSpot, KickPromptCanvas.prefab, InteractPromptCanvas.prefab, Main Camera.
     private void UpdateFlip()
     {
         bool shouldFlip = false;

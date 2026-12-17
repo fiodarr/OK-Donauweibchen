@@ -1,5 +1,12 @@
 using UnityEngine;
 
+//TODO: [TODO-3D-005] Migrate `PermanentHitbox` from `Rigidbody2D`, `Vector2`, and `OnTriggerStay2D(Collider2D)` to 3D `Rigidbody`,
+// `Vector3`, and `OnTriggerStay(Collider)`.
+// Why: 3D projectiles use 3D `Rigidbody` and `Collider` components, so `GetComponentInParent<Rigidbody2D>()` returns null,
+// `OnTriggerStay2D` never fires against 3D targets or walls, and `Vector2` velocity/position tracking strips the Z axis.
+// Approach: Cache a 3D `Rigidbody`, track `Vector3 direction` and `Vector3 lastPosition` in `FixedUpdate`, handle collisions in
+// `OnTriggerStay(Collider)`, and ensure `destroyOnWallHit` tests `Layers.Walls` while walkable 3D floors use a separate `Ground` layer.
+// Dependencies: Hitbox, Hitable, ProjectileMovement, Shrimp, Bubble.prefab, Layers.
 public class PermanentHitbox : Hitbox
 {
     [Header("Damage")]

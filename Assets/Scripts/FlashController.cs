@@ -1,6 +1,12 @@
 using System.Collections;
 using UnityEngine;
 
+//TODO: [TODO-3D-043] Generalize `FlashController` from a single 2D `SpriteRenderer` to an array of 3D `Renderer` components (`MeshRenderer` / `SkinnedMeshRenderer`).
+// Why: `GetComponentInChildren<SpriteRenderer>()` returns null on 3D models (causing `NullReferenceException` in `SetFlash`), and 3D characters/props frequently
+// consist of multiple child `MeshRenderer` or `SkinnedMeshRenderer` sub-meshes. Moreover, `Flashing.shadergraph` (`SpritesFlashy.mat`) currently targets URP 2D `Sprite Lit`.
+// Approach: Cache `Renderer[] renderers = GetComponentsInChildren<Renderer>()` in `Awake()` (filtering out `ParticleSystemRenderer` and `TrailRenderer`), loop over
+// all valid renderers when applying `MaterialPropertyBlock` `_FlashAmount`, and port `Flashing.shadergraph` from `UniversalSpriteLitSubTarget` to 3D `UniversalLitSubTarget`.
+// Dependencies: EntityStatus, ColumnsFlash, CuttableGrass, ChargingEnemy, Drowned, Flashing.shadergraph, SpritesFlashy.mat.
 public class FlashController : MonoBehaviour
 {
     private SpriteRenderer spriteRenderer;

@@ -12,6 +12,10 @@ public class PlayerInventory : MonoBehaviour
     [SerializeField] private float attractionRadius = 4f;
     [SerializeField] private float scanInterval = 0.1f;
 
+    //TODO: [TODO-3D-017] Replace `List<Collider2D>`, `ContactFilter2D`, and `Physics2D.OverlapCircle` in `DetectPearls()` with 3D `Physics.OverlapSphereNonAlloc`.
+    // Why: `Physics2D.OverlapCircle` and `ContactFilter2D` only scan 2D physics colliders and will never find 3D `BasePearl` pickups.
+    // Approach: Preallocate a `Collider[]` buffer and call `Physics.OverlapSphereNonAlloc(transform.position, attractionRadius, nearbyColliders, Layers.Pickup, QueryTriggerInteraction.Collide)`.
+    // Dependencies: BasePearl, Pearl.prefab, Layers.Pickup.
     private readonly List<Collider2D> nearbyColliders = new();
     private ContactFilter2D pearlFilter;
     private float scanTimer;

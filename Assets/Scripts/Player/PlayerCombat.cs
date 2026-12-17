@@ -4,6 +4,15 @@ using FMODUnity;
 using UnityEngine.Shaders;
 using UnityEngine.UI;
 
+//TODO: [TODO-3D-012] Migrate `PlayerCombat` from 2D physics/orientations (`Rigidbody2D`, `Physics2D.OverlapCircleAll`, `ForceMode2D`,
+// Z-axis `Euler(0, 0, angle)`, and 2D `DirX`/`DirY` sprite blend parameters) to 3D XZ combat physics and Y-axis character/hitbox rotation.
+// Why: `Physics2D.OverlapCircleAll` in `UpdateNearestEnemy()` will not detect 3D enemy colliders, `ForceMode2D.Impulse` in lunge/dash
+// requires `Rigidbody2D`, rotating `attack.hitbox` around Z tilts the hitbox vertically into the floor/air instead of sweeping horizontally
+// on the XZ plane, and 3D character models rotate in world yaw rather than selecting 4-quadrant 2D sprite clips via `DirX`/`DirY`.
+// Approach: Use 3D `Rigidbody` (`ForceMode.Impulse`) for attack lunges and dashes along `Vector3 currentDirection` (XZ plane), query nearby
+// enemies with `Physics.OverlapSphere`, orient `attack.hitbox.transform.rotation = Quaternion.LookRotation(currentDirection, Vector3.up)`,
+// and rotate the 3D player visual/root toward `currentDirection` / `AimDirection` during attacks, dashes, and fishing-rod aiming.
+// Dependencies: PlayerController, PlayerInputHandler, TargetFinder, Hitbox, AttackData, BaseEnemy, Player.prefab, KnifeWeapon.prefab, Kick.prefab.
 public class PlayerCombat : MonoBehaviour
 {
     private enum CombatState

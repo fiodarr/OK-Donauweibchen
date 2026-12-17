@@ -3,6 +3,17 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
+//TODO: [TODO-3D-025] Redesign or adapt `FishingRodAimEffect` wall-occlusion raycasting and screen projection for 3D perspective/angled rendering.
+// Why: Current implementation relies on four 2D-only assumptions: (1) `Physics2D.OverlapCircleNonAlloc` and `Physics2D.Raycast` rotated around Z
+// (`Quaternion.Euler(0, 0, angle)`) in the XY plane; (2) casting wall colliders to `PolygonCollider2D` (`polygon.GetPath`) for corner rays;
+// (3) `(Vector2)` position casts that strip world `.z` before `WorldToScreenPoint`; and (4) `Screen.height / (2f * gameplayCamera.orthographicSize)`
+// to pass a uniform circular pixel radius (`_RangePixels`) to the UI shader — which fails under an angled or perspective 3D camera where
+// `orthographicSize` is unused and a ground-plane cone projects to a foreshortened ellipse on screen.
+// Approach: Preferred 3D URP approach: cast horizontal 3D `Physics.Raycast` fan rays around `Vector3.up` on the XZ plane at hook height against
+// `wallLayer` (`Layers.Walls`) and either render a world-space ground cone mesh / URP `DecalProjector` / depth-reconstructed world-XZ full-screen
+// cone shader. Minimal-change UI alternative: cast 3D XZ rays keeping full `Vector3` endpoints for `WorldToScreenPoint` (replacing `PolygonCollider2D`
+// vertex checks with `BoxCollider` XZ bounds corners or higher `rayCount`) and let the rasterized 3D-projected polygon define range & cone bounds.
+// Dependencies: NewUnlitUniversalRFishingRodAimOverlay.shader (TODO-3D-026), PlayerInputHandler, PlayerCombat, Main Camera, Assets/Settings/3D.asset.
 public class FishingRodAimEffect : MonoBehaviour
 {
     [Header("References")]

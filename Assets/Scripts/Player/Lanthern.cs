@@ -13,6 +13,12 @@ public class Lantern : MonoBehaviour
     [SerializeField] private float healStartDelay = 0.3f;
     [SerializeField] private float healEndDelay = 0.5f;
 
+    //TODO: [TODO-3D-019] Replace URP 2D `Light2D` (`lanternLight` and `globalLight`) with 3D `UnityEngine.Light` and 3D ambient/directional lighting controls.
+    // Why: `Light2D` only functions under URP's `Renderer2DData` pipeline and produces zero illumination on 3D meshes under `UniversalRendererData` (`3D_Renderer.asset`).
+    // Approach: Change `lanternLight` to a 3D Point `Light` attached to the 3D lantern model (with range, shadows, and intensity recalibrated for 3D linear lighting),
+    // and replace `globalLight` (currently a `Global Light 2D` child on `Player.prefab`) with a reference to the scene's 3D `Directional Light` and/or
+    // `RenderSettings.ambientIntensity` / URP Volume post-exposure so health-based world dimming is preserved in 3D.
+    // Dependencies: Player.prefab, PickUpLantern.prefab, Sprite Light 2D.controller, Assets/Settings/3D.asset, Assets/Settings/3D_Renderer.asset.
     [Header("Light")]
     [SerializeField] private Light2D lanternLight;
     [SerializeField] private Light2D globalLight;

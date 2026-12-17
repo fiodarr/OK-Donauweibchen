@@ -6,6 +6,13 @@ using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 
+//TODO: [TODO-3D-037] Migrate `Drowned` player detection, lurching movement, directional animation parameters, and combat overrides from 2D XY to 3D XZ.
+// Why: `Physics2D.OverlapCircle` and `Vector2.Distance` only operate in 2D XY, assigning `Vector2` to `Rb.linearVelocity` discards Z movement and overwrites
+// 3D vertical gravity velocity, and 4-quadrant `MoveX`/`MoveY` sprite blend trees are unnecessary when a 3D character mesh rotates around Y to face its target.
+// Approach: Use `Physics.OverlapSphere` and `Vector3.Distance`, compute horizontal XZ `Vector3 direction`, assign `new Vector3(dir.x * moveSpeed, Rb.linearVelocity.y, dir.z * moveSpeed)`
+// while preserving vertical gravity, rotate the 3D Drowned rig around Y (`Quaternion.LookRotation(dir, Vector3.up)`), update `OnTakeDamage` and `Hook` to `Vector3`,
+// and ensure 3D walk/attack/recovery clips retain critical animation events (`AllowMove`, `ForbidMove`, `ActivateHitbox`, `DeActivateHitbox`, `GetStuck`, `RecoveryEnd`).
+// Dependencies: BaseEnemy, FlashController, Hitbox, Drowned.prefab.
 public class Drowned : BaseEnemy
 {
     [Header("Detection")]

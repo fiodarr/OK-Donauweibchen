@@ -1,5 +1,10 @@
 using UnityEngine;
 
+//TODO: [TODO-3D-016] Migrate `PlayerInteractor` from `Physics2D.OverlapCircle` (`Collider2D`) and `Vector2.Distance` to 3D `Physics.OverlapSphere` and `Vector3.Distance`.
+// Why: `Physics2D.OverlapCircle` cannot detect 3D `Collider` components on interactables or rest spots, and `Vector2.Distance` ignores the Z axis on the 3D ground plane.
+// Approach: Query nearby 3D colliders via `Physics.OverlapSphereNonAlloc(transform.position, detectionRadius, buffer, Layers.Interactables | Layers.RestSpots, QueryTriggerInteraction.Collide)`,
+// select the closest `InteractiveBase` (resolving via `GetComponentInParent<InteractiveBase>()`), and compute proximity with `Vector3.Distance`.
+// Dependencies: InteractiveBase, RestSpot, JumpOffObject, PickUpFishingRod, PickUpLantern, RestSpot.prefab, interactive prefabs.
 public class PlayerInteractor : MonoBehaviour
 {
     [SerializeField] private PlayerComponents playerComponents;

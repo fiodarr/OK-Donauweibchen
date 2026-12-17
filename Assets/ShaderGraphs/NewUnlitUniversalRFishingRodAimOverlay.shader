@@ -1,3 +1,9 @@
+//TODO: [TODO-3D-026] Adapt or replace screen-space 2D circular cone math (`_RangePixels`, `_AimDirection`, `distanceFromPlayer`) for 3D camera perspective.
+// Why: Computing cone angle and range purely in 2D screen pixels assumes a top-down orthographic camera where a world-space circle projects to a
+// uniform screen-space circle. Under an angled 3D perspective camera, a horizontal XZ cone on the ground foreshortens into an ellipse and varies with depth.
+// Approach: Either reconstruct 3D world-space ground/depth position from `_CameraDepthTexture` (with `m_RequireDepthTexture: 1` on `3D.asset`) to evaluate
+// cone angle and `coneRange` in world XZ space, replace with a 3D world-space mesh/URP Decal cone, or rely directly on the 3D-projected `_VisibilityMask`.
+// Dependencies: FishingRodAimEffect.cs (TODO-3D-025), FishingRodAimMaterial.mat, Assets/Settings/3D.asset.
 Shader "Custom/NewUnlitUniversalRFishingRodAimOverlay"
 {
     Properties

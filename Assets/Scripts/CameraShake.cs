@@ -1,6 +1,12 @@
 using System.Collections;
 using UnityEngine;
 
+//TODO: [TODO-3D-008] Adapt `CameraShake` from world-XY additive translation (`new Vector3(x, y, 0f)`) to camera-local 3D space.
+// Why: Adding `(x, y, 0)` directly to `transform.position` shakes strictly in world XY (ignoring camera pitch/yaw in 3D) and
+// permanently mutates `transform.position` each frame instead of applying a zero-sum local offset around the camera rig.
+// Approach: Apply shake along the camera's local view plane (`transform.right * x + transform.up * y`, or via a child camera pivot's
+// `localPosition` reset cleanly before/after rendering, or Cinemachine Impulse) so shake looks uniform at any 3D camera angle.
+// Dependencies: CameraController, Main Camera hierarchy in 3D scenes.
 public class CameraShake : MonoBehaviour
 {
     public static CameraShake Instance { get; private set; }

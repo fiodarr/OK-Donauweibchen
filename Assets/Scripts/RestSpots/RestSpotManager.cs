@@ -138,6 +138,12 @@ public class RestSpotManager : MonoBehaviour
         }
     }
 
+    //TODO: [TODO-3D-047] Fix `RespawnPlayer()` 3D spawn offset (`+ Vector3.up`) and pass full `Vector3` coordinates to `CameraController.SetPosition`.
+    // Why: In 2D XY, `lastRestSpot.transform.position + Vector3.up` spawned the player 1 unit "north" beside the rest spot; in 3D, `Vector3.up` is vertical
+    // elevation (+Y), dropping the player in mid-air directly onto the 3D rest spot collider! Additionally, `CameraController.SetPosition` currently takes `Vector2`, discarding `.z`.
+    // Approach: Add a dedicated `Transform spawnPoint` on `RestSpot` (or offset horizontally on the XZ plane, e.g., `lastRestSpot.transform.position + lastRestSpot.transform.forward * 1.5f`),
+    // zero out any residual 3D `Rigidbody` velocity on respawn, and pass the full `Vector3` spawn position to `CameraController.SetPosition(Vector3)`.
+    // Dependencies: RestSpot, RestSpot.prefab, CameraController (TODO-3D-007), PlayerController.
     public void RespawnPlayer()
     {
         if (lastRestSpot == null)

@@ -2,6 +2,12 @@
 using TMPro;
 using UnityEngine;
 
+//TODO: [TODO-3D-064] Migrate `UpgradeMenu` from XY-aligned World-Space 3D `TextMeshPro` (`MeshRenderer` using 2D `worldui` SortingLayer) to `TMP_Text` / Screen-Space UI (or billboarded 3D World-Space UI).
+// Why: `UpgradeMenu.prefab` is a World-Space Canvas (`m_RenderMode: 2`) combining UI `Image` boxes with world-space 3D `TMPro.TextMeshPro` meshes oriented in the 2D XY plane
+// and sorted via 2D `SortingLayer` `worldui`. Under an angled 3D perspective camera and 3D Z-buffer geometry, this menu appears tilted/foreshortened and clips into nearby 3D walls or rest-spot props.
+// Approach: Change `TextMeshPro` field types (`feedbackText`, `nameAndPriceText`, `numberOfUpgradePointsText`) to `TMP_Text` (`TextMeshProUGUI`) and convert `UpgradeMenu` into
+// a Screen-Space UI overlay panel (consistent with `PowerupMenu` and `DialogueObject`), or billboard the World-Space Canvas toward `Camera.main` with overlay ZTest.
+// Dependencies: DescriptionBox (TODO-3D-065), RestSpot, RestSpotManager, UpgradeMenu.prefab.
 public class UpgradeMenu: MonoBehaviour
 {
     [SerializeField] private Upgrade[] upgradesList;

@@ -6,6 +6,15 @@ using FMODUnity;
 using FMOD.Studio;
 using UnityEngine;
 
+//TODO: [TODO-3D-034] Migrate `ChargingEnemy` detection, line-of-sight, sinusoidal charge movement, wall-stun collision, and facing rotation from 2D XY to 3D XZ.
+// Why: `Physics2D.OverlapCircle` and `Physics2D.Linecast` miss 3D player/wall colliders; 2D `Vector2` movement and `new Vector2(-direction.y, direction.x)`
+// swim in the vertical XY plane instead of across the 3D XZ ground plane; `OnCollisionStay2D` never triggers on 3D walls; `CharacterSorting` negative X-scale
+// flipping inverts 3D mesh normals; and `RotateBubbles` uses Z-axis `Euler(0, 0, angle)` instead of 3D orientation.
+// Approach: Remove `CharacterSorting`, detect the player with `Physics.OverlapSphere` and elevated `Physics.Linecast(..., Layers.Walls)`, compute retreat and
+// `Plunge(Vector3 targetPosition)` motion on the XZ plane with `Vector3 perpendicular = Vector3.Cross(Vector3.up, directionXZ)` via 3D `Rb.MovePosition`,
+// detect wall stuns in `OnCollisionStay(Collision)` against `Layers.Walls`, rotate the 3D mesh smoothly around Y (`Quaternion.LookRotation(directionXZ, Vector3.up)`),
+// orient `bubbles` in 3D, update `OnTakeDamage`/`Hook` signatures to `Vector3`, and preserve the `WindUpEnded` animation event on 3D wind-up clips.
+// Dependencies: BaseEnemy, Bass, BassScripted, FlashController, Layers, Bass.prefab.
 public class ChargingEnemy : BaseEnemy
 {
     [Header("Detection")]

@@ -2,6 +2,13 @@ using FMODUnity;
 using System.Collections;
 using UnityEngine;
 
+//TODO: [TODO-3D-038] Migrate `Shrimp` ranged detection, target-facing rotation, projectile spawn orientation, and `OnTakeDamage` from 2D XY to 3D XZ.
+// Why: `Physics2D.OverlapCircle` and `Vector2.Distance` miss 3D player colliders and Z depth, and `Shoot()` computes a 2D XY `shootDirection` rotated around Z
+// (`Quaternion.Euler(0f, 0f, angle)`), which launches projectiles in the vertical XY plane instead of toward the player in 3D space.
+// Approach: Replace `Physics2D.OverlapCircle` with `Physics.OverlapSphere` and `Vector2.Distance` with `Vector3.Distance`, rotate the 3D Shrimp model around Y
+// toward `target`, orient spawned projectiles in `Shoot()` with `Quaternion.LookRotation(shootDirection3D, Vector3.up)` (aimed at player chest/pivot height),
+// and update `OnTakeDamage` signature to `Vector3`.
+// Dependencies: BaseEnemy, ProjectileMovement (TODO-3D-039), PermanentHitbox (TODO-3D-005), Shimp.prefab, Bubble.prefab.
 public class Shrimp : BaseEnemy
 {
     private static readonly int Dead = Animator.StringToHash("IsDead");

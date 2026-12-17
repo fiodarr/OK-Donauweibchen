@@ -8,6 +8,17 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
+//TODO: [TODO-3D-033] Migrate `BaseEnemy` from 2D physics/rendering (`Rigidbody2D`, `Collider2D[]`, `OnCollisionStay2D`, `ForceMode2D`,
+// `SpriteRenderer` alpha fade, `ShadowCaster2D`, and `Vector2` positions/directions) to 3D physics and 3D `Renderer` visuals.
+// Why: `Rigidbody2D`, `Collider2D[]`, `ForceMode2D.Impulse`, and `OnCollisionStay2D` (used for ping-pong wall/enemy ricochet damage) cannot
+// interact with 3D level or player colliders; `PullTowards` uses `Vector2.Lerp`, which snaps `transform.position.z` to `0f` when hooked;
+// and `SpriteRenderer`/`ShadowCaster2D` do not exist on 3D `MeshRenderer`/`SkinnedMeshRenderer` enemy rigs.
+// Approach: Replace `Rigidbody2D` with 3D `Rigidbody` (freeze X/Z rotation, replace `Rb.simulated = true` with `Rb.isKinematic = false` / `detectCollisions = true`),
+// replace `Collider2D[] hurtbox` with 3D `Collider[]`, migrate `OnTakeDamage`/`ApplyKnockback`/`Hook`/`PullTowards`/`GetPosition`/`TryDrawKickTrajectory`
+// to `Vector3` (keeping knockback and pulls on the XZ plane while preserving ground Y), handle ping-pong impacts in `OnCollisionStay(Collision)`
+// against `Layers.Walls` (requiring walkable floors to use a separate `Ground` layer!), and replace `SpriteRenderer`/`ShadowCaster2D` death fade
+// with 3D `Renderer.shadowCastingMode` and material alpha/dither/dissolve via `MaterialPropertyBlock`.
+// Dependencies: Hitable, IHookable, KickTrajectoryVisual, InputPromptVisual, Layers, ChargingEnemy, Crab, Drowned, Shrimp, enemy prefabs.
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(EntityStatus))]
 public class BaseEnemy : Hitable, IHookable, IIntensityEmitter

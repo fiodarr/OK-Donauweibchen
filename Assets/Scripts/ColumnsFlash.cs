@@ -3,6 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
+//TODO: [TODO-3D-044] Replace URP 2D `Light2D` sources (`List<Light2D> lights`) with 3D `UnityEngine.Light` components for 3D arena column flashes.
+// Why: `Light2D` (`UnityEngine.Rendering.Universal.Light2D`) is ignored by URP's 3D `UniversalRendererData` (`3D_Renderer.asset`) and will not illuminate
+// 3D column models (`Assets/3DModels/Column1.fbx`) or surrounding 3D arena surfaces.
+// Approach: Change `List<Light2D>` to `List<Light>` (using 3D Point or Spot lights positioned on each 3D column), recalibrate `peakLightIntensity` and light
+// attenuation range for 3D linear lighting units, and pair with the 3D-migrated `FlashController` (`TODO-3D-043`) for emissive `_FlashAmount` pulsing on column meshes.
+// Dependencies: FlashController (TODO-3D-043), Assets/3DModels/Column1.fbx, Assets/Settings/3D_Renderer.asset.
 public class ColumnsFlash : MonoBehaviour
 {
     [SerializeField] private List<FlashController> columns = new List<FlashController>();

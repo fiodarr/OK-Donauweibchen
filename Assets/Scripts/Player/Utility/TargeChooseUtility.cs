@@ -1,6 +1,14 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
+//TODO: [TODO-3D-024] Migrate `TargetChooseUtility` from 2D trigger callbacks and line-of-sight raycasts (`OnTriggerEnter2D`/`Exit2D`,
+// `Physics2D.Raycast`, `Vector2`) to 3D physics (`OnTriggerEnter`/`Exit`, `Physics.Raycast`, `Vector3`).
+// Why: `OnTriggerEnter2D`/`OnTriggerExit2D` will not detect 3D hookable colliders entering the aiming cone, `Vector2.Distance` ignores Z,
+// and `Physics2D.Raycast` will not detect 3D wall obstacles.
+// Approach: Replace the 2D polygon trigger colliders on `UtilityItem.prefab` (`DefaultTrigger`, `SmartTrigger`) with 3D convex wedge/cone
+// `MeshCollider` triggers, use `OnTriggerEnter(Collider)` / `OnTriggerExit(Collider)` (resolving `GetComponentInParent<IHookable>()`), and
+// cast `Physics.Raycast` between elevated 3D pivot positions against `Layers.Walls` so 3D floor colliders do not block hook line-of-sight.
+// Dependencies: IHookable, UtilityItem, Layers.Walls, UtilityItem.prefab.
 public class TargetChooseUtility : MonoBehaviour
 {
     private HashSet<IHookable> hookables = new HashSet<IHookable>();

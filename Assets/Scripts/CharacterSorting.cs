@@ -1,6 +1,14 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 
+//TODO: [TODO-3D-041] Retire and remove `CharacterSorting` once characters, enemies, projectiles, and walls are converted to 3D meshes.
+// Why: Every responsibility of this class is a 2D depth/facing illusion that conflicts with 3D rendering: (1) `SortingGroup` Y-order sorting and
+// `"AboveWalls"`/`"BehindWalls"` `OnTriggerEnter2D`/`Exit2D` sorting-layer swaps are superseded by the hardware 3D Z-buffer; (2) `StairZone` fake
+// perspective character scaling (`UpdateScale`) is replaced by real 3D Y elevation and perspective camera projection; and (3) flipping `visualRoot.localScale.x`
+// negative (`SetFacingDirection`) inverts 3D mesh triangle winding/normals and mirrors asymmetric 3D character rigs.
+// Approach: Remove `CharacterSorting` and `SortingGroup` from `Player.prefab`, `Bass.prefab`, `Crab.prefab`, `Drowned.prefab`, `Shimp.prefab`, and `Bubble.prefab`,
+// remove `"SortingWalls"` 2D triggers from level scenes, and handle character facing via Y-axis 3D rotation in `PlayerController` and enemy scripts.
+// Dependencies: StairZone (TODO-3D-042), PlayerController, ChargingEnemy, Crab, TagManager (`SortingWalls` layer).
 public class CharacterSorting : MonoBehaviour
 {
     public SortingGroup sortingGroup;

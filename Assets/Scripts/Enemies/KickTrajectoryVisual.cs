@@ -1,5 +1,12 @@
 ﻿using UnityEngine;
 
+//TODO: [TODO-3D-040] Migrate `KickTrajectoryVisual` from 2D `SpriteRenderer` markers and `Physics2D.Raycast` to 3D XZ ground raycasting and 3D ground markers/line visuals.
+// Why: Beyond the existing disabled early-return bug (`offset by 90 fkng degree`), `Physics2D.Raycast` cannot detect 3D `obstacleLayers`, `Vector2` positions
+// strip world `.z` to `0f`, and upright 2D `SpriteRenderer` circles appear edge-on or clip into 3D ground meshes.
+// Approach: Change `Draw` signature to `Draw(Vector3 origin, Vector3 direction, float maxDistance)` on the horizontal XZ plane, cast `Physics.Raycast` slightly
+// above floor height against 3D `obstacleLayers` (`Layers.Walls | Layers.Enemy`), and render trajectory markers using ground-parallel 3D quads/meshes
+// (`Quaternion.Euler(90f, 0f, 0f)` lifted `+0.05f` above ground Y), URP `DecalProjector`s, or a flat 3D `LineRenderer`, then remove the `return;` guard.
+// Dependencies: BaseEnemy.TryDrawKickTrajectory, PlayerCombat.UpdateNearestEnemy, KickTrajectoryVisual.prefab, TrajectoryCircleVisual.prefab, TrajectoryImpactVisual.prefab.
 public class KickTrajectoryVisual : MonoBehaviour
 {
     [SerializeField] private SpriteRenderer circlePrefab;

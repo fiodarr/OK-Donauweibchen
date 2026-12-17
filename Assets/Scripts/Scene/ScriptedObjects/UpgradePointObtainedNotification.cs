@@ -3,6 +3,11 @@ using FMODUnity;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
+//TODO: [TODO-3D-046] Replace URP 2D `Light2D` (`[SerializeField] private Light2D light`) with a 3D `UnityEngine.Light` or screen-space UI glow effect.
+// Why: `Light2D` produces no lighting output under URP's 3D `UniversalRendererData` (`3D_Renderer.asset`).
+// Approach: If the upgrade notification remains a 3D world-space effect around the player/trigger, replace `Light2D` with a 3D Point `Light` (recalibrating peak
+// intensity for 3D linear lighting); if presented solely on the HUD Canvas, drive a UI `CanvasGroup` / `Image` glow instead of a scene light.
+// Dependencies: DialogueWithUpgradePointTrigger, Assets/Prefabs/Overlay/MusicChangeTrigger.prefab, Assets/Settings/3D_Renderer.asset.
 public class UpgradePointObtainedNotification: MonoBehaviour
 {
     [SerializeField] private Light2D light;

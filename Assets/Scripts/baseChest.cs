@@ -3,6 +3,12 @@ using FMODUnity;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
+//TODO: [TODO-3D-028] Update `Hook` override to `Vector3` and fix `SpawnLoot()` to scatter items on the 3D horizontal XZ plane instead of 2D XY.
+// Why: In `SpawnLoot()`, `(Vector2)transform.position + offset1` zeroes the spawned loot's Z coordinate (`z = 0f`) and randomizes Y (vertical height)
+// instead of Z, causing pearls to spawn at the wrong world depth and float/sink vertically.
+// Approach: Update `Hook(Vector3 origin, Vector3 direction, ...)` and compute `Vector3 offset = new Vector3(Random.Range(-0.3f, 0.3f), 0f, Random.Range(-0.3f, 0.3f))`
+// added to `transform.position` (optionally with upward pop impulse on 3D `Rigidbody` loot). Pair with 3D chest model, 3D `Collider`, and `SpawnLoot` animation event.
+// Dependencies: HookableObjectBase, IHookable, BasePearl, chest.prefab.
 public class baseChest : HookableObjectBase, IPopupCancelObject
 {
     public event Action CancelPopup;

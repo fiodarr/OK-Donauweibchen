@@ -1,5 +1,13 @@
 using UnityEngine;
 
+//TODO: [TODO-3D-020] Generalize `LanternPendulum` from a 1-axis 2D Z-rotation pendulum (`Vector2`, `acceleration.x`, `Euler(0, 0, angle)`)
+// to a 2-axis 3D spherical pendulum driven by 3D world acceleration (`Vector3`).
+// Why: Measuring only `Vector2` XY position ignores Z-axis movement on the 3D ground plane, using only `smoothedAcceleration.x` produces zero
+// swing when moving along Z, and rotating around local Z (`Euler(0, 0, angle)`) does not account for the 3D player character rotating around Y.
+// Approach: Track `Vector3` world position/velocity/acceleration of `pivot`, transform `smoothedAcceleration` into `pivot.parent`'s local space
+// (`InverseTransformDirection`), and run the spring-damper simulation on 2 tilt angles (pitch around local X from local Z acceleration, and roll
+// around local Z from local X acceleration), or use a 3D physics `ConfigurableJoint` with angular limits on the 3D lantern prop.
+// Dependencies: PlayerController, Lantern, Player.prefab.
 public class LanternPendulum : MonoBehaviour
 {
     [Header("References")]

@@ -1,6 +1,12 @@
 using System.Collections;
 using UnityEngine;
 
+//TODO: [TODO-3D-018] Migrate `BasePearl` pickup collider and magnetic attraction math from `Collider2D`/`Vector2` to 3D `Collider`/`Vector3`.
+// Why: `TryGetComponent(out Collider2D)` misses 3D colliders, `Vector2.Distance` ignores Z depth, and `transform.position = Vector2.MoveTowards(...)`
+// implicitly converts `Vector2` back to `Vector3` with `z = 0f`, snapping pearls to world Z=0 on the first attraction frame!
+// Approach: Disable 3D `Collider` (and optional 3D `Rigidbody` gravity if dropped physically) on attraction start, and use `Vector3.Distance`
+// and `Vector3.MoveTowards` toward the player's 3D chest/pivot position.
+// Dependencies: PlayerInventory, baseChest.SpawnLoot, DropLootOnEvent.SpawnLoot, Pearl.prefab.
 public class BasePearl : MonoBehaviour
 {
     [SerializeField] private int value = 1;
