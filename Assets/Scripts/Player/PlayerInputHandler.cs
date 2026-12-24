@@ -5,6 +5,8 @@ using UnityEngine.SceneManagement;
 
 public class PlayerInputHandler : MonoBehaviour
 {
+    Camera camera;
+    
     public enum ControlScheme
     {
         KeyboardMouse,
@@ -21,7 +23,7 @@ public class PlayerInputHandler : MonoBehaviour
     public Vector2 MousePosition { get; private set; }
     public Vector2 RightStickInput { get; private set; }
 
-    private Vector2 lastLookDirection;
+    private Vector3 lastLookDirection;
     
     //TODO: [TODO-3D-009] Convert `AimDirection` and `LookDirection` from 2D screen-space vectors to 3D world-space XZ ground directions (`Vector3`).
     // Why: Subtracting `Camera.main.WorldToScreenPoint(transform.position)` from `MousePosition` in 2D screen pixels does not map 1:1
@@ -31,7 +33,7 @@ public class PlayerInputHandler : MonoBehaviour
     // pivot height (`new Plane(Vector3.up, transform.position)`) or 3D ground raycast and take `(hitPoint - transform.position)` flattened
     // to XZ (`y = 0`). For `Controller`/`XboxController`, map stick `(x, y)` onto `camRightXZ * stick.x + camForwardXZ * stick.y`.
     // Dependencies: PlayerCombat, PlayerController, UtilityItem, FishingRodAimEffect, Main Camera.
-    public Vector2 AimDirection 
+    public Vector3 AimDirection 
     {
         get
         {
@@ -46,35 +48,46 @@ public class PlayerInputHandler : MonoBehaviour
         }
     }
 
-    public Vector2 LookDirection
+    public Vector3 LookDirection
     {
         get
         {
-            Vector2 lookDirection = Vector2.zero;
+            Vector3 lookDirection = Vector3.zero;
+
+            if (!camera)
+            {
+                Debug.LogWarning("No camera assigned inside PlayerInputHandler while calling for LookDirection property");
+                return Vector3.zero;
+            }
             
             if (controlScheme == ControlScheme.KeyboardMouse)
             {
-                Vector2 playerScreenPosition = Camera.main.WorldToScreenPoint(transform.position);
+                Ray ray = camera.ScreenPointToRay(MousePosition);
+                
+                Plane groundPlane = new Plane(Vector3.up, transform.position);
 
-                lookDirection = (MousePosition - playerScreenPosition).normalized;
+                if (groundPlane.Raycast(ray, out float distance))
+                {
+                    Vector3 mouseWorldPosition = ray.GetPoint(distance);
+                    
+                    lookDirection = mouseWorldPosition - transform.position;
+                    
+                    lookDirection.y = 0;
+                    lookDirection.Normalize();
+                }
             }
 
             if (controlScheme == ControlScheme.Controller ||  controlScheme == ControlScheme.XboxController)
             {
-                Vector2 moveInput = MoveInput;
-                moveInput.Normalize();
-                lookDirection = moveInput;
+                lookDirection = GetCameraRelativeDirection(MoveInput);
             }
 
-            if (lookDirection != Vector2.zero)
+            if (lookDirection.sqrMagnitude > 0.0001f)
             {
                 lastLookDirection = lookDirection;
                 return lookDirection;
             }
-            else
-            {
-                return lastLookDirection;
-            }
+            return lastLookDirection;
         }
     }
 
@@ -126,6 +139,11 @@ public class PlayerInputHandler : MonoBehaviour
     {
         inputActions = new InputActions();
         controlScheme = ControlScheme.KeyboardMouse;
+    }
+
+    private void Start()
+    {
+        camera = Camera.main;
     }
 
     private void OnEnable()
@@ -346,5 +364,26 @@ public class PlayerInputHandler : MonoBehaviour
     public void CallUpdate()
     {
         Update();
+    }
+
+    private Vector3 GetCameraRelativeDirection(Vector2 input)
+    {
+        if (!camera)
+        {
+            Debug.LogWarning("No camera assigned inside PlayerInputHandler in GetCameraRelativeDirection method");
+            return Vector3.zero;
+        }
+
+        if (input.sqrMagnitude < 0.0001f)
+        {
+            return Vector3.zero;
+        }
+        
+        Vector3 cameraForward = Vector3.ProjectOnPlane(camera.transform.forward, Vector3.up);
+        Vector3 cameraRight = Vector3.ProjectOnPlane(camera.transform.right, Vector3.up);
+        
+        Vector3 direction = cameraRight * input.x + cameraForward * input.y;
+        
+        return direction;
     }
 }
