@@ -13,7 +13,7 @@ public abstract class Hitable : MonoBehaviour
     private float lastHitTime = -Mathf.Infinity;
     
 
-    public void TakeDamage(Vector2 damageDirection, DamageData[] damage, float knockback)
+    public void TakeDamage(Vector3 damageDirection, DamageData[] damage, float knockback)
     {
         if (Time.time < lastHitTime + iTime)
             return;
@@ -23,5 +23,5 @@ public abstract class Hitable : MonoBehaviour
         OnTakeDamage(damageDirection, damage, knockback);
     }
 
-    protected abstract void OnTakeDamage(Vector2 damageDirection, DamageData[] damage, float knockback);
+    protected abstract void OnTakeDamage(Vector3 damageDirection, DamageData[] damage, float knockback);
 }
