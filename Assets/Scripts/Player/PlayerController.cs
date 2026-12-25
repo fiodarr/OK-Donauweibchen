@@ -26,16 +26,17 @@ public class PlayerController : Hitable
     [SerializeField] private ParticleSystem walkingParticles;
     [SerializeField] private ParticleSystem damageParticles;
     [SerializeField] private Transform damPartPiv;
+    [SerializeField] private float modelRotationSpeed = 10f;
     private bool isMoving = false;
 
     [SerializeField] private float moveSpeed = 5f;
 
-    private Rigidbody2D rb;
+    private Rigidbody rb;
 
-    public Vector2 FacingDirection { get; private set; }
+    public Vector3 FacingDirection { get; private set; }
     public Action OnDamaged;
 
-    [SerializeField] private Collider2D solidCollider;
+    [SerializeField] private Collider solidCollider;
 
     //Cliff Jumping will be different in future
     [Header("Cliff Jump")]
@@ -49,8 +50,8 @@ public class PlayerController : Hitable
     private int originalLayer;
 
     private bool isPerformingCliffJump;
-    private Vector2 jumpStart;
-    private Vector2 jumpDestination;
+    private Vector3 jumpStart;
+    private Vector3 jumpDestination;
     private float jumpDuration;
     private float jumpElapsed;
     private Vector3 visualStartPosition;
@@ -59,15 +60,19 @@ public class PlayerController : Hitable
 
     private void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
+        rb = GetComponent<Rigidbody>();
         playerComponents = GetComponent<PlayerComponents>();
-        solidCollider.forceSendLayers -= Layers.Enemy;
+        //solidCollider.forceSendLayers -= Layers.Enemy;
+        
         originalLayer = gameObject.layer;
-
         mainCamera = Camera.main;
+
+        rb.constraints |= RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+
+        FacingDirection = Vector3.forward;
     }
 
-    private void Update()
+    private void Update()   
     {
         if (GameManager.Instance.CurrentState != GameState.Gameplay) return;
 
@@ -76,7 +81,8 @@ public class PlayerController : Hitable
 
     public void RefreshAimDirection()
     {
-        Vector2 direction = playerComponents.inputHandler.MoveInput;
+        Vector2 input = playerComponents.inputHandler.MoveInput;
+        Vector3 direction = GetCameraRelativeMovement(input);
 
         if (direction.sqrMagnitude > 0.001f)
         {
@@ -94,39 +100,44 @@ public class PlayerController : Hitable
 
         if (playerComponents.combat.LockMove || playerComponents.status.movementLocked)
         {
+            rb.linearVelocity = new Vector3
+            (
+                0f,
+                rb.linearVelocity.y,
+                0f
+            );
+
+            UpdateMovementAnimation(false);
+            
             return;
         }
 
-        Vector2 movement = playerComponents.inputHandler.MoveInput.normalized;
-        
-        Vector2 cameraForward = mainCamera.transform.forward;
-        Vector2 cameraRight = mainCamera.transform.right;
-
-        cameraForward.y = 0;
-        cameraForward.Normalize();
-        cameraRight.y = 0;
-        cameraRight.Normalize();
-        
-        movement = cameraForward * movement.x + cameraRight * movement.y;
+        Vector2 input = playerComponents.inputHandler.MoveInput;
+        Vector3 movement = GetCameraRelativeMovement(input);
         
         //Here I should calculate final velocity, but adjust its direction to be forward for camera for W,
         //opposite for that for S, right for D, and left for A. It should be affected only by horizontal axis of camera
         //and shouldn't affect movespeed
         
+        float speed = moveSpeed * (isOnStairs ? 0.7f : 1f);
         
+        rb.linearVelocity = new Vector3(movement.x * speed, rb.linearVelocity.y, movement.z * speed);
+        
+        bool moving = movement.sqrMagnitude > 0.001f;
 
-        rb.linearVelocity = movement * moveSpeed * (isOnStairs ? 0.7f : 1f);
-
-        if (movement.sqrMagnitude > 0.001f)
+        if (moving)
         {
-            if (stepsRoutine == null)
+            FacingDirection = movement.normalized;
+            
+            Quaternion targetRotation = Quaternion.LookRotation(FacingDirection,  Vector3.up);
+            
+            visualRoot.rotation = Quaternion.Slerp(visualRoot.rotation, targetRotation, Time.deltaTime * modelRotationSpeed);
+
+            if (stepsRoutine != null)
             {
                 stepsRoutine = StartCoroutine(Footsteps());
                 isMoving = true;
             }
-
-            animator.SetFloat("DirX", movement.x);
-            animator.SetFloat("DirY", movement.y);
         }
         else
         {
@@ -138,27 +149,17 @@ public class PlayerController : Hitable
                 stepsRoutine = null;
             }
         }
-
-        if (isMoving)
-        {
-            if (!walkingParticles.isEmitting)
-                walkingParticles.Play();
-        }
-        else
-        {
-            walkingParticles.Stop(false, ParticleSystemStopBehavior.StopEmitting);
-        }
-
-        animator.SetBool("IsMoving", isMoving);
+        
+        UpdateMovementAnimation(moving);
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Stairs"))
             isOnStairs = true;
     }
 
-    private void OnTriggerExit2D(Collider2D other)
+    private void OnTriggerExit(Collider other)
     {
         if (other.CompareTag("Stairs"))
             isOnStairs = false;
@@ -171,7 +172,7 @@ public class PlayerController : Hitable
     // via 3D `rb.MovePosition` (with `rb.isKinematic = true` or gravity suspended during jump, and `PlayerAirborne` exclusions configured in 3D `DynamicsManager`),
     // and update `OnTakeDamage` to `Vector3 damageDirection` using 3D `rb.AddForce(..., ForceMode.Impulse)`.
     // Dependencies: JumpOffObject, JumpOffCliff.prefab, Hitable, DynamicsManager.asset.
-    public bool TryStartCliffJump(Vector2 destination, float duration, AnimationCurve movementC, AnimationCurve heightC)
+    public bool TryStartCliffJump(Vector3 destination, float duration, AnimationCurve movementC, AnimationCurve heightC)
     {
         if (isPerformingCliffJump ||
             duration <= 0f ||
@@ -238,8 +239,11 @@ public class PlayerController : Hitable
         playerComponents.status.TakeDamage(damage);
         RuntimeManager.PlayOneShot(takeDamageSound);
         GamepadVibration.Instance.Vibrate(2, 0.1f);
-        Vector2 knockbackDirection = damageDirection.normalized;
-        rb.AddForce(knockbackDirection * knockback, ForceMode2D.Impulse);
+        Vector3 knockbackDirection = new Vector3(
+            damageDirection.x,
+            0f,
+            damageDirection.y);
+        rb.AddForce(knockbackDirection * knockback, ForceMode.Impulse);
         playerComponents.lantern.Blink();
         Instantiate(damageParticles, damPartPiv.position, Quaternion.identity);
         if (damageScreenAnimator!=null)
@@ -256,5 +260,31 @@ public class PlayerController : Hitable
         }
 
         stepsRoutine = null;
+    }
+
+    private Vector3 GetCameraRelativeMovement(Vector2 input)
+    {
+        Vector3 cameraForward = Vector3.ProjectOnPlane(mainCamera.transform.forward, Vector3.up)
+            .normalized;
+        Vector3 cameraRight = Vector3.ProjectOnPlane(mainCamera.transform.right, Vector3.up)
+            .normalized;
+        
+        Vector3 movement = cameraForward * input.y + cameraRight * input.x;
+        return movement;
+
+    }
+
+    private void UpdateMovementAnimation(bool isMoving)
+    {
+        if (isMoving || !walkingParticles.isEmitting)
+        {
+            walkingParticles.Play();
+        }
+        else if (!isMoving)
+        {
+            walkingParticles.Stop(false, ParticleSystemStopBehavior.StopEmitting);
+        }
+        
+        animator.SetBool("IsMoving", isMoving);
     }
 }

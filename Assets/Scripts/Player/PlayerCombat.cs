@@ -433,7 +433,7 @@ public class PlayerCombat : MonoBehaviour
         equippedUtilityItem.UpdateChosenTargetSpritePosition(isSmart);
 
         if (currentState != CombatState.ChoosingTarget) return;
-        if (playerComponents.inputHandler.AimDirection != Vector2.zero)
+        if (playerComponents.inputHandler.AimDirection.sqrMagnitude > 0.0001f)
         {
             equippedUtilityItem.UpdateLookupDirection(playerComponents.inputHandler.AimDirection);
             animator.SetFloat("DirX", playerComponents.inputHandler.AimDirection.x);
