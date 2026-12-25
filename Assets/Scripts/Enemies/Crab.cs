@@ -896,7 +896,7 @@ public class Crab : BaseEnemy
         return false;
     }
 
-    protected override void OnTakeDamage(Vector2 damageDirection, DamageData[] damage, float knockback)
+    protected override void OnTakeDamage(Vector3 damageDirection, DamageData[] damage, float knockback)
     {
         float healthBefore = status.GetHealth();
 

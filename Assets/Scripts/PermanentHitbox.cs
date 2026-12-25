@@ -20,7 +20,7 @@ public class PermanentHitbox : Hitbox
 
     public Vector2 direction;
 
-    private Rigidbody2D rb;
+    private Rigidbody rb;
     private Vector2 lastPosition;
     private float spawnTime;
 
@@ -31,7 +31,7 @@ public class PermanentHitbox : Hitbox
         currentDamage = manualDamage;
         currentKnockback = manualKnockback;
 
-        rb = GetComponentInParent<Rigidbody2D>();
+        rb = GetComponentInParent<Rigidbody>();
         lastPosition = transform.position;
         spawnTime = Time.time;
     }
@@ -52,7 +52,7 @@ public class PermanentHitbox : Hitbox
         lastPosition = currentPos;
     }
 
-    protected override void OnTriggerStay2D(Collider2D other)
+    protected override void OnTriggerStay(Collider other)
     {
         int otherLayer = other.gameObject.layer;
 
@@ -78,9 +78,9 @@ public class PermanentHitbox : Hitbox
 
         hitObjects.Add(hitable);
 
-        Vector2 hitDirection = direction.sqrMagnitude > 0.001f
+        Vector3 hitDirection = direction.sqrMagnitude > 0.001f
             ? direction
-            : ((Vector2)hitable.transform.position - (Vector2)transform.position).normalized;
+            : (hitable.transform.position - transform.position).normalized;
 
         hitable.TakeDamage(hitDirection, currentDamage, currentKnockback);
         OnHit?.Invoke();

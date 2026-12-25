@@ -126,7 +126,7 @@ public class Shrimp : BaseEnemy
         projectile.GetComponent<PermanentHitbox>().AddToIgnore(this);
     }
 
-    protected override void OnTakeDamage(Vector2 damageDirection, DamageData[] damage, float knockback)
+    protected override void OnTakeDamage(Vector3 damageDirection, DamageData[] damage, float knockback)
     {
         base.OnTakeDamage(damageDirection, damage, knockback);
         

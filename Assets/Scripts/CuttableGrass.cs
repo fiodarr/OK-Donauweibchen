@@ -44,7 +44,7 @@ public class CuttableGrass : Hitable
     }
 
     protected override void OnTakeDamage(
-        Vector2 damageDirection,
+        Vector3 damageDirection,
         DamageData[] damage,
         float knockback)
     {

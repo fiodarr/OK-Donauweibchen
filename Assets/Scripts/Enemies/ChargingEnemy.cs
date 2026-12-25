@@ -130,7 +130,7 @@ public class ChargingEnemy : BaseEnemy
     }
 
     protected override void OnTakeDamage(
-        Vector2 damageDirection,
+        Vector3 damageDirection,
         DamageData[] damage,
         float knockback)
     {

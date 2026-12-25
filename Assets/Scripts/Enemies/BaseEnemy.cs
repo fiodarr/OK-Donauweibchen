@@ -103,7 +103,7 @@ public class BaseEnemy : Hitable, IHookable, IIntensityEmitter
         RestSpotManager.Instance.enemies.Add(this);
     }
 
-    protected override void OnTakeDamage(Vector2 damageDirection, DamageData[] damage, float knockback)
+    protected override void OnTakeDamage(Vector3 damageDirection, DamageData[] damage, float knockback)
     {
         float healthBefore = status.GetHealth();
 

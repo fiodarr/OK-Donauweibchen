@@ -198,7 +198,7 @@ public class Drowned : BaseEnemy
         hasAttackSlot = false;
     }
 
-    protected override void OnTakeDamage(Vector2 damageDirection, DamageData[] damage, float knockback)
+    protected override void OnTakeDamage(Vector3 damageDirection, DamageData[] damage, float knockback)
     {
         animator.SetTrigger("hit");
         base.OnTakeDamage(damageDirection, damage, knockback);
